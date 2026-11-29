@@ -102,6 +102,12 @@
   /* ---------- Лише для сторінок, не для компонентів ---------- */
   --container-page: 1280px; /* макс. ширина контенту (max-w-page) */
 
+  /* ---------- Секція «Контакти», лише для неї ---------- */
+  --container-contact: 560px; /* макс. ширина блоку нижче lg (max-w-contact) */
+  --container-form: 640px; /* макс. ширина форми від xl (xl:max-w-form) */
+  --spacing-columns: 40px; /* між колонками на lg (gap-columns) */
+  --spacing-columns-xl: 64px; /* між колонками від xl (gap-columns-xl) */
+
   /* ---------- Портрет (компонент Portrait) ---------- */
   --container-portrait: 560px; /* макс. ширина фото на першому екрані (max-w-portrait) */
   --portrait-fade-from: 65%; /* з якої висоти фото починає розчинятися донизу */

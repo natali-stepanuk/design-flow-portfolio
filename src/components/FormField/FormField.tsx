@@ -6,6 +6,8 @@ interface FieldOwnProps {
   label: string;
   /** Текст помилки. Якщо заданий, поле в стані помилки: межа danger, іконка й текст під полем. */
   error?: string;
+  /** Підказка під полем. Поки є помилка, замість неї показується текст помилки. */
+  hint?: string;
   /** Власний id поля, щоб посилатися на нього (`href="#id"`). Без нього id створюється сам. */
   id?: string;
   /** Вимкнене поле. */
@@ -62,23 +64,26 @@ export function FormField(props: FormFieldProps) {
   const id = props.id || generatedId;
   const errorId = `${id}-error`;
   const hasError = Boolean(props.error);
+  const hintId = `${id}-hint`;
+  const hasHint = Boolean(props.hint) && !hasError;
+  const messageId = hasError ? errorId : hasHint ? hintId : undefined;
 
   const shared = {
     id,
     "aria-invalid": hasError || undefined,
-    "aria-describedby": hasError ? errorId : props["aria-describedby"],
+    "aria-describedby": messageId ?? props["aria-describedby"],
     className: `${control} ${props.className ?? ""}`.trim(),
   };
 
   let field;
   if (props.multiline) {
-    // label, error і multiline не є атрибутами поля, тому відокремлюємо їх.
+    // label, error, hint і multiline не є атрибутами поля, тому відокремлюємо їх.
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { label: _label, error: _error, multiline: _multiline, rows = 4, ...rest } = props;
+    const { label: _label, error: _error, hint: _hint, multiline: _multiline, rows = 4, ...rest } = props;
     field = <textarea {...rest} {...shared} rows={rows} />;
   } else {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { label: _label, error: _error, multiline: _multiline, type = "text", ...rest } = props;
+    const { label: _label, error: _error, hint: _hint, multiline: _multiline, type = "text", ...rest } = props;
     field = <input {...rest} {...shared} type={type} />;
   }
 
@@ -88,6 +93,11 @@ export function FormField(props: FormFieldProps) {
         {props.label}
       </label>
       {field}
+      {hasHint ? (
+        <p id={hintId} className="font-body text-card-caption text-ink-muted">
+          {props.hint}
+        </p>
+      ) : null}
       {hasError ? (
         <p
           id={errorId}

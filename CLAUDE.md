@@ -54,6 +54,8 @@
 - Лише на рівні сторінки: `max-w-page` (1280 px, макс. ширина контенту без бічних відступів) і відстані
   між секціями `section` (48), `section-md` (64), `section-lg` (80), `section-xl` (96 px):
   `gap-section md:gap-section-md lg:gap-section-lg xl:gap-section-xl`.
+- Лише для секції «Контакти»: `max-w-contact` (560 px, блок нижче `lg`), `max-w-form` (640 px, форма від `xl`),
+  відстань між колонками `gap-columns` (40) і `gap-columns-xl` (64 px).
 - Лише для `Portrait`: `max-w-portrait` (560 px), `--portrait-fade-from` (65%).
 - Портрет на першому екрані без картки (без підкладки, рамки, тіні, заокруглення), прямо на `canvas`; фото не обрізати.
 
@@ -81,7 +83,7 @@
 
 - **Button**: варіанти `primary`, `secondary`; розміри `md`, `lg`; `disabled` + `disabledReason`;
   з `href` стає `<a>` з тим самим виглядом. Стани: default, hover, focus, disabled.
-- **FormField**: поле з підписом над ним; `multiline` робить його `<textarea>`. Пропси `label`, `error`, `multiline`, `id`, `disabled`, `defaultValue` + пропси `<input>` або `<textarea>` (зокрема `autoComplete`). Перед текстом помилки прихований префікс «Помилка:», тому в `error` це слово не пишеться.
+- **FormField**: поле з підписом над ним; `multiline` робить його `<textarea>`. Пропси `label`, `error`, `hint` (підказка під полем; за помилки замість неї текст помилки), `multiline`, `id`, `disabled`, `defaultValue` + пропси `<input>` або `<textarea>` (зокрема `autoComplete`). Перед текстом помилки прихований префікс «Помилка:», тому в `error` це слово не пишеться.
   Стани: default, hover, focus, заповнене, помилка, disabled.
 - **WorkCard**: картка роботи, уся є посиланням. Пропси `title`, `description`, `cover`, `coverAlt`, `href`.
   Без `cover` порожня підкладка `card-inner-1`. Стани: default, hover, focus.

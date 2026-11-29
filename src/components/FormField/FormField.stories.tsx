@@ -11,6 +11,7 @@ const docs = `
 | \`label\` | текст | немає (обов'язковий) | Підпис над полем |
 | \`defaultValue\` | текст | порожньо | Початкове значення; непорожнє дає стан «заповнене» |
 | \`error\` | текст | немає | Текст помилки; якщо заданий, поле в стані помилки |
+| \`hint\` | текст | немає | Підказка під полем (\`ink-muted\`, \`text-card-caption\`); за помилки замість неї текст помилки |
 | \`multiline\` | \`true\`, \`false\` | \`false\` | Багаторядкове поле (\`<textarea>\`) |
 | \`rows\` | число | \`4\` | Висота багаторядкового поля в рядках |
 | \`id\` | текст | створюється сам | Власний id поля, щоб на нього посилатися |
@@ -58,7 +59,7 @@ import { FormField } from "@/components/FormField/FormField";
 
 <FormField id="email" label="Email" type="email" autoComplete="email" error="Введіть email у форматі name@example.com" />
 
-<FormField label="Повідомлення" name="message" multiline />
+<FormField label="Повідомлення" name="message" multiline hint="До 1000 символів" />
 
 <FormField label="Тема" disabled defaultValue="Співпраця" />
 \`\`\`
@@ -75,6 +76,7 @@ const meta = {
     label: { control: "text" },
     defaultValue: { control: "text" },
     error: { control: "text" },
+    hint: { control: "text" },
     multiline: { control: "boolean" },
     id: { control: "text" },
     autoComplete: { control: "text" },
@@ -84,6 +86,7 @@ const meta = {
     label: "Email",
     defaultValue: "",
     error: "",
+    hint: "",
     multiline: false,
     id: "",
     autoComplete: "",
