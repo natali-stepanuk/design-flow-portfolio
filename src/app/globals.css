@@ -118,3 +118,32 @@
   -webkit-mask-image: linear-gradient(to bottom, black var(--portrait-fade-from), transparent 100%);
   mask-image: linear-gradient(to bottom, black var(--portrait-fade-from), transparent 100%);
 }
+
+/*
+  ---------- Navigation: перламутровий перелив пілюлі ----------
+  Відтінки світлі, щоб текст меню (ink-muted, accent-text) лишався читабельним.
+*/
+.nav-pill {
+  background-image: linear-gradient(
+    105deg,
+    var(--color-canvas) 0%,
+    color-mix(in srgb, var(--color-card-1) 50%, var(--color-canvas)) 18%,
+    var(--color-card-inner-3) 34%,
+    color-mix(in srgb, var(--color-accent) 14%, var(--color-canvas)) 52%,
+    var(--color-canvas) 66%,
+    color-mix(in srgb, var(--color-surface) 70%, var(--color-canvas)) 84%,
+    var(--color-canvas) 100%
+  );
+  background-size: 300% 100%;
+  background-origin: border-box;
+  animation: nav-pearl 16s ease-in-out infinite alternate;
+}
+
+@keyframes nav-pearl {
+  from { background-position: 0% 0; }
+  to { background-position: 100% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-pill { animation: none; }
+}

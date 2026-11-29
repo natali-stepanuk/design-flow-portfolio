@@ -48,7 +48,7 @@
 ## Відступи, радіуси й пропорції
 
 - Відступи окремо не оголошені: кроки 8, 12, 16, 24, 32 px — числа 2, 3, 4, 6, 8 (`p-4`, `gap-2`, `px-6`).
-- Радіуси (стандартні скинуті): `rounded-control` (8 px, кнопки й поля), `rounded-card` (12 px, картки), `rounded-pill` (меню на десктопі).
+- Радіуси (стандартні скинуті): `rounded-control` (8 px, кнопки й поля), `rounded-card` (12 px, картки), `rounded-pill` (пілюля навігації).
 - Пропорції: `aspect-cover` (2/1, обкладинка), `aspect-portrait` (4/5, лише орієнтир для портрета).
   Стандартні `aspect-*` лишаються.
 - Лише на рівні сторінки: `max-w-page` (1280 px, макс. ширина контенту без бічних відступів) і відстані
@@ -88,10 +88,14 @@
 - **Logo**: ім'я «Наталія Рашевська» та підпис «UX/UI Designer»; проп `href` (за замовчуванням `#top`).
   Ім'я `ink`, підпис `accent-text`. Стани: default, hover, focus. Відступ 4 px між рядками (`gap-1`) — виняток із кроків відступів.
 - **Portrait**: пропси `src`, `alt`, `mirrored`, `priority`; нижній край розчиняється (`.portrait` у `globals.css`).
-- **Navigation**: пропси `items` (`{ id, label, href }`), `activeId`, `label`, `openLabel`, `closeLabel`.
-  Стани пункту: default, hover, focus, активний (`aria-current="page"`). Від `lg` (1024) пункти в «пілюлі»
-  (`bg-surface`, `rounded-pill`); нижче згортається в кнопку з іконкою бургера;
+- **Navigation**: пропси `brand`, `items` (`{ id, label, href }`), `activeId`, `label`, `openLabel`, `closeLabel`.
+  Стани пункту: default, hover, focus, активний (`aria-current`: `location` для якорів, інакше `page`). Підкреслення немає: під пунктом
+  при hover і в активного теракотова крапка (`accent-text`). `focus-visible` — контур `focus-ring`. Уся навігація — одна горизонтальна «пілюля»: ліворуч `brand` (`Logo`), праворуч меню
+  (від `lg` (1024) пункти в рядок). Пілюля: рамка `border-interactive`, `rounded-pill`, повільний CSS-перелив `.nav-pill`
+  з теплих відтінків палітри, зупиняється при `prefers-reduced-motion`. Нижче згортається в кнопку з іконкою бургера;
+  кнопка бургера без рамки;
   відкрите меню закривається Escape, кліком поза меню або вибором пункту.
+  Поточну секцію визначає `Header` і передає в `activeId`.
 
 ## Правила
 

@@ -34,7 +34,7 @@ Storybook показує токени й компоненти дизайн-си�
 - Межа поля форми й кнопки без заливки: `ink-muted` (контраст не менше 3:1), не `line`.
 - Шрифти (`--font-*`): `font-body` (Inter, увесь інтерфейс), `font-heading` (Manrope, лише H1). Підключені через `next/font` у `src/app/fonts.ts`.
 - Розміри тексту (`--text-*`; класи `text-*`): `text-logo-caption`, `text-h1` (телефон), `text-h1-md` (планшет), `text-h1-lg` (десктоп), `text-greeting`, `text-lead` (основний опис), `text-menu`, `text-button`, `text-card-title`, `text-card-caption`. Висота рядка, трекінг і жирність задані парами в `@theme` (`--text-*--line-height`, `--text-*--letter-spacing`, `--text-*--font-weight`). Стандартні `text-sm`, `text-base` тощо скинуті.
-- Радіуси (`--radius-*`): `rounded-control` (кнопки, поля), `rounded-card` (картки), `rounded-pill` (меню на десктопі). Інших немає.
+- Радіуси (`--radius-*`): `rounded-control` (кнопки, поля), `rounded-card` (картки), `rounded-pill` (пілюля навігації). Інших немає.
 - Пропорції картинок (`--aspect-*`): `aspect-cover` (обкладинка проєкту, 2/1), `aspect-portrait` (портрет, 4/5: лише орієнтир, фото не обрізати, якщо це псує композицію). Стандартні `aspect-square`, `aspect-video` лишаються.
 - Токени розкладки, лише для сторінок, не для компонентів: `max-w-page` (`--container-page`, макс. ширина контенту) і `section`, `section-md`, `section-lg`, `section-xl` (`--spacing-section*`, відстані між секціями, напр. `gap-section`).
 - Відступи: тільки 8, 12, 16, 24, 32 px, тобто числа 2, 3, 4, 6, 8 у класах (`p-2`, `gap-4`).
