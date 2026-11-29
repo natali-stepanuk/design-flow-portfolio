@@ -91,5 +91,6 @@
 ## Посилання
 
 - План сайту: `docs/plan.html`
+- Опис головної по секціях: `docs/homepage.md`
 - Токени: `docs/tokens.md`
 - Storybook: локально `npm run storybook` → http://localhost:6006; опублікованої адреси в проєкті не записано
