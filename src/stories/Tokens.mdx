@@ -22,7 +22,6 @@ import { Meta, ColorPalette, ColorItem } from "@storybook/addon-docs/blocks";
   <ColorItem title="focus-ring" subtitle="Контур фокуса" colors={["var(--color-focus-ring)"]} />
   <ColorItem title="card-1 / 2 / 3" subtitle="Папки проєктів" colors={["var(--color-card-1)", "var(--color-card-2)", "var(--color-card-3)"]} />
   <ColorItem title="card-inner-1 / 2 / 3" subtitle="Внутрішня частина папок" colors={["var(--color-card-inner-1)", "var(--color-card-inner-2)", "var(--color-card-inner-3)"]} />
-  <ColorItem title="logo-*" subtitle="Лише для логотипа: deep, light, glow, leaf-light, leaf-dark, sheen" colors={["var(--color-logo-deep)", "var(--color-logo-light)", "var(--color-logo-glow)", "var(--color-logo-leaf-light)", "var(--color-logo-leaf-dark)", "var(--color-logo-sheen)"]} />
 </ColorPalette>
 
 ## Шрифти й шкала тексту
@@ -33,12 +32,12 @@ import { Meta, ColorPalette, ColorItem } from "@storybook/addon-docs/blocks";
     <div className="font-body text-greeting">Дизайн, що працює: Аа Бб Вв Її Єє Ґґ 0123</div>
   </div>
   <div>
-    <div className="text-card-caption text-ink-muted">font-heading (Manrope, лише H1)</div>
+    <div className="text-card-caption text-ink-muted">font-heading (Manrope: H1 та ім'я в логотипі)</div>
     <div className="font-heading text-h1">Дизайн, що працює: Аа Бб Вв Її Єє Ґґ</div>
   </div>
   <div>
-    <div className="text-card-caption text-ink-muted">text-logo</div>
-    <div className="text-logo">Design Flow</div>
+    <div className="text-card-caption text-ink-muted">text-logo-caption</div>
+    <div className="text-logo-caption">UX/UI Designer</div>
   </div>
   <div>
     <div className="text-card-caption text-ink-muted">text-h1 (телефон)</div>
@@ -88,6 +87,10 @@ import { Meta, ColorPalette, ColorItem } from "@storybook/addon-docs/blocks";
   <div className="flex flex-col gap-2">
     <div className="h-24 w-40 border border-border-interactive bg-surface rounded-card" />
     <span className="text-card-caption text-ink-muted">rounded-card</span>
+  </div>
+  <div className="flex flex-col gap-2">
+    <div className="h-24 w-40 border border-border-interactive bg-surface rounded-pill" />
+    <span className="text-card-caption text-ink-muted">rounded-pill</span>
   </div>
 </div>
 

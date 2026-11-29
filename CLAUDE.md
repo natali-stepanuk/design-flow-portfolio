@@ -35,14 +35,12 @@
 - `focus-ring` — контур фокуса (`outline-focus-ring`)
 - `card-1`, `card-2`, `card-3` — кольори папок проєктів (попередні)
 - `card-inner-1`, `card-inner-2`, `card-inner-3` — підкладки всередині карток (попередні)
-- `logo-deep`, `logo-light`, `logo-glow`, `logo-leaf-light`, `logo-leaf-dark`, `logo-sheen` —
-  градієнти й відблиск логотипа, лише для `Logo`
 
 ## Типографіка
 
-- Шрифти (`src/app/fonts.ts`, `next/font`): `font-body` (Inter), `font-heading` (Manrope, лише H1).
+- Шрифти (`src/app/fonts.ts`, `next/font`): `font-body` (Inter), `font-heading` (Manrope: H1 та ім'я в `Logo`).
 - Розміри (`--text-*`, разом із висотою рядка, трекінгом і жирністю; стандартні скинуті):
-  `text-logo` (24/32), `text-h1` (32/36, телефон), `text-h1-md` (40/46, планшет),
+  `text-logo-caption` (12/16), `text-h1` (32/36, телефон), `text-h1-md` (40/46, планшет),
   `text-h1-lg` (52/60, десктоп), `text-greeting` (20/28), `text-lead` (18/28),
   `text-menu` (16/24), `text-button` (16/24), `text-card-title` (18/28), `text-card-caption` (14/20).
 - H1 адаптивний: `font-heading text-h1 md:text-h1-md lg:text-h1-lg`.
@@ -50,16 +48,36 @@
 ## Відступи, радіуси й пропорції
 
 - Відступи окремо не оголошені: кроки 8, 12, 16, 24, 32 px — числа 2, 3, 4, 6, 8 (`p-4`, `gap-2`, `px-6`).
-- Радіуси (стандартні скинуті): `rounded-control` (8 px, кнопки й поля), `rounded-card` (12 px, картки).
+- Радіуси (стандартні скинуті): `rounded-control` (8 px, кнопки й поля), `rounded-card` (12 px, картки), `rounded-pill` (меню на десктопі).
 - Пропорції: `aspect-cover` (2/1, обкладинка), `aspect-portrait` (4/5, лише орієнтир для портрета).
   Стандартні `aspect-*` лишаються.
-- Лише для сторінок: `max-w-page` (1290 px), `py-section` (128 px).
+- Лише на рівні сторінки: `max-w-page` (1280 px, макс. ширина контенту без бічних відступів) і відстані
+  між секціями `section` (48), `section-md` (64), `section-lg` (80), `section-xl` (96 px):
+  `gap-section md:gap-section-md lg:gap-section-lg xl:gap-section-xl`.
 - Лише для `Portrait`: `max-w-portrait` (560 px), `--portrait-fade-from` (65%).
 - Портрет на першому екрані без картки (без підкладки, рамки, тіні, заокруглення), прямо на `canvas`; фото не обрізати.
 
+## Ширини курсу
+
+| Ширина | Префікс Tailwind |
+|---|---|
+| 375 | без префікса |
+| 768 | `md:` |
+| 1024 | `lg:` |
+| 1440 | `xl:` (діє від 1280) |
+
+`sm:` і `2xl:` не використовуються.
+
+## Секції сторінки
+
+- Кожна секція сторінки — окремий компонент у `src/components/sections/` (`<Назва>.tsx`).
+- Секції не потребують історій у Storybook.
+- Порядок, `id` і вміст секцій — за `docs/homepage.md`.
+- Ширину контенту й відстані між секціями задає сторінка (`src/app/page.tsx`), не самі секції.
+
 ## Компоненти
 
-Кожен у `src/components/<Назва>/`, поруч `<Назва>.stories.tsx` (одна історія з Controls і docs).
+Кожен (крім секцій) у `src/components/<Назва>/`, поруч `<Назва>.stories.tsx` (одна історія з Controls і docs).
 
 - **Button**: варіанти `primary`, `secondary`; розміри `md`, `lg`; `disabled` + `disabledReason`;
   з `href` стає `<a>` з тим самим виглядом. Стани: default, hover, focus, disabled.
@@ -67,11 +85,12 @@
   Стани: default, hover, focus, заповнене, помилка, disabled.
 - **WorkCard**: картка роботи, уся є посиланням. Пропси `title`, `description`, `cover`, `coverAlt`, `href`.
   Без `cover` порожня підкладка `card-inner-1`. Стани: default, hover, focus.
-- **Logo**: логотип; проп `href` (за замовчуванням `#top`); стилі `.logo*` у кінці `globals.css`;
-  анімація вимикається при `prefers-reduced-motion`.
+- **Logo**: ім'я «Наталія Рашевська» та підпис «UX/UI Designer»; проп `href` (за замовчуванням `#top`).
+  Ім'я `ink`, підпис `accent-text`. Стани: default, hover, focus. Відступ 4 px між рядками (`gap-1`) — виняток із кроків відступів.
 - **Portrait**: пропси `src`, `alt`, `mirrored`, `priority`; нижній край розчиняється (`.portrait` у `globals.css`).
 - **Navigation**: пропси `items` (`{ id, label, href }`), `activeId`, `label`, `openLabel`, `closeLabel`.
-  Стани пункту: default, hover, focus, активний (`aria-current="page"`). Нижче `md` згортається в кнопку;
+  Стани пункту: default, hover, focus, активний (`aria-current="page"`). Від `lg` (1024) пункти в «пілюлі»
+  (`bg-surface`, `rounded-pill`); нижче згортається в кнопку з іконкою бургера;
   відкрите меню закривається Escape, кліком поза меню або вибором пункту.
 
 ## Правила
@@ -79,14 +98,14 @@
 - Кольори, розміри тексту, радіуси й пропорції беруться лише з токенів.
 - Класів, яких немає в `@theme` (`text-white`, `bg-black`, `text-sm`, `rounded-lg` тощо), не використовувати.
 - Відступи в компонентах лише з кроків 8, 12, 16, 24, 32 px (числа 2, 3, 4, 6, 8 у класах).
-  Токени розкладки (`max-w-page`, `py-section`) лише на сторінках.
+  Токени розкладки (`max-w-page`, `*-section*`) лише на рівні сторінки, не в компонентах.
 - Довільні значення в квадратних дужках заборонені: `p-[13px]`, `h-[150px]`, `text-[#...]`.
 - Нові кольори не додавати.
 - Використовуй готові компоненти замість нових.
 - Кожен інтерактивний елемент має стани default, hover, focus, disabled; поле форми ще й помилку.
 - Вимкнена кнопка через `aria-disabled` (проп `disabled`) із поясненням (`disabledReason`).
 - Картинки лежать у `src/assets` і імпортуються.
-- Після змін у компоненті оновлюй його історію й документацію в Storybook.
+- Після змін у компоненті (крім секцій) оновлюй його історію й документацію в Storybook.
 
 ## Посилання
 

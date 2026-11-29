@@ -19,9 +19,9 @@ export interface NavigationProps {
   activeId?: string;
   /** Назва меню для скрінрідера. */
   label?: string;
-  /** Напис на кнопці, що відкриває меню на вузькому екрані. */
+  /** Назва кнопки-бургера для скрінрідера. */
   openLabel?: string;
-  /** Напис на кнопці, коли меню відкрите. */
+  /** Назва кнопки для скрінрідера, коли меню відкрите. */
   closeLabel?: string;
 }
 
@@ -42,9 +42,23 @@ const dot =
   "pointer-events-none absolute inset-x-0 bottom-2 mx-auto size-0 rounded-card border-3 border-accent " +
   "transition-opacity duration-200";
 
+/** Іконка кнопки меню: три риски, у відкритому стані хрестик. */
+function MenuIcon({ open }: { open: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="size-6 fill-none stroke-current stroke-2"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <path d={open ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h16"} />
+    </svg>
+  );
+}
+
 /**
- * Навігація сайту. На широкому екрані пункти стоять у рядок. На вузькому меню
- * згортається в кнопку; відкрите меню лежить поверх контенту (не зсуває сторінку)
+ * Навігація сайту. На широкому екрані пункти стоять у рядок у «пілюлі». На вузькому меню
+ * згортається в кнопку-бургер; відкрите меню лежить поверх контенту (не зсуває сторінку)
  * і закривається клавішею Escape, кліком поза меню або вибором пункту.
  */
 export function Navigation({
@@ -84,20 +98,21 @@ export function Navigation({
 
   return (
     <nav ref={rootRef} aria-label={label} className="relative">
-      <div ref={toggleRef} className="md:hidden">
+      <div ref={toggleRef} className="lg:hidden">
         <Button
           variant="secondary"
+          aria-label={open ? closeLabel : openLabel}
           aria-expanded={open}
           aria-controls={listId}
           onClick={() => setOpen((value) => !value)}
         >
-          {open ? closeLabel : openLabel}
+          <MenuIcon open={open} />
         </Button>
       </div>
 
       <ul
         id={listId}
-        className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full z-10 mt-2 flex-col gap-2 rounded-card border border-border-interactive bg-canvas p-2 md:static md:mt-0 md:flex md:flex-row md:gap-2 md:border-0 md:bg-transparent md:p-0`}
+        className={`${open ? "flex" : "hidden"} absolute right-0 top-full z-10 mt-2 w-max flex-col gap-2 rounded-card border border-border-interactive bg-canvas p-2 lg:static lg:mt-0 lg:flex lg:flex-row lg:gap-2 lg:rounded-pill lg:border-0 lg:bg-surface lg:py-0`}
       >
         {items.map((item) => {
           const isActive = item.id === activeId;
