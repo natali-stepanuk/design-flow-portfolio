@@ -1,17 +1,32 @@
 import { useId } from "react";
-import type { InputHTMLAttributes } from "react";
+import type { InputHTMLAttributes, TextareaHTMLAttributes } from "react";
 
-export interface FormFieldProps
-  extends Omit<InputHTMLAttributes<HTMLInputElement>, "id" | "aria-invalid"> {
+interface FieldOwnProps {
   /** Підпис над полем. Обов'язковий: поле без підпису недоступне для скрінрідера. */
   label: string;
   /** Текст помилки. Якщо заданий, поле в стані помилки: межа danger, іконка й текст під полем. */
   error?: string;
+  /** Власний id поля, щоб посилатися на нього (`href="#id"`). Без нього id створюється сам. */
+  id?: string;
   /** Вимкнене поле. */
   disabled?: boolean;
 }
 
-const input =
+type InputFieldProps = FieldOwnProps &
+  Omit<InputHTMLAttributes<HTMLInputElement>, "id" | "aria-invalid"> & {
+    /** Однорядкове поле (за замовчуванням). */
+    multiline?: false;
+  };
+
+type TextareaFieldProps = FieldOwnProps &
+  Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, "id" | "aria-invalid"> & {
+    /** Багаторядкове поле (`<textarea>`), наприклад для повідомлення. */
+    multiline: true;
+  };
+
+export type FormFieldProps = InputFieldProps | TextareaFieldProps;
+
+const control =
   "w-full rounded-control border bg-canvas px-4 py-3 font-body text-menu text-ink " +
   "transition-colors placeholder:text-ink-muted " +
   "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring " +
@@ -38,42 +53,51 @@ function ErrorIcon() {
 }
 
 /**
- * Текстове поле форми з підписом над ним. Стани: default, hover, focus,
- * заповнене, помилка, disabled. Помилка зв'язана з полем через aria-describedby.
+ * Текстове поле форми з підписом над ним, однорядкове або багаторядкове.
+ * Стани: default, hover, focus, заповнене, помилка, disabled.
+ * Помилка зв'язана з полем через aria-describedby.
  */
-export function FormField({
-  label,
-  error,
-  disabled = false,
-  type = "text",
-  className = "",
-  ...rest
-}: FormFieldProps) {
-  const id = useId();
+export function FormField(props: FormFieldProps) {
+  const generatedId = useId();
+  const id = props.id || generatedId;
   const errorId = `${id}-error`;
-  const hasError = Boolean(error);
+  const hasError = Boolean(props.error);
+
+  const shared = {
+    id,
+    "aria-invalid": hasError || undefined,
+    "aria-describedby": hasError ? errorId : props["aria-describedby"],
+    className: `${control} ${props.className ?? ""}`.trim(),
+  };
+
+  let field;
+  if (props.multiline) {
+    // label, error і multiline не є атрибутами поля, тому відокремлюємо їх.
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { label: _label, error: _error, multiline: _multiline, rows = 4, ...rest } = props;
+    field = <textarea {...rest} {...shared} rows={rows} />;
+  } else {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { label: _label, error: _error, multiline: _multiline, type = "text", ...rest } = props;
+    field = <input {...rest} {...shared} type={type} />;
+  }
 
   return (
     <div className="flex w-full flex-col gap-2">
       <label htmlFor={id} className="font-body text-menu text-ink">
-        {label}
+        {props.label}
       </label>
-      <input
-        {...rest}
-        id={id}
-        type={type}
-        disabled={disabled}
-        aria-invalid={hasError || undefined}
-        aria-describedby={hasError ? errorId : rest["aria-describedby"]}
-        className={`${input} ${className}`.trim()}
-      />
+      {field}
       {hasError ? (
         <p
           id={errorId}
           className="flex items-center gap-2 font-body text-card-caption text-danger"
         >
           <ErrorIcon />
-          {error}
+          <span>
+            <span className="sr-only">Помилка: </span>
+            {props.error}
+          </span>
         </p>
       ) : null}
     </div>

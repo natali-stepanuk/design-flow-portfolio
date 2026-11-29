@@ -81,7 +81,7 @@
 
 - **Button**: варіанти `primary`, `secondary`; розміри `md`, `lg`; `disabled` + `disabledReason`;
   з `href` стає `<a>` з тим самим виглядом. Стани: default, hover, focus, disabled.
-- **FormField**: поле з підписом над ним. Пропси `label`, `error`, `disabled`, `defaultValue` + пропси `<input>`.
+- **FormField**: поле з підписом над ним; `multiline` робить його `<textarea>`. Пропси `label`, `error`, `multiline`, `id`, `disabled`, `defaultValue` + пропси `<input>` або `<textarea>` (зокрема `autoComplete`). Перед текстом помилки прихований префікс «Помилка:», тому в `error` це слово не пишеться.
   Стани: default, hover, focus, заповнене, помилка, disabled.
 - **WorkCard**: картка роботи, уся є посиланням. Пропси `title`, `description`, `cover`, `coverAlt`, `href`.
   Без `cover` порожня підкладка `card-inner-1`. Стани: default, hover, focus.
