@@ -1,10 +1,12 @@
 "use server";
 
+import { Resend } from "resend";
+
 export type ContactField = "name" | "email" | "message";
 
 export interface ContactState {
-  /** `success` поки тестовий: лист не надсилається (наступний крок). */
-  status: "idle" | "invalid" | "success";
+  /** `success` — лише після підтвердженого надсилання; `failed` — збій надсилання. */
+  status: "idle" | "invalid" | "failed" | "success";
   /** Введене людиною: повертається в поля, бо React 19 скидає форму після action. */
   values: Record<ContactField, string>;
   errors: Partial<Record<ContactField, string>>;
@@ -58,6 +60,36 @@ export async function submitContact(
     return { status: "invalid", values, errors };
   }
 
-  // Тестовий успіх. Наступний крок: надіслати лист і повертати успіх лише після підтвердження.
+  // Будь-який збій (немає ключа, виняток, error у відповіді) обробляється однаково.
+  try {
+    const apiKey = process.env.RESEND_API_KEY;
+    if (!apiKey) {
+      throw new Error("RESEND_API_KEY не задано");
+    }
+
+    // Клієнт створюється тут, а не на рівні файлу.
+    const resend = new Resend(apiKey);
+    const name = values.name.trim();
+    const email = values.email.trim();
+    const { error } = await resend.emails.send({
+      from: "Портфоліо <onboarding@resend.dev>",
+      to: "rasevskaanatala@gmail.com",
+      replyTo: email,
+      subject: `Заявка з сайту від ${name}`,
+      text: `Ім’я: ${name}\nПошта: ${email}\n\nПовідомлення:\n${values.message}`,
+    });
+
+    if (error) {
+      throw new Error(`${error.name}: ${error.message}`);
+    }
+  } catch (error) {
+    // Без ключа: лише текст помилки. Видно в терміналі dev-сервера й у логах Vercel.
+    console.error(
+      "Не вдалося надіслати заявку через Resend:",
+      error instanceof Error ? error.message : "невідома помилка",
+    );
+    return { status: "failed", values, errors: {} };
+  }
+
   return success;
 }

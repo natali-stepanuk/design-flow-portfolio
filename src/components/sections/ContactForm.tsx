@@ -19,6 +19,7 @@ const fieldId = (field: ContactField) => `contact-${field}`;
 export function ContactForm() {
   const [state, formAction, pending] = useActionState(submitContact, initialState);
   const summaryRef = useRef<HTMLDivElement>(null);
+  const failureRef = useRef<HTMLDivElement>(null);
   // Захист від другого кліку, поки React ще не встиг показати pending.
   const sending = useRef(false);
   const { values, errors } = state;
@@ -28,6 +29,9 @@ export function ContactForm() {
   useEffect(() => {
     if (state.status === "invalid") {
       summaryRef.current?.focus();
+    }
+    if (state.status === "failed") {
+      failureRef.current?.focus();
     }
   }, [state]);
 
@@ -47,6 +51,18 @@ export function ContactForm() {
 
   return (
     <div className="flex flex-col gap-6">
+      {state.status === "failed" ? (
+        <div
+          ref={failureRef}
+          tabIndex={-1}
+          role="alert"
+          className="rounded-card border border-danger p-4 text-card-caption text-danger focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+        >
+          <span className="sr-only">Помилка: </span>
+          Не вдалося надіслати заявку. Спробуйте ще раз або напишіть мені на електронну пошту
+        </div>
+      ) : null}
+
       {invalid.length > 0 ? (
         <div
           ref={summaryRef}
