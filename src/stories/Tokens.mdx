@@ -24,6 +24,27 @@ import { Meta, ColorPalette, ColorItem } from "@storybook/addon-docs/blocks";
   <ColorItem title="card-inner-1 / 2 / 3" subtitle="Внутрішня частина папок" colors={["var(--color-card-inner-1)", "var(--color-card-inner-2)", "var(--color-card-inner-3)"]} />
 </ColorPalette>
 
+## Колористика сторінки «Контакти»
+
+Тепла «паперова» група, лише для `/contact` (докладно: `docs/tokens.md`, розділи 8–9).
+
+<ColorPalette>
+  <ColorItem title="envelope-highlight → cream" subtitle="Папір і світло" colors={["var(--color-envelope-highlight)", "var(--color-envelope-cream)"]} />
+  <ColorItem title="envelope-champagne / powder" subtitle="Тепла середина, межа нижньої плашки" colors={["var(--color-envelope-champagne)", "var(--color-envelope-powder)"]} />
+  <ColorItem title="envelope-shade / folder-dark" subtitle="Глибина, задня стінка, тіні марок" colors={["var(--color-envelope-shade)", "var(--color-envelope-folder-dark)"]} />
+  <ColorItem title="envelope-terracotta" subtitle="Печатка, акцент" colors={["var(--color-envelope-terracotta)"]} />
+</ColorPalette>
+
+### Градієнти й тіні
+
+<div className="sb-unstyled font-body text-ink flex flex-col gap-4">
+  <div className="rounded-card bg-contact-panel p-6 shadow-contact-panel">bg-contact-panel + shadow-contact-panel: велика плашка</div>
+  <div className="rounded-card border border-envelope-champagne bg-contact-form p-6 shadow-contact-form">bg-contact-form + shadow-contact-form: спокійна плашка</div>
+  <div className="rounded-card bg-letter-paper p-6 shadow-letter">bg-letter-paper + shadow-letter: лист</div>
+</div>
+
+Тривалості: `--envelope-duration` 700 мс, `--envelope-flap-duration` 700 мс, `--envelope-tilt-duration` 400 мс, `--envelope-pearl-duration` 18 с, `--letter-open-duration` 650 мс, `--letter-fold-duration` 650 мс, `--letter-return-duration` 800 мс, `--stamp-duration` 720 мс, `--stamp-return-duration` 350 мс.
+
 ## Шрифти й шкала тексту
 
 <div className="sb-unstyled font-body text-ink flex flex-col gap-6">

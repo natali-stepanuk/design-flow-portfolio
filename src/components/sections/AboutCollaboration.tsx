@@ -1,8 +1,7 @@
 import { Button } from "../Button/Button";
 
 /*
-  Співпраця (docs/about.md, #about-collaboration). Кнопка веде на головну до форми;
-  після створення сторінки «Контакти» адресу змінимо на /contact.
+  Співпраця (docs/about.md, #about-collaboration). Кнопка веде на сторінку «Контакти» (/contact).
 */
 export function AboutCollaboration() {
   return (
@@ -28,7 +27,7 @@ export function AboutCollaboration() {
           можливість створювати щось корисне разом.
         </p>
       </div>
-      <Button size="md" href="/#contacts" className="w-full md:w-auto">
+      <Button size="md" href="/contact" className="w-full md:w-auto">
         Обговорити проєкт
       </Button>
     </section>

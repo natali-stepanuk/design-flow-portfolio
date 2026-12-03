@@ -9,7 +9,7 @@ const menu = [
   { id: "services", label: "Послуги", href: "/#services" },
   { id: "process", label: "Процес роботи", href: "/#process" },
   { id: "about", label: "Про мене", href: "/about" },
-  { id: "contacts", label: "Контакти", href: "/#contacts" },
+  { id: "contacts", label: "Контакти", href: "/contact" },
 ];
 
 /*

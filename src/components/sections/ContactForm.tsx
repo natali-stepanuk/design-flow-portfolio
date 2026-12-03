@@ -14,9 +14,22 @@ const initialState: ContactState = {
 };
 
 const fields: ContactField[] = ["name", "email", "message"];
-const fieldId = (field: ContactField) => `contact-${field}`;
+export interface ContactFormProps {
+  /** Префікс id полів: щоб на сторінці могли бути дві форми (на /contact — звичайна й «лист»). */
+  idPrefix?: string;
+  /** `default` — звичайна форма; `letter` — для паперового листа в конверті: кнопка «Надіслати лист» з іконкою, текст успіху показує батьківський компонент. */
+  variant?: "default" | "letter";
+  /** Викликається після підтвердженого успішного надсилання (відповідь сервера «успіх»). */
+  onSuccess?: () => void;
+}
 
-export function ContactForm() {
+export function ContactForm({
+  idPrefix = "contact",
+  variant = "default",
+  onSuccess,
+}: ContactFormProps = {}) {
+  const fieldId = (field: ContactField) => `${idPrefix}-${field}`;
+  const letter = variant === "letter";
   const [state, formAction, pending] = useActionState(submitContact, initialState);
   const summaryRef = useRef<HTMLDivElement>(null);
   const failureRef = useRef<HTMLDivElement>(null);
@@ -33,6 +46,13 @@ export function ContactForm() {
     if (state.status === "failed") {
       failureRef.current?.focus();
     }
+  }, [state]);
+
+  useEffect(() => {
+    if (state.status === "success") {
+      onSuccess?.();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state]);
 
   useEffect(() => {
@@ -67,11 +87,11 @@ export function ContactForm() {
         <div
           ref={summaryRef}
           tabIndex={-1}
-          aria-labelledby="contact-summary-title"
+          aria-labelledby={`${idPrefix}-summary-title`}
           role="group"
           className="rounded-card border border-danger p-4 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
         >
-          <h3 id="contact-summary-title" className="text-card-title text-ink">
+          <h3 id={`${idPrefix}-summary-title`} className="text-card-title text-ink">
             Перевірте форму
           </h3>
           <ul>
@@ -89,7 +109,7 @@ export function ContactForm() {
         </div>
       ) : null}
 
-      {state.status !== "success" ? (
+      {state.status !== "success" || letter ? (
         <form
           action={formAction}
           onSubmit={handleSubmit}
@@ -99,7 +119,7 @@ export function ContactForm() {
           {/* Honeypot: прихований від очей, Tab і скрінрідера. */}
           <div className="sr-only" aria-hidden="true">
             <FormField
-              id="contact-extra"
+              id={`${idPrefix}-extra`}
               name="extra"
               label="Не заповнюйте це поле"
               autoComplete="off"
@@ -134,8 +154,30 @@ export function ContactForm() {
             error={errors.message}
           />
           <div className="flex flex-col gap-2 lg:items-start">
-            <Button type="submit" disabled={pending} className="w-full lg:w-auto">
-              {pending ? "Надсилаю…" : "Надіслати заявку"}
+            <Button type="submit" disabled={pending} className="w-full gap-2 lg:w-auto">
+              {pending ? (
+                "Надсилаю…"
+              ) : letter ? (
+                <>
+                  Надіслати лист
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M22 2L11 13" />
+                    <path d="M22 2l-7 20-4-9-9-4 20-7z" />
+                  </svg>
+                </>
+              ) : (
+                "Надіслати заявку"
+              )}
             </Button>
             <p className="text-card-caption text-ink-muted">
               Відповідаю протягом одного робочого дня
@@ -146,7 +188,7 @@ export function ContactForm() {
 
       {/* Область є на сторінці завжди, щоб скрінрідер оголосив появу тексту. */}
       <p role="status" className="text-lead text-ink">
-        {state.status === "success"
+        {state.status === "success" && !letter
           ? "Дякую, заявку отримала! Відповім на вашу пошту протягом одного робочого дня."
           : null}
       </p>

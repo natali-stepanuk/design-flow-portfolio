@@ -1,0 +1,80 @@
+import { CopyButton } from "../CopyButton/CopyButton";
+import { ContactEnvelope } from "./ContactEnvelope";
+import { BEHANCE_URL, EMAIL, linkClass } from "./contactLinks";
+
+/*
+  Єдиний візуальний блок «Контакти» (docs/contact.md): вступ (#contact-intro) і канали
+  зв'язку (#contact-channels) ліворуч, декоративний конверт праворуч (від 1024); нижче 1024
+  конверт під контактами. Контакти доступні без взаємодії з конвертом.
+*/
+export function ContactHero() {
+  return (
+    <section
+      id="contact-intro"
+      aria-labelledby="contact-intro-title"
+      className="relative flex flex-col gap-8 overflow-hidden rounded-card bg-contact-panel p-6 shadow-contact-panel md:p-8 lg:grid lg:grid-cols-2 lg:items-center lg:gap-columns xl:gap-columns-xl"
+    >
+      {/* Декоративні м'які плями для глибини */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-16 -right-16 size-64 rounded-pill bg-accent/15 blur-3xl"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-16 -left-16 size-64 rounded-pill bg-envelope-champagne blur-3xl"
+      />
+
+      <div className="relative flex flex-col gap-6">
+        <div className="flex max-w-text flex-col gap-4">
+          <h1
+            id="contact-intro-title"
+            tabIndex={-1}
+            className="font-heading text-h1 text-ink md:text-h1-md lg:text-h1-lg xl:text-h1-xl"
+          >
+            Контакти
+          </h1>
+          <p className="text-lead text-ink">
+            Маєте ідею для сайту чи застосунку або хочете оновити наявний дизайн?
+            Розкажіть мені про свій проєкт, і ми обговоримо можливості співпраці
+          </p>
+        </div>
+
+        <div
+          id="contact-channels"
+          role="group"
+          aria-labelledby="contact-channels-title"
+          className="flex flex-col gap-2"
+        >
+          <h2
+            id="contact-channels-title"
+            className="font-heading text-h2 text-ink md:text-h2-md lg:text-h2-lg xl:text-h2-xl"
+          >
+            Зручний для вас спосіб зв’язку
+          </h2>
+          <ul className="flex flex-col gap-2 md:flex-row md:flex-wrap md:items-center md:gap-x-6">
+            <li className="flex flex-wrap items-center gap-2">
+              <a href={`mailto:${EMAIL}`} className={linkClass}>
+                {EMAIL}
+              </a>
+              <CopyButton value={EMAIL} />
+            </li>
+            <li>
+              <a
+                href={BEHANCE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+              >
+                Behance
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="relative -mt-6 flex justify-center lg:mt-0 lg:justify-end">
+        <ContactEnvelope />
+      </div>
+    </section>
+  );
+}

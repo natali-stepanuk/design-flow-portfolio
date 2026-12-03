@@ -149,7 +149,7 @@
   --spacing-subtitle-lg: 20px; /* між H1 і підзаголовком на lg (lg:gap-subtitle-lg) */
 
   /* ---------- Сторінка «Про мене», лише для неї ---------- */
-  --container-text: 640px; /* макс. ширина тексту в секціях about-experience, about-education, about-collaboration (max-w-text) */
+  --container-text: 640px; /* макс. ширина тексту в секціях about-experience, about-education, about-collaboration, contact-intro (max-w-text) */
   --container-photo: 480px; /* макс. ширина фото знайомства на md (md:max-w-photo) */
   --container-photo-lg: 440px; /* макс. ширина фото знайомства від lg (lg:max-w-photo-lg) */
 
@@ -219,3 +219,648 @@
   .nav-pill { animation: none; }
 }
 
+
+/*
+  ---------- Сторінка «Контакти»: оформлення (docs/contact.md, docs/tokens.md розділ 9) ----------
+  Нові токени лише для компонентів Envelope і блоку контактів; наявні глобальні токени не змінюються.
+  `static`, щоб змінні потрапляли в CSS і тоді, коли їх використовує тільки цей файл.
+*/
+@theme static {
+  /* Перламутрова палітра конверта: кремовий, шампанський, пудровий, теракотовий */
+  --color-envelope-cream: #f8efe3;
+  --color-envelope-champagne: #ecd5b8;
+  --color-envelope-powder: #f0d6cc;
+  --color-envelope-terracotta: #c9623f;
+  --color-envelope-shade: #b98a72; /* тіні й внутрішній бік клапана */
+  --color-envelope-folder-dark: #d3ae98; /* темніший відтінок папки з першої чернетки: задня стінка й внутрішній бік клапана */
+  --color-envelope-highlight: #fffaf2; /* світлові відблиски */
+
+  --container-envelope: 440px; /* макс. ширина конверта (max-w-envelope) */
+  --aspect-envelope: 10 / 11; /* сцена конверта: тіло 3:2 внизу, зверху місце, куди виїжджає листівка */
+
+  /* Тіні: блок контактів і конверт */
+  --shadow-contact-panel:
+    0 24px 48px -24px color-mix(in srgb, var(--color-accent-text) 35%, transparent),
+    inset 0 1px 0 var(--color-envelope-highlight);
+  --shadow-envelope: 0 20px 40px color-mix(in srgb, var(--color-accent-text) 16%, transparent); /* як у задньої стінки папки з чернетки */
+
+  /* Теплий багатошаровий фон блоку контактів (bg-contact-panel) */
+  --background-image-contact-panel:
+    radial-gradient(60% 80% at 100% 0%, color-mix(in srgb, var(--color-accent) 24%, transparent), transparent 70%),
+    radial-gradient(55% 70% at 0% 100%, color-mix(in srgb, var(--color-envelope-champagne) 90%, transparent), transparent 70%),
+    linear-gradient(135deg, var(--color-envelope-cream), color-mix(in srgb, var(--color-envelope-powder) 60%, var(--color-canvas)));
+
+  /* Нижня плашка «Або залиште заявку»: молочно-кремова, спокійніша за верхню (bg-contact-form) */
+  --background-image-contact-form:
+    radial-gradient(70% 90% at 100% 100%, color-mix(in srgb, var(--color-envelope-powder) 45%, transparent), transparent 70%),
+    linear-gradient(160deg, var(--color-envelope-highlight), var(--color-envelope-cream));
+  --shadow-contact-form: 0 12px 28px -18px color-mix(in srgb, var(--color-accent-text) 22%, transparent);
+
+  /* Параметри анімації конверта */
+  --envelope-duration: 700ms; /* відкриття клапана й листівки */
+  --envelope-tilt-duration: 400ms; /* реакція на курсор */
+  --envelope-pearl-duration: 18s; /* повільний перелив у спокої */
+  --envelope-flap-duration: 700ms;
+  --envelope-flap-ease: cubic-bezier(0.45, 0, 0.25, 1);
+  --envelope-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Лист-модальне вікно (docs/contact.md, «Лист із конверта») */
+  --letter-open-duration: 650ms; /* листівка збільшується в аркуш */
+  --letter-fold-duration: 650ms; /* аркуш складається */
+  --letter-return-duration: 800ms; /* складений лист повертається в конверт */
+  --background-image-letter-paper:
+    radial-gradient(70% 50% at 0% 0%, color-mix(in srgb, var(--color-envelope-highlight) 90%, transparent), transparent 70%),
+    linear-gradient(170deg, var(--color-envelope-highlight), var(--color-envelope-cream) 55%, var(--color-card-inner-1));
+  --shadow-letter:
+    0 32px 64px -24px color-mix(in srgb, var(--color-accent-text) 45%, transparent),
+    0 2px 0 var(--color-envelope-highlight) inset;
+  --envelope-tilt-max: 10deg; /* максимальний нахил від курсора */
+
+  /* Марки «Україна крізь час» (docs/contact.md, «Марки») */
+  --stamp-duration: 720ms; /* приклеювання: політ, притискання, пружний відскок */
+  --stamp-return-duration: 350ms; /* повернення марки в ряд, якщо кинули повз конверт */
+  --shadow-stamp:
+    0 2px 3px color-mix(in srgb, var(--color-envelope-shade) 50%, transparent),
+    0 8px 14px -6px color-mix(in srgb, var(--color-ink-muted) 35%, transparent);
+  --shadow-stamp-lift:
+    0 4px 6px color-mix(in srgb, var(--color-envelope-shade) 40%, transparent),
+    0 18px 26px -8px color-mix(in srgb, var(--color-ink-muted) 40%, transparent);
+}
+
+/*
+  ---------- Envelope: об'ємний конверт на основі анімованих папок першої чернетки ----------
+  Джерело: теку `portfolio` (Vite), коміт 14f6310, `src/style.css`, розділ «Папка-проєкт»
+  (див. docs/contact.md, «Походження конверта»). Збережено: градієнтну задню стінку, аркуш, що
+  виїжджає, скляну кришку (blur + saturate, світлий край), відблиск, що проходить по склу,
+  нахил кришки й криву 0,7 с cubic-bezier(0.2, 0.8, 0.2, 1). Форма адаптована під конверт.
+*/
+.envelope {
+  container-type: inline-size;
+  position: relative;
+  display: block;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y; /* вертикальна прокрутка сторінки лишається, горизонтальне перетягування обертає конверт */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.envelope[data-placing="true"] {
+  cursor: crosshair;
+}
+
+.envelope-tilt {
+  position: absolute;
+  inset: 0;
+  transform: perspective(120cqw) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform var(--envelope-tilt-duration) ease-out;
+}
+
+.envelope-shadow {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 1cqw;
+  height: 8cqw;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-envelope-shade) 55%, transparent), transparent);
+  filter: blur(2cqw);
+  transition: transform var(--envelope-duration) var(--envelope-ease), opacity var(--envelope-duration) var(--envelope-ease);
+}
+
+/* Обертання конверта навколо вертикальної осі (--spin виставляє Envelope.tsx): дві грані, лицьова
+   (.envelope-body) і зворотна (.envelope-back-face), що дивиться в інший бік */
+.envelope-spin {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6cqw;
+  aspect-ratio: 3 / 2;
+  transform-style: preserve-3d;
+  transform: rotateY(var(--spin, 0deg));
+}
+
+.envelope-body {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  perspective: 90cqw; /* як perspective: 900px у папки */
+  perspective-origin: 50% 0; /* точка зору на лінії шарніра клапана: він піднімається природно */
+}
+
+.envelope-layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+/* Перламутровий перелив: великий градієнт, що повільно зсувається (як accent-flow у чернетці) */
+.envelope-pearl {
+  background-size: 300% 300%;
+  animation: envelope-pearl var(--envelope-pearl-duration) ease-in-out infinite alternate;
+}
+
+@keyframes envelope-pearl {
+  from { background-position: 0% 20%; }
+  to { background-position: 100% 80%; }
+}
+
+/* Задня стінка: градієнт «темніший → світліший», як folder__back */
+.envelope-back {
+  z-index: 1;
+  border-radius: 3cqw;
+  background-image: linear-gradient(
+    180deg,
+    var(--color-envelope-folder-dark),
+    var(--color-card-1) 45%,
+    var(--color-envelope-powder) 75%,
+    var(--color-card-1)
+  );
+  box-shadow: var(--shadow-envelope);
+}
+
+/* Аркуш: як folder__project, виїжджає вгору */
+.envelope-card {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 14%;
+  height: 80%;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 9cqw 6cqw 0;
+  text-align: center;
+  border-radius: 3cqw;
+  background-image: linear-gradient(
+    170deg,
+    var(--color-envelope-highlight),
+    var(--color-envelope-cream) 60%,
+    var(--color-card-inner-1)
+  );
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--color-ink-muted) 18%, transparent);
+  transition: transform var(--envelope-duration) var(--envelope-ease);
+}
+
+/* Скляна кришка: як folder__front, форма — передня частина конверта з V-вирізом під клапан */
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+  border-radius: 3cqw;
+  background-image: linear-gradient(135deg, color-mix(in srgb, var(--color-envelope-highlight) 70%, transparent), color-mix(in srgb, var(--color-envelope-highlight) 28%, transparent));
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+}
+
+/* Теплий перелив під склом, щоб кришка не була пласкою */
+.envelope-front-tint {
+  background-image: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--color-envelope-powder) 70%, transparent),
+    color-mix(in srgb, var(--color-envelope-champagne) 55%, transparent) 45%,
+    color-mix(in srgb, var(--color-envelope-terracotta) 18%, transparent) 100%
+  );
+  clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+  z-index: 3;
+  animation-delay: -6s;
+}
+
+/* Світла кромка скла й шви кишені */
+.envelope-front-edge {
+  z-index: 3;
+  clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+  background:
+    linear-gradient(to bottom right, transparent 49.4%, color-mix(in srgb, var(--color-envelope-highlight) 85%, transparent) 50%, transparent 50.6%) 0 0 / 50.1% 52% no-repeat,
+    linear-gradient(to bottom left, transparent 49.4%, color-mix(in srgb, var(--color-envelope-highlight) 85%, transparent) 50%, transparent 50.6%) 100% 0 / 50.1% 52% no-repeat;
+  filter: drop-shadow(0 -1px 1px color-mix(in srgb, var(--color-envelope-shade) 55%, transparent));
+  pointer-events: none;
+}
+
+/* Відблиск по склу: проходить зліва направо при відкритті, як folder__front::after */
+.envelope-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.envelope-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    color-mix(in srgb, var(--color-envelope-highlight) 85%, transparent) 50%,
+    color-mix(in srgb, var(--color-accent) 30%, transparent) 56%,
+    transparent 70%
+  );
+  transform: translateX(-130%);
+}
+
+/* Клапан: основа лежить на верхньому краї конверта й не рухається; вісь обертання — сама основа
+   (transform-origin: 50% 0). Кінчик піднімається вгору й назад (rotateX від’ємного знака), без
+   зсуву й деформації основи. До 90° клапан над аркушем, далі за ним. При закритті спершу виїжджає
+   назад аркуш, потім клапан опускається (затримка 450 мс). */
+.envelope-flap {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 52%;
+  z-index: 4;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  transition:
+    transform var(--envelope-flap-duration) var(--envelope-flap-ease) 450ms,
+    z-index 0s linear 800ms;
+}
+
+.envelope-flap-face {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  backface-visibility: hidden;
+}
+
+.envelope-flap-outer {
+  background-image: linear-gradient(
+    160deg,
+    var(--color-card-1),
+    var(--color-envelope-champagne) 40%,
+    var(--color-envelope-powder) 70%,
+    color-mix(in srgb, var(--color-envelope-terracotta) 28%, var(--color-card-1)) 100%
+  );
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-envelope-highlight) 90%, transparent);
+}
+
+/* Внутрішня сторона: перевертається навколо вертикальної осі (трикутник симетричний), щоб при
+   відкритому клапані основа лишалась біля шарніра, а кінчик дивився вгору */
+.envelope-flap-inner {
+  transform: rotateY(180deg);
+  background-image: linear-gradient(
+    180deg,
+    var(--color-envelope-folder-dark),
+    var(--color-card-1)
+  );
+}
+
+/* Сургучна печатка на кінчику клапана */
+.envelope-seal {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: 9cqw;
+  height: 9cqw;
+  margin-left: -4.5cqw;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    var(--color-envelope-highlight),
+    var(--color-envelope-terracotta) 45%,
+    var(--color-accent-text) 100%
+  );
+  box-shadow: 0 1cqw 2cqw -0.5cqw color-mix(in srgb, var(--color-accent-text) 55%, transparent);
+  backface-visibility: hidden;
+}
+
+/* Кнопка конверта: накриває тіло; коли відкрито, лишає верх для листівки-кнопки */
+.envelope-toggle {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  cursor: pointer;
+}
+
+.envelope-toggle:disabled {
+  cursor: default;
+}
+
+.envelope[data-open="true"] .envelope-toggle {
+  top: 52%;
+}
+
+/* Листівка як кнопка: той самий вигляд, без рамки кнопки */
+.envelope-card-button {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.envelope-card-button:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Поки листівка «перетворена» на модальне вікно, вона прихована */
+.envelope[data-letter="open"] .envelope-card {
+  visibility: hidden;
+}
+
+/* Галочка на печатці після підтвердженого відправлення: промальовується */
+.envelope-seal-check {
+  position: absolute;
+  inset: 18%;
+  width: 64%;
+  height: 64%;
+  stroke: var(--color-envelope-highlight);
+}
+
+.envelope-seal-check path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 600ms var(--envelope-ease);
+}
+
+.envelope[data-sealed="true"] .envelope-seal-check path {
+  stroke-dashoffset: 0;
+}
+
+/* Відблиск, що стежить за курсором */
+.envelope-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.5;
+  background: radial-gradient(
+    circle at var(--glare-x, 30%) var(--glare-y, 15%),
+    color-mix(in srgb, var(--color-envelope-highlight) 70%, transparent),
+    transparent 55%
+  );
+}
+
+/* Відкриття як у паперового конверта: рухаються лише верхній клапан і листівка; передня, бокові й нижня
+   частини нерухомі (нахил кришки з папки-чернетки прибрано, він «розсував» боки) */
+.envelope[data-open="true"] .envelope-flap {
+  transform: rotateX(-180deg);
+  z-index: 1;
+  transition:
+    transform var(--envelope-flap-duration) var(--envelope-flap-ease),
+    z-index 0s linear 350ms;
+}
+
+.envelope[data-open="true"] .envelope-card {
+  transform: translateY(-58%);
+  transition-delay: 450ms;
+}
+
+.envelope[data-open="true"] .envelope-sheen::after {
+  transform: translateX(130%);
+  transition: transform 0.9s ease 0.1s;
+}
+
+.envelope[data-open="true"] .envelope-shadow {
+  transform: scaleX(1.08);
+  opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope-pearl { animation: none; }
+  .envelope-tilt { transform: none; }
+  .envelope-sheen::after { display: none; }
+  .envelope *,
+  .envelope-flap,
+  .envelope-card { transition: none !important; }
+}
+
+/* ---------- Лист із конверта: модальне вікно <dialog> ---------- */
+.letter-dialog::backdrop {
+  background: color-mix(in srgb, var(--color-ink) 45%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: letter-backdrop var(--letter-open-duration) ease both;
+}
+
+@keyframes letter-backdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Лінії згину, що проявляються, коли лист складається */
+.letter-creases {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  border-radius: inherit;
+  background-image:
+    linear-gradient(to bottom, transparent 33%, color-mix(in srgb, var(--color-envelope-shade) 60%, transparent) 33.3%, transparent 34.3%),
+    linear-gradient(to bottom, transparent 66%, color-mix(in srgb, var(--color-envelope-shade) 60%, transparent) 66.3%, transparent 67.3%);
+}
+
+.letter-paper[data-folding="true"] .letter-creases {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter-dialog::backdrop { animation: none; }
+  .letter-creases { transition: none; }
+}
+
+/* Написи під конвертом після відправлення: плавно з'являються по черзі й лишаються */
+.letter-sent-line {
+  animation: letter-sent-in 700ms var(--envelope-ease) both;
+}
+
+.letter-sent-line:nth-child(2) { animation-delay: 250ms; }
+.letter-sent-line:nth-child(3) { animation-delay: 500ms; }
+
+@keyframes letter-sent-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter-sent-line { animation: none; }
+  .envelope-seal-check path { transition: none; }
+}
+
+/* ---------- Марки: вибір, перетягування, вільне наклеювання на обидві сторони конверта ---------- */
+.stamp-pick {
+  display: block;
+  touch-action: none;
+  cursor: grab;
+  border-radius: 2px;
+  filter: drop-shadow(0 2px 2px color-mix(in srgb, var(--color-envelope-shade) 55%, transparent))
+    drop-shadow(0 8px 8px color-mix(in srgb, var(--color-ink-muted) 22%, transparent));
+  transition:
+    translate var(--stamp-return-duration) cubic-bezier(0.34, 1.56, 0.64, 1),
+    scale var(--stamp-return-duration) cubic-bezier(0.34, 1.56, 0.64, 1),
+    filter 250ms ease;
+}
+
+.stamp-pick:hover,
+.stamp-pick:focus-visible,
+.stamp-pick[aria-pressed="true"] {
+  translate: 0 -6px;
+  scale: 1.06;
+  filter: drop-shadow(0 4px 3px color-mix(in srgb, var(--color-envelope-shade) 45%, transparent))
+    drop-shadow(0 16px 14px color-mix(in srgb, var(--color-ink-muted) 28%, transparent));
+}
+
+/* Марку обрано для наклеювання: ще трохи більша й має контур */
+.stamp-pick[aria-pressed="true"] {
+  scale: 1.12;
+  outline: 3px solid var(--color-accent-text);
+  outline-offset: 4px;
+}
+
+.stamp-pick[data-dragging="true"] {
+  transition: none;
+  cursor: grabbing;
+  scale: 1.12;
+  z-index: 50;
+  filter: drop-shadow(0 6px 4px color-mix(in srgb, var(--color-envelope-shade) 45%, transparent))
+    drop-shadow(0 22px 18px color-mix(in srgb, var(--color-ink-muted) 32%, transparent));
+}
+
+.stamp-pick:disabled {
+  cursor: default;
+}
+
+/* Зворотний бік конверта: той самий перламутр, шви клапана, без печатки */
+.envelope-back-face {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  border-radius: 3cqw;
+  background-image: linear-gradient(
+    200deg,
+    var(--color-envelope-highlight),
+    var(--color-envelope-champagne) 35%,
+    var(--color-envelope-powder) 70%,
+    color-mix(in srgb, var(--color-envelope-terracotta) 22%, var(--color-card-1))
+  );
+  box-shadow: var(--shadow-envelope), inset 0 1px 0 var(--color-envelope-highlight);
+}
+
+.envelope-back-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom right, transparent 49.4%, color-mix(in srgb, var(--color-envelope-shade) 45%, transparent) 50%, transparent 50.6%) 0 0 / 50.1% 52% no-repeat,
+    linear-gradient(to bottom left, transparent 49.4%, color-mix(in srgb, var(--color-envelope-shade) 45%, transparent) 50%, transparent 50.6%) 100% 0 / 50.1% 52% no-repeat;
+}
+
+/* Шар марок на грані: марки стоять у відсотках грані, тож рухаються разом із нею */
+.envelope-stamps {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+}
+
+/* Тінь марки на конверті — box-shadow на підкладці, а не filter: фільтри всередині 3D-сцени
+   (нахил, обертання, перспектива) під час прокручування малюються окремим шаром і «повзають»
+   відносно поверхні; box-shadow рухається разом із гранню. */
+.envelope-stamp {
+  position: absolute;
+  width: 17%;
+  translate: -50% -50%;
+  isolation: isolate;
+}
+
+.envelope-stamp::before {
+  content: "";
+  position: absolute;
+  inset: 5%;
+  z-index: -1;
+  border-radius: 3px;
+  box-shadow:
+    0 1px 1px color-mix(in srgb, var(--color-envelope-shade) 70%, transparent),
+    0 3px 6px -1px color-mix(in srgb, var(--color-ink-muted) 35%, transparent);
+}
+
+.envelope-stamp img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Куточки грані для визначення координат під курсором (див. Envelope.tsx, locate) */
+.envelope-probe {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* Підсвітка грані, коли марку тягнуть до конверта */
+.envelope-face-slot {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  border: 2px dashed var(--color-accent-text);
+  border-radius: 3cqw;
+  opacity: 0;
+  transition: opacity 250ms ease, background-color 250ms ease;
+}
+
+.envelope[data-stamp-slot="ready"] .envelope-face-slot {
+  opacity: 0.4;
+}
+
+.envelope[data-stamp-slot="over"] .envelope-face-slot {
+  opacity: 1;
+  background-color: color-mix(in srgb, var(--color-accent) 14%, transparent);
+}
+
+/* Маркер місця наклеювання (клавіатура, дотик): де опиниться марка */
+.envelope-stamp-marker {
+  position: absolute;
+  width: 17%;
+  aspect-ratio: 3 / 2;
+  translate: -50% -50%;
+  pointer-events: none;
+  border: 2px dashed var(--color-accent-text);
+  border-radius: 4px;
+  background-color: color-mix(in srgb, var(--color-accent) 18%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp-pick,
+  .envelope-face-slot { transition: none; }
+  .stamp-pick:hover,
+  .stamp-pick:focus-visible { translate: none; scale: 1; }
+}
+
+/* «Привид» марки під час перетягування (створює stampGhost.ts) */
+.stamp-ghost {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  scale: 1.12;
+  filter: drop-shadow(0 6px 4px color-mix(in srgb, var(--color-envelope-shade) 45%, transparent))
+    drop-shadow(0 22px 18px color-mix(in srgb, var(--color-ink-muted) 32%, transparent));
+}
+
+/* Марка на конверті: її можна взяти, перемістити або зняти */
+.envelope-stamp {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  border-radius: 2px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.envelope-stamp[data-lifted="true"] {
+  opacity: 0;
+}
+
+.envelope-stamp[aria-pressed="true"]::before {
+  box-shadow:
+    0 4px 4px color-mix(in srgb, var(--color-envelope-shade) 55%, transparent),
+    0 12px 14px -2px color-mix(in srgb, var(--color-ink-muted) 40%, transparent);
+}
