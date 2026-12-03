@@ -54,6 +54,12 @@
 | H1, 768 (`text-h1-md`) | Manrope | 32 / 700 | 38 px | `docs/homepage.md` (було 40/46) |
 | H1, 1024 (`text-h1-lg`) | Manrope | 36 / 700 | 43 px | `docs/homepage.md` (було 52/60) |
 | H1, від 1280 (`text-h1-xl`) | Manrope | 40 / 700 | 48 px | `docs/homepage.md` (було 52/60) |
+| H2, 375 (`text-h2`) | Manrope | 24 / 700 | 29 px | `docs/homepage.md`, 120% |
+| H2, 768 (`text-h2-md`) | Manrope | 28 / 700 | 34 px | `docs/homepage.md`, 120% |
+| H2, 1024 (`text-h2-lg`) | Manrope | 30 / 700 | 36 px | `docs/homepage.md`, 120% |
+| H2, від 1280 (`text-h2-xl`) | Manrope | 32 / 700 | 38 px | `docs/homepage.md`, 120% |
+| H3, 375 і 768 (`text-h3`) | Manrope | 20 / 600 | 24 px | `docs/homepage.md`, 120% |
+| H3, від 1024 (`text-h3-lg`) | Manrope | 24 / 600 | 29 px | `docs/homepage.md`, 120% |
 | Привітання | Inter | 20 / 600 | 28 px | змінено (було 24/600) |
 | Основний опис | Inter | 18 / 400 | 28 px | змінено (було 20/400) |
 | Меню | Inter | 16 / 500 | 24 px | змінено (було 16/400) |
@@ -82,6 +88,8 @@
 | «Контакти» і Hero: між колонками 1024 / від 1280 (`columns`, `columns-xl`); у Hero `columns` діє вже з 768 | 40 / 64 px | `docs/homepage.md` |
 | Hero: між H1 і підзаголовком на 1024 (`lg:gap-subtitle-lg`) | 20 px | `docs/homepage.md` |
 | Портрет: макс. ширина на 768 і від 1280 / на 1024 (`max-w-portrait`, `lg:max-w-portrait-lg`) | 480 / 440 px | `docs/homepage.md` |
+| «Про мене»: макс. ширина тексту в `about-experience`, `about-education`, `about-collaboration` (`max-w-text`) | 640 px | `docs/about.md` |
+| «Про мене»: макс. ширина фото знайомства на 768 / від 1024 (`md:max-w-photo`, `lg:max-w-photo-lg`) | 480 / 440 px | `docs/about.md` |
 | Висота кнопки в Hero (розмір `md`: рядок 24 px, padding 2×12, рамка 2×1) | 50 px | рішення автора (у `homepage.md` було 48) |
 | Радіус пілюлі навігації (`rounded-pill`) | повне заокруглення | рішення автора |
 | Радіуси | **8 / 12 / 24 px** | Figma (8: кнопки, 12: картки, 24: портрет) |

@@ -63,6 +63,38 @@
   --text-h1-xl--letter-spacing: 0em;
   --text-h1-xl--font-weight: 700;
 
+  /* H2 адаптивний, висота рядка 120% (docs/homepage.md). Шрифт Manrope: font-heading */
+  --text-h2: 24px; /* 375 */
+  --text-h2--line-height: 29px;
+  --text-h2--letter-spacing: 0em;
+  --text-h2--font-weight: 700;
+
+  --text-h2-md: 28px; /* 768 */
+  --text-h2-md--line-height: 34px;
+  --text-h2-md--letter-spacing: 0em;
+  --text-h2-md--font-weight: 700;
+
+  --text-h2-lg: 30px; /* 1024 */
+  --text-h2-lg--line-height: 36px;
+  --text-h2-lg--letter-spacing: 0em;
+  --text-h2-lg--font-weight: 700;
+
+  --text-h2-xl: 32px; /* 1440 (від 1280) */
+  --text-h2-xl--line-height: 38px;
+  --text-h2-xl--letter-spacing: 0em;
+  --text-h2-xl--font-weight: 700;
+
+  /* H3: 20 на 375 і 768, 24 від 1024 (docs/homepage.md) */
+  --text-h3: 20px;
+  --text-h3--line-height: 24px;
+  --text-h3--letter-spacing: 0em;
+  --text-h3--font-weight: 600;
+
+  --text-h3-lg: 24px;
+  --text-h3-lg--line-height: 29px;
+  --text-h3-lg--letter-spacing: 0em;
+  --text-h3-lg--font-weight: 600;
+
   --text-greeting: 20px;
   --text-greeting--line-height: 28px;
   --text-greeting--letter-spacing: 0em;
@@ -115,6 +147,11 @@
 
   /* ---------- Секція «Hero», лише для неї ---------- */
   --spacing-subtitle-lg: 20px; /* між H1 і підзаголовком на lg (lg:gap-subtitle-lg) */
+
+  /* ---------- Сторінка «Про мене», лише для неї ---------- */
+  --container-text: 640px; /* макс. ширина тексту в секціях about-experience, about-education, about-collaboration (max-w-text) */
+  --container-photo: 480px; /* макс. ширина фото знайомства на md (md:max-w-photo) */
+  --container-photo-lg: 440px; /* макс. ширина фото знайомства від lg (lg:max-w-photo-lg) */
 
   /* ---------- Портрет (компонент Portrait) ---------- */
   --container-portrait: 480px; /* макс. ширина фото на md і від xl (max-w-portrait) */

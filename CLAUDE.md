@@ -44,6 +44,8 @@
   `text-h1-lg` (36/43, 1024), `text-h1-xl` (40/48, від 1280), `text-greeting` (20/28), `text-lead` (18/28),
   `text-menu` (16/24), `text-button` (16/24), `text-card-title` (18/28), `text-card-caption` (14/20).
 - H1 адаптивний: `font-heading text-h1 md:text-h1-md lg:text-h1-lg xl:text-h1-xl`.
+- H2 адаптивний: `font-heading text-h2 md:text-h2-md lg:text-h2-lg xl:text-h2-xl` (24/29, 28/34, 30/36, 32/38; 700).
+- H3: `font-heading text-h3 lg:text-h3-lg` (20/24, від 1024 24/29; 600).
 
 ## Відступи, радіуси й пропорції
 
@@ -56,6 +58,8 @@
   `gap-section md:gap-section-md lg:gap-section-lg xl:gap-section-xl`.
 - Лише для секції «Контакти»: `max-w-contact` (560 px, блок нижче `lg`), `max-w-form` (640 px, форма від `xl`),
   відстань між колонками `gap-columns` (40) і `gap-columns-xl` (64 px); вони діють і в Hero.
+- Лише для сторінки «Про мене» (`docs/about.md`): `max-w-text` (640 px, текст в `AboutExperience`, `AboutCreativity`, `AboutEducation`, `AboutCollaboration`; фото творчих робіт на всю ширину секції),
+  `md:max-w-photo` (480 px) і `lg:max-w-photo-lg` (440 px) для фото знайомства. Колонки знайомства беруть `gap-columns` і `gap-columns-xl`, як Hero.
 - Лише для Hero: `lg:gap-subtitle-lg` (20 px, між H1 і підзаголовком на 1024).
 - Лише для `Portrait`: `max-w-portrait` (480 px; на 1024 `lg:max-w-portrait-lg`, 440 px), `--portrait-fade-from` (65%).
 - Портрет на першому екрані без картки (без підкладки, рамки, тіні, заокруглення), прямо на `canvas`; фото не обрізати.
@@ -121,6 +125,7 @@
 
 - План сайту: `docs/plan.html`
 - Опис головної по секціях: `docs/homepage.md`
+- Опис сторінки «Про мене» (`/about`) по секціях: `docs/about.md`
 - Навігація і футер (спільне для всіх сторінок): `docs/layout.md`
 - Токени: `docs/tokens.md`
 - Storybook: локально `npm run storybook` → http://localhost:6006; опублікованої адреси в проєкті не записано
