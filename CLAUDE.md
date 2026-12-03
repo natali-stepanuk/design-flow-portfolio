@@ -40,10 +40,10 @@
 
 - Шрифти (`src/app/fonts.ts`, `next/font`): `font-body` (Inter), `font-heading` (Manrope: H1 та ім'я в `Logo`).
 - Розміри (`--text-*`, разом із висотою рядка, трекінгом і жирністю; стандартні скинуті):
-  `text-logo-caption` (12/16), `text-h1` (32/36, телефон), `text-h1-md` (40/46, планшет),
-  `text-h1-lg` (52/60, десктоп), `text-greeting` (20/28), `text-lead` (18/28),
+  `text-logo-caption` (12/16), `text-h1` (28/34, 375), `text-h1-md` (32/38, 768),
+  `text-h1-lg` (36/43, 1024), `text-h1-xl` (40/48, від 1280), `text-greeting` (20/28), `text-lead` (18/28),
   `text-menu` (16/24), `text-button` (16/24), `text-card-title` (18/28), `text-card-caption` (14/20).
-- H1 адаптивний: `font-heading text-h1 md:text-h1-md lg:text-h1-lg`.
+- H1 адаптивний: `font-heading text-h1 md:text-h1-md lg:text-h1-lg xl:text-h1-xl`.
 
 ## Відступи, радіуси й пропорції
 
@@ -55,8 +55,9 @@
   між секціями `section` (48), `section-md` (64), `section-lg` (80), `section-xl` (96 px):
   `gap-section md:gap-section-md lg:gap-section-lg xl:gap-section-xl`.
 - Лише для секції «Контакти»: `max-w-contact` (560 px, блок нижче `lg`), `max-w-form` (640 px, форма від `xl`),
-  відстань між колонками `gap-columns` (40) і `gap-columns-xl` (64 px).
-- Лише для `Portrait`: `max-w-portrait` (560 px), `--portrait-fade-from` (65%).
+  відстань між колонками `gap-columns` (40) і `gap-columns-xl` (64 px); вони діють і в Hero.
+- Лише для Hero: `lg:gap-subtitle-lg` (20 px, між H1 і підзаголовком на 1024).
+- Лише для `Portrait`: `max-w-portrait` (480 px; на 1024 `lg:max-w-portrait-lg`, 440 px), `--portrait-fade-from` (65%).
 - Портрет на першому екрані без картки (без підкладки, рамки, тіні, заокруглення), прямо на `canvas`; фото не обрізати.
 
 ## Ширини курсу
@@ -71,6 +72,8 @@
 `sm:` і `2xl:` не використовуються.
 
 ## Секції сторінки
+
+- Шапка sticky: обгортка в `src/app/page.tsx` (`sticky top-0 bg-canvas`); `Header` виставляє `--header-height`, від нього `scroll-padding-top` у `globals.css`.
 
 - Кожна секція сторінки — окремий компонент у `src/components/sections/` (`<Назва>.tsx`).
 - Секції не потребують історій у Storybook.

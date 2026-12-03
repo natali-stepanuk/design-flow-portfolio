@@ -20,14 +20,15 @@ function useCurrentSection(header: React.RefObject<HTMLElement | null>) {
 
   useEffect(() => {
     const update = () => {
-      const line = (header.current?.offsetHeight ?? 0) + 24;
+      /* Шапка має 16 px відступу під пілюлею, тож +8 дає 24 px від її краю. */
+      const line = (header.current?.offsetHeight ?? 0) + 8;
       const atEnd =
         window.scrollY > 0 &&
         window.innerHeight + window.scrollY >=
           document.documentElement.scrollHeight - 1;
       const reached = menu.filter((item) => {
         const section = document.getElementById(item.id);
-        return section !== null && section.getBoundingClientRect().top <= line;
+        return section !== null && section.getBoundingClientRect().top <= line + 1;
       });
       setCurrentId((atEnd ? menu : reached).at(-1)?.id);
     };
@@ -47,6 +48,22 @@ function useCurrentSection(header: React.RefObject<HTMLElement | null>) {
 export function Header() {
   const headerRef = useRef<HTMLElement>(null);
   const currentId = useCurrentSection(headerRef);
+
+  /* Висота sticky-шапки для scroll-padding-top у globals.css. */
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const root = document.documentElement;
+    const sync = () =>
+      root.style.setProperty("--header-height", `${header.offsetHeight}px`);
+    sync();
+    const observer = new ResizeObserver(sync);
+    observer.observe(header);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--header-height");
+    };
+  }, []);
 
   return (
     <header ref={headerRef} className="py-4">

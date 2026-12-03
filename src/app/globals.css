@@ -43,20 +43,25 @@
   --text-logo-caption--font-weight: 400;
 
   /* H1 адаптивний: телефон → планшет → десктоп. Шрифт Manrope: клас font-heading */
-  --text-h1: 32px;
-  --text-h1--line-height: 36px;
+  --text-h1: 28px; /* 375, висота рядка 120% */
+  --text-h1--line-height: 34px;
   --text-h1--letter-spacing: 0em;
   --text-h1--font-weight: 700;
 
-  --text-h1-md: 40px;
-  --text-h1-md--line-height: 46px;
+  --text-h1-md: 32px; /* 768 */
+  --text-h1-md--line-height: 38px;
   --text-h1-md--letter-spacing: 0em;
   --text-h1-md--font-weight: 700;
 
-  --text-h1-lg: 52px;
-  --text-h1-lg--line-height: 60px;
+  --text-h1-lg: 36px; /* 1024 */
+  --text-h1-lg--line-height: 43px;
   --text-h1-lg--letter-spacing: 0em;
   --text-h1-lg--font-weight: 700;
+
+  --text-h1-xl: 40px; /* 1440 (від 1280) */
+  --text-h1-xl--line-height: 48px;
+  --text-h1-xl--letter-spacing: 0em;
+  --text-h1-xl--font-weight: 700;
 
   --text-greeting: 20px;
   --text-greeting--line-height: 28px;
@@ -108,8 +113,12 @@
   --spacing-columns: 40px; /* між колонками на lg (gap-columns) */
   --spacing-columns-xl: 64px; /* між колонками від xl (gap-columns-xl) */
 
+  /* ---------- Секція «Hero», лише для неї ---------- */
+  --spacing-subtitle-lg: 20px; /* між H1 і підзаголовком на lg (lg:gap-subtitle-lg) */
+
   /* ---------- Портрет (компонент Portrait) ---------- */
-  --container-portrait: 560px; /* макс. ширина фото на першому екрані (max-w-portrait) */
+  --container-portrait: 480px; /* макс. ширина фото на md і від xl (max-w-portrait) */
+  --container-portrait-lg: 440px; /* макс. ширина фото на lg (lg:max-w-portrait-lg) */
   --portrait-fade-from: 65%; /* з якої висоти фото починає розчинятися донизу */
 
   /* Відстані між секціями: без префікса (375), md: (768), lg: (1024), xl: (від 1280) */
@@ -117,6 +126,25 @@
   --spacing-section-md: 64px;
   --spacing-section-lg: 80px;
   --spacing-section-xl: 96px;
+}
+
+/*
+  ---------- Якорі та sticky-шапка ----------
+  Заголовок секції після переходу зупиняється на 24 px нижче навігації.
+  --header-height виставляє Header. Прокручування плавне, з reduced-motion миттєве.
+*/
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* 16 px нижнього відступу шапки + 8 = 24 px від нижнього краю пілюлі */
+    scroll-padding-top: calc(var(--header-height, 0px) + 8px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 }
 
 /* ---------- Portrait: нижній край фото розчиняється у фон ---------- */
@@ -153,3 +181,4 @@
 @media (prefers-reduced-motion: reduce) {
   .nav-pill { animation: none; }
 }
+

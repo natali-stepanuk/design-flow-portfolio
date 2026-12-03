@@ -30,7 +30,7 @@ export function Portrait({
       alt={alt}
       priority={priority}
       sizes="(min-width: 1024px) 45vw, 100vw"
-      className={`portrait mx-auto h-auto w-full max-w-portrait lg:mr-0 lg:ml-auto ${mirrored ? "-scale-x-100" : ""}`.trim()}
+      className={`portrait h-auto w-full max-w-portrait lg:ml-auto lg:max-w-portrait-lg xl:max-w-portrait ${mirrored ? "-scale-x-100" : ""}`.trim()}
     />
   );
 }

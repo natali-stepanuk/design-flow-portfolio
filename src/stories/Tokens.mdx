@@ -40,16 +40,20 @@ import { Meta, ColorPalette, ColorItem } from "@storybook/addon-docs/blocks";
     <div className="text-logo-caption">UX/UI Designer</div>
   </div>
   <div>
-    <div className="text-card-caption text-ink-muted">text-h1 (телефон)</div>
+    <div className="text-card-caption text-ink-muted">text-h1 (375)</div>
     <div className="font-heading text-h1">Заголовок першого екрана</div>
   </div>
   <div>
-    <div className="text-card-caption text-ink-muted">text-h1-md (планшет)</div>
+    <div className="text-card-caption text-ink-muted">text-h1-md (768)</div>
     <div className="font-heading text-h1-md">Заголовок першого екрана</div>
   </div>
   <div>
-    <div className="text-card-caption text-ink-muted">text-h1-lg (десктоп)</div>
+    <div className="text-card-caption text-ink-muted">text-h1-lg (1024)</div>
     <div className="font-heading text-h1-lg">Заголовок першого екрана</div>
+  </div>
+  <div>
+    <div className="text-card-caption text-ink-muted">text-h1-xl (від 1280)</div>
+    <div className="font-heading text-h1-xl">Заголовок першого екрана</div>
   </div>
   <div>
     <div className="text-card-caption text-ink-muted">text-greeting</div>
@@ -114,7 +118,7 @@ import { Meta, ColorPalette, ColorItem } from "@storybook/addon-docs/blocks";
   <div className="w-full max-w-contact h-2 bg-accent" />
   <div><span className="text-ink">max-w-form</span> = <code>--container-form</code>: форма від xl.</div>
   <div className="w-full max-w-form h-2 bg-accent" />
-  <div><span className="text-ink">gap-columns</span> і <span className="text-ink">gap-columns-xl</span>: відстань між колонками на lg і від xl.</div>
+  <div><span className="text-ink">gap-columns</span> і <span className="text-ink">gap-columns-xl</span>: відстань між колонками на lg і від xl (у Hero `gap-columns` діє вже з md).</div>
   <div className="flex gap-columns"><div className="size-8 bg-accent" /><div className="size-8 bg-accent" /></div>
   <div className="flex gap-columns-xl"><div className="size-8 bg-accent" /><div className="size-8 bg-accent" /></div>
 </div>
@@ -123,7 +127,7 @@ import { Meta, ColorPalette, ColorItem } from "@storybook/addon-docs/blocks";
 
 <div className="sb-unstyled font-body text-card-caption text-ink-muted flex flex-col gap-2">
   <div>
-    <span className="text-ink">max-w-portrait</span> = <code>--container-portrait</code>: максимальна ширина фото на першому екрані (560 px).
+    <span className="text-ink">max-w-portrait</span> = <code>--container-portrait</code>: максимальна ширина фото на 768 і від 1280 (480 px); <span className="text-ink">lg:max-w-portrait-lg</span> = <code>--container-portrait-lg</code>: на 1024 (440 px).
   </div>
   <div>
     <span className="text-ink">--portrait-fade-from</span>: з якої висоти фото починає розчинятися донизу (65%).
