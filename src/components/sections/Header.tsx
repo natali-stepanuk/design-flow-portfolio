@@ -5,10 +5,10 @@ import { Logo } from "../Logo/Logo";
 import { Navigation } from "../Navigation/Navigation";
 
 const menu = [
-  { id: "services", label: "Послуги", href: "#services" },
-  { id: "process", label: "Процес роботи", href: "#process" },
-  { id: "about", label: "Про мене", href: "#about" },
-  { id: "contacts", label: "Контакти", href: "#contacts" },
+  { id: "services", label: "Послуги", href: "/#services" },
+  { id: "process", label: "Процес роботи", href: "/#process" },
+  { id: "about", label: "Про мене", href: "/#about" },
+  { id: "contacts", label: "Контакти", href: "/#contacts" },
 ];
 
 /*
@@ -67,7 +67,7 @@ export function Header() {
 
   return (
     <header ref={headerRef} className="py-4">
-      <Navigation brand={<Logo />} items={menu} activeId={currentId} />
+      <Navigation brand={<Logo href="/#top" />} items={menu} activeId={currentId} />
     </header>
   );
 }

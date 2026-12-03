@@ -133,7 +133,7 @@ export function Navigation({
                   href={item.href}
                   aria-current={
                     isActive
-                      ? item.href.startsWith("#")
+                      ? item.href.includes("#")
                         ? "location"
                         : "page"
                       : undefined
