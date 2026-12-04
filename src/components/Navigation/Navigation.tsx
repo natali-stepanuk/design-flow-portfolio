@@ -107,7 +107,14 @@ export function Navigation({
       className="nav-pill flex w-full items-center justify-between gap-4 rounded-pill border border-border-interactive py-2 pr-2 pl-6"
     >
       {brand}
-      <div ref={rootRef} className="relative ml-auto">
+      <div
+        ref={rootRef}
+        className="relative ml-auto"
+        onBlur={(event) => {
+          /* Фокус пішов за межі меню (Tab / Shift+Tab): закриваємо, щоб панель не висіла відкритою. */
+          if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+        }}
+      >
         <div ref={toggleRef} className="lg:hidden">
           <Button
             variant="secondary"

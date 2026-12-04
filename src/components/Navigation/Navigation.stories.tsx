@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { expect, userEvent, within } from "storybook/test";
 import { Logo } from "../Logo/Logo";
+import { Header } from "../sections/Header";
 import { Navigation } from "./Navigation";
 
 const items = [
@@ -43,7 +45,9 @@ const docs = `
 
 - Нижче 1024 px (\`lg\`) пункти ховаються, показується кнопка (\`Button\`, варіант \`secondary\`) з іконкою бургера, \`aria-label\` і \`aria-expanded\`. У відкритому стані іконка стає хрестиком. Кнопка без рамки на телефоні й планшеті; контур фокуса лишається.
 - Відкрите меню — панель під кнопкою, вирівняна по правому краю, поверх контенту: фон \`canvas\`, межа \`border-interactive\`, кути \`rounded-card\`. Контент під нею не зсувається.
-- Закривається клавішею **Escape** (фокус повертається на кнопку), кліком поза меню або вибором пункту.
+- Кнопка відкриває меню клавішами Enter і Space, має \`aria-expanded\` та \`aria-controls\`. Закрите меню недоступне для Tab.
+- Закривається клавішею **Escape** (фокус повертається на кнопку), кліком поза меню, вибором пункту (і поточного теж) або коли фокус виходить за межі меню (Tab, Shift+Tab).
+- Історії \`RouteHome\`, \`RouteAbout\`, \`RouteContact\` показують реальну шапку з активним пунктом за маршрутом (\`usePathname\`), \`MenuClosed\` і \`MenuOpen\` — мобільне меню.
 
 ## Токени
 
@@ -111,3 +115,62 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+
+/*
+  Реальна шапка сайту з підміненою адресою (usePathname): активний пункт
+  визначається маршрутом, як на сайті.
+*/
+const route = (pathname: string): Story => ({
+  render: () => <Header />,
+  parameters: { nextjs: { navigation: { pathname } } },
+  globals: { viewport: { value: "desktop", isRotated: false } },
+});
+
+/** Маршрут `/`: окремого активного пункту немає, його визначають секції під час прокручування. */
+export const RouteHome: Story = route("/");
+
+/** Маршрут `/about`: активний «Про мене» (`aria-current="page"`). */
+export const RouteAbout: Story = {
+  ...route("/about"),
+  play: async ({ canvasElement }) => {
+    const link = within(canvasElement).getByRole("link", { name: "Про мене" });
+    await expect(link).toHaveAttribute("aria-current", "page");
+  },
+};
+
+/** Маршрут `/contact`: активний «Контакти» (`aria-current="page"`). */
+export const RouteContact: Story = {
+  ...route("/contact"),
+  play: async ({ canvasElement }) => {
+    const link = within(canvasElement).getByRole("link", { name: "Контакти" });
+    await expect(link).toHaveAttribute("aria-current", "page");
+  },
+};
+
+const mobile: Story = {
+  render: () => <Header />,
+  parameters: { nextjs: { navigation: { pathname: "/about" } } },
+  globals: { viewport: { value: "mobile1", isRotated: false } },
+};
+
+/** Мобільне меню закрите: кнопка з `aria-expanded="false"`, пунктів немає в порядку Tab. */
+export const MenuClosed: Story = {
+  ...mobile,
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).getByRole("button", { name: "Меню" });
+    await expect(button).toHaveAttribute("aria-expanded", "false");
+  },
+};
+
+/** Мобільне меню відкрите: `aria-expanded="true"`, кнопка змінюється на «Закрити». */
+export const MenuOpen: Story = {
+  ...mobile,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Меню" }));
+    await expect(canvas.getByRole("button", { name: "Закрити" })).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+  },
+};
