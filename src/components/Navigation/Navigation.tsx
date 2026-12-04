@@ -2,7 +2,6 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { Button } from "../Button/Button";
 
 export interface NavigationItem {
   /** Унікальний ідентифікатор пункту, за ним визначається активний пункт. */
@@ -29,12 +28,8 @@ export interface NavigationProps {
 }
 
 const itemBase =
-  "group relative block w-fit rounded-control px-4 py-4 font-body text-menu lg:px-3 lg:py-3 " +
-  "transition-colors duration-200 hover:text-accent-text " +
+  "group relative block w-fit rounded-control px-4 py-4 font-pearl text-pearl-menu text-brand-chocolate lg:px-3 lg:py-3 " +
   "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
-
-const itemDefault = "text-ink-muted";
-const itemActive = "text-accent-text";
 
 /**
  * Крапка під пунктом (hover і активний): порожній елемент із товстою теракотовою межею.
@@ -42,7 +37,7 @@ const itemActive = "text-accent-text";
  * половину розміру) робить його круглим без довільних значень.
  */
 const dot =
-  "pointer-events-none absolute inset-x-0 bottom-2 mx-auto size-0 rounded-card border-3 border-accent-text " +
+  "pointer-events-none absolute inset-x-0 bottom-2 mx-auto size-0 rounded-card border-3 border-brand-clay " +
   "transition-opacity duration-300 motion-reduce:transition-none";
 
 /** Іконка кнопки меню: три риски, у відкритому стані хрестик. */
@@ -74,7 +69,7 @@ export function Navigation({
   closeLabel = "Закрити",
 }: NavigationProps) {
   const [open, setOpen] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLDivElement>(null);
   const listId = useId();
 
@@ -101,64 +96,65 @@ export function Navigation({
     };
   }, [open]);
 
+  const renderItems = (extra = "") =>
+    items.map((item) => {
+      const isActive = item.id === activeId;
+      return (
+        <li key={item.id}>
+          <a
+            href={item.href}
+            aria-current={isActive ? (item.href.includes("#") ? "location" : "page") : undefined}
+            onClick={() => setOpen(false)}
+            className={`${itemBase} ${extra}`.trim()}
+          >
+            {item.label}
+            <span
+              aria-hidden="true"
+              className={`${dot} ${isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}
+            />
+          </a>
+        </li>
+      );
+    });
+
+  /*
+    Пілюля (.pearl-shimmer) обрізає свій вміст, тому мобільна панель лежить поруч із нею,
+    у спільній обгортці nav, а не всередині.
+  */
   return (
     <nav
+      ref={rootRef}
       aria-label={label}
-      className="nav-pill flex w-full items-center justify-between gap-4 rounded-pill border border-border-interactive py-2 pr-2 pl-6"
+      className="relative w-full"
+      onBlur={(event) => {
+        /* Фокус пішов за межі меню (Tab / Shift+Tab): закриваємо, щоб панель не висіла відкритою. */
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
     >
-      {brand}
-      <div
-        ref={rootRef}
-        className="relative ml-auto"
-        onBlur={(event) => {
-          /* Фокус пішов за межі меню (Tab / Shift+Tab): закриваємо, щоб панель не висіла відкритою. */
-          if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
-        }}
-      >
+      <div className="pearl-shimmer flex w-full items-center justify-between gap-4 rounded-pill border border-brand-champagne px-6 py-3 shadow-pearl-nav">
+        {brand}
+        <ul className="hidden items-center gap-2 lg:flex">{renderItems()}</ul>
         <div ref={toggleRef} className="lg:hidden">
-          <Button
-            variant="secondary"
-            className="border-transparent"
+          <button
+            type="button"
             aria-label={open ? closeLabel : openLabel}
             aria-expanded={open}
-            aria-controls={listId}
+            aria-controls={open ? listId : undefined}
             onClick={() => setOpen((value) => !value)}
+            className="cursor-pointer rounded-control p-3 text-brand-chocolate focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
           >
             <MenuIcon open={open} />
-          </Button>
+          </button>
         </div>
-
+      </div>
+      {open ? (
         <ul
           id={listId}
-          className={`${open ? "flex" : "hidden"} absolute right-0 top-full z-10 mt-2 w-max flex-col gap-2 rounded-card border border-border-interactive bg-canvas p-2 lg:static lg:mt-0 lg:flex lg:flex-row lg:gap-2 lg:border-0 lg:bg-transparent lg:p-0`}
+          className="absolute inset-x-0 top-full z-10 mt-2 flex flex-col rounded-card border border-brand-champagne bg-pearl-light p-2 shadow-pearl-panel lg:hidden"
         >
-          {items.map((item) => {
-            const isActive = item.id === activeId;
-            return (
-              <li key={item.id}>
-                <a
-                  href={item.href}
-                  aria-current={
-                    isActive
-                      ? item.href.includes("#")
-                        ? "location"
-                        : "page"
-                      : undefined
-                  }
-                  onClick={() => setOpen(false)}
-                  className={`${itemBase} ${isActive ? itemActive : itemDefault}`}
-                >
-                  {item.label}
-                  <span
-                    aria-hidden="true"
-                    className={`${dot} ${isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}
-                  />
-                </a>
-              </li>
-            );
-          })}
+          {renderItems("w-full")}
         </ul>
-      </div>
+      ) : null}
     </nav>
   );
 }

@@ -20,8 +20,8 @@ const docs = `
 ## Токени
 
 - Кольори: \`ink\`, \`accent-text\`, \`focus-ring\`.
-- Ім'я: \`font-heading\` (Manrope), \`text-card-title\` (18), від 768 \`text-greeting\` (20).
-- Підпис: \`font-body\` (Inter), \`text-logo-caption\` (12).
+- Ім'я: \`font-pearl\` (Golos Text), \`text-pearl-card-title\` (18), від 768 \`text-pearl-greeting\` (20), колір \`brand-chocolate\`.
+- Підпис: \`font-pearl\`, \`text-pearl-logo-caption\` (12), колір \`brand-chocolate\`.
 - Між рядками 4 px (\`gap-1\`), радіус контуру \`rounded-control\`.
 
 ## Коли використовувати

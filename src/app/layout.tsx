@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/sections/Footer";
 import { Header } from "@/components/sections/Header";
-import { inter, manrope } from "./fonts";
+import { golos } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -21,10 +21,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="uk"
-      className={`${inter.variable} ${manrope.variable} h-full antialiased`}
+      className={`${golos.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-canvas font-body text-ink">
-        <div>
+        <div className="overflow-x-clip">
           {/* Sticky-шапка: фон canvas на всю ширину, контент у тих самих межах, що й сторінка. */}
           <div className={`sticky top-0 z-10 bg-canvas ${sidePadding}`}>
             <div className="mx-auto w-full max-w-page">

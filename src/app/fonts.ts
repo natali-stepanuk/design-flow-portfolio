@@ -1,16 +1,9 @@
-import { Inter, Manrope } from "next/font/google";
+import { Golos_Text } from "next/font/google";
 
-// Inter — основний шрифт інтерфейсу. Підключається як змінна CSS --font-inter,
-// яку токен --font-body у globals.css підхоплює.
-export const inter = Inter({
+// Golos Text — єдиний шрифт сайту (Warm Pearl Glass): змінна CSS --font-golos,
+// токени --font-body, --font-heading і --font-pearl у globals.css. Підтримує українську кирилицю.
+export const golos = Golos_Text({
   subsets: ["latin", "cyrillic"],
   display: "swap",
-  variable: "--font-inter",
-});
-
-// Manrope — лише для заголовка H1 (токен --font-heading).
-export const manrope = Manrope({
-  subsets: ["latin", "cyrillic"],
-  display: "swap",
-  variable: "--font-manrope",
+  variable: "--font-golos",
 });

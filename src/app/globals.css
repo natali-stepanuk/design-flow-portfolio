@@ -31,8 +31,8 @@
   --color-card-inner-3: #f1ede6;
 
   /* ---------- Шрифти ---------- */
-  --font-body: var(--font-inter), system-ui, sans-serif;
-  --font-heading: var(--font-manrope), var(--font-inter), system-ui, sans-serif;
+  --font-body: var(--font-golos), system-ui, sans-serif; /* Golos Text, Warm Pearl Glass */
+  --font-heading: var(--font-golos), system-ui, sans-serif;
 
   /* ---------- Текст: розмір + висота рядка, трекінг, жирність ---------- */
   --text-*: initial;
@@ -67,22 +67,22 @@
   --text-h2: 24px; /* 375 */
   --text-h2--line-height: 29px;
   --text-h2--letter-spacing: 0em;
-  --text-h2--font-weight: 700;
+  --text-h2--font-weight: 600;
 
   --text-h2-md: 28px; /* 768 */
   --text-h2-md--line-height: 34px;
   --text-h2-md--letter-spacing: 0em;
-  --text-h2-md--font-weight: 700;
+  --text-h2-md--font-weight: 600;
 
   --text-h2-lg: 30px; /* 1024 */
   --text-h2-lg--line-height: 36px;
   --text-h2-lg--letter-spacing: 0em;
-  --text-h2-lg--font-weight: 700;
+  --text-h2-lg--font-weight: 600;
 
   --text-h2-xl: 32px; /* 1440 (від 1280) */
   --text-h2-xl--line-height: 38px;
   --text-h2-xl--letter-spacing: 0em;
-  --text-h2-xl--font-weight: 700;
+  --text-h2-xl--font-weight: 600;
 
   /* H3: 20 на 375 і 768, 24 від 1024 (docs/homepage.md) */
   --text-h3: 20px;
@@ -189,36 +189,6 @@
   -webkit-mask-image: linear-gradient(to bottom, black var(--portrait-fade-from), transparent 100%);
   mask-image: linear-gradient(to bottom, black var(--portrait-fade-from), transparent 100%);
 }
-
-/*
-  ---------- Navigation: перламутровий перелив пілюлі ----------
-  Відтінки світлі, щоб текст меню (ink-muted, accent-text) лишався читабельним.
-*/
-.nav-pill {
-  background-image: linear-gradient(
-    105deg,
-    var(--color-canvas) 0%,
-    color-mix(in srgb, var(--color-card-1) 50%, var(--color-canvas)) 18%,
-    var(--color-card-inner-3) 34%,
-    color-mix(in srgb, var(--color-accent) 14%, var(--color-canvas)) 52%,
-    var(--color-canvas) 66%,
-    color-mix(in srgb, var(--color-surface) 70%, var(--color-canvas)) 84%,
-    var(--color-canvas) 100%
-  );
-  background-size: 300% 100%;
-  background-origin: border-box;
-  animation: nav-pearl 16s ease-in-out infinite alternate;
-}
-
-@keyframes nav-pearl {
-  from { background-position: 0% 0; }
-  to { background-position: 100% 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nav-pill { animation: none; }
-}
-
 
 /*
   ---------- Сторінка «Контакти»: оформлення (docs/contact.md, docs/tokens.md розділ 9) ----------
@@ -863,4 +833,622 @@
   box-shadow:
     0 4px 4px color-mix(in srgb, var(--color-envelope-shade) 55%, transparent),
     0 12px 14px -2px color-mix(in srgb, var(--color-ink-muted) 40%, transparent);
+}
+
+
+/*
+  ---------- Warm Pearl Glass: бренд-палітра, градієнти, скло (docs/tokens.md, розділ 10) ----------
+  Єдине джерело нового візуального напряму. НЕ застосовано до готових сторінок: лише Storybook
+  (Foundations/Warm Pearl Glass, GlassButton, PearlPanel, GlassCard, SectionTransition).
+  Наявні токени (canvas, accent, envelope-* тощо) не змінено; звірка з палітрою в docs/tokens.md.
+  HEX-коди палітри незмінні й записані лише тут; усюди далі, зокрема в градієнтах, тільки токени.
+*/
+@theme static {
+  /* Бренд-палітра: затверджені HEX, не змінювати */
+  --color-brand-milk: #fffaf3;
+  --color-brand-cream: #f5f1ec;
+  --color-brand-champagne: #e7c9ae;
+  --color-brand-powder: #dfa58e;
+  --color-brand-terracotta: #e57d58;
+  --color-brand-clay: #ad5b42;
+  --color-brand-chestnut: #753c30;
+  --color-brand-chocolate: #30221e;
+
+  /* Функціональний колір успіху (контраст 5,75:1 на canvas); помилка `danger` і фокус `focus-ring` без змін */
+  --color-success: #1f6b45;
+
+  /* Прозорість: затемнення під світлим текстом на Terracotta Glass, скляні заливки, краї */
+  --color-glass-scrim: color-mix(in srgb, var(--color-brand-chocolate) 50%, transparent); /* під текстом на Terracotta Glass: мін. контраст milk 6,15:1 */
+  --color-glass-fill: color-mix(in srgb, var(--color-brand-milk) 70%, transparent); /* скляна картка; не прозоріша за 70 % */
+  --color-glass-fill-strong: color-mix(in srgb, var(--color-brand-milk) 85%, transparent); /* внутрішня плашка під текстом на rose */
+  --color-glass-edge: color-mix(in srgb, var(--color-brand-milk) 80%, transparent); /* світла кромка скла */
+  --color-glass-edge-soft: color-mix(in srgb, var(--color-brand-milk) 45%, transparent);
+  --color-glass-edge-dark: color-mix(in srgb, var(--color-brand-chocolate) 35%, transparent); /* темна кромка на насиченому склі */
+
+  /* Градієнти (HEX збігаються із затвердженими; 135°) */
+  --background-image-pearl-light: linear-gradient(135deg, var(--color-brand-milk) 0%, var(--color-brand-champagne) 50%, var(--color-brand-powder) 100%);
+  --background-image-rose-champagne: linear-gradient(135deg, var(--color-brand-champagne) 0%, var(--color-brand-powder) 50%, var(--color-brand-clay) 100%);
+  --background-image-terracotta-glass: linear-gradient(135deg, var(--color-brand-terracotta) 0%, var(--color-brand-clay) 50%, var(--color-brand-chestnut) 100%);
+  --background-image-deep-luxury: linear-gradient(135deg, var(--color-brand-clay) 0%, var(--color-brand-chestnut) 50%, var(--color-brand-chocolate) 100%);
+
+  /* Відблиски */
+  --background-image-glass-gloss: linear-gradient(180deg, color-mix(in srgb, var(--color-brand-milk) 28%, transparent), transparent); /* верхня кромка кнопки; висота обмежена 30 %, під текст не заходить */
+  --background-image-glass-sheen: linear-gradient(110deg, transparent 30%, color-mix(in srgb, var(--color-brand-milk) 12%, transparent) 50%, transparent 70%); /* смуга, що проходить при hover; пік 12 % зберігає контраст тексту ≥4,5:1 */
+  --background-image-glass-sheen-card: linear-gradient(110deg, transparent 30%, color-mix(in srgb, var(--color-brand-milk) 55%, transparent) 50%, transparent 70%); /* для скляних карток (текст chocolate, запас великий) */
+
+  /* Тіні (теплі, з палітри) */
+  --shadow-glass-primary:
+    0 10px 22px -10px color-mix(in srgb, var(--color-brand-chestnut) 70%, transparent),
+    0 2px 4px color-mix(in srgb, var(--color-brand-chocolate) 22%, transparent),
+    inset 0 1px 0 var(--color-glass-edge-soft),
+    inset 0 -3px 8px color-mix(in srgb, var(--color-brand-chocolate) 28%, transparent);
+  --shadow-glass-primary-hover:
+    0 16px 28px -10px color-mix(in srgb, var(--color-brand-chestnut) 75%, transparent),
+    0 3px 6px color-mix(in srgb, var(--color-brand-chocolate) 26%, transparent),
+    inset 0 1px 0 var(--color-glass-edge),
+    inset 0 -3px 8px color-mix(in srgb, var(--color-brand-chocolate) 28%, transparent);
+  --shadow-glass-pressed:
+    0 3px 8px -4px color-mix(in srgb, var(--color-brand-chestnut) 60%, transparent),
+    inset 0 3px 8px color-mix(in srgb, var(--color-brand-chocolate) 38%, transparent);
+  --shadow-glass-secondary:
+    0 8px 18px -10px color-mix(in srgb, var(--color-brand-clay) 55%, transparent),
+    inset 0 1px 0 var(--color-glass-edge),
+    inset 0 -2px 6px color-mix(in srgb, var(--color-brand-powder) 55%, transparent);
+  --shadow-glass-secondary-hover:
+    0 14px 24px -10px color-mix(in srgb, var(--color-brand-clay) 60%, transparent),
+    inset 0 1px 0 var(--color-glass-edge),
+    inset 0 -2px 6px color-mix(in srgb, var(--color-brand-powder) 65%, transparent);
+  --shadow-glass-secondary-pressed:
+    0 2px 6px -3px color-mix(in srgb, var(--color-brand-clay) 50%, transparent),
+    inset 0 3px 8px color-mix(in srgb, var(--color-brand-clay) 28%, transparent);
+  --shadow-pearl-panel:
+    0 24px 48px -24px color-mix(in srgb, var(--color-brand-chestnut) 45%, transparent),
+    inset 0 1px 0 var(--color-glass-edge);
+  --shadow-glass-card:
+    0 16px 32px -18px color-mix(in srgb, var(--color-brand-chestnut) 50%, transparent),
+    inset 0 1px 0 var(--color-glass-edge);
+
+  /* Рух */
+  --glass-duration: 240ms; /* підйом і тіні кнопки */
+  --glass-sheen-duration: 900ms; /* прохід відблиску */
+  --glass-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --glass-spin-duration: 800ms; /* спінер завантаження */
+  --glass-blur: 16px; /* розмиття скла; saturate 170 % як у кришки конверта */
+}
+
+/*
+  ---------- Warm Pearl Glass: типографіка (Golos Text), на погодженні ----------
+  Розміри й висоти рядка ті самі, що в наявних токенах `--text-*`; змінено лише шрифт і жирність:
+  H1 700; H2, H3 600; основний і допоміжний текст 400; навігація 500; кнопки 600.
+  Наявні `--font-*` і `--text-*` не змінені, сторінки лишаються на Inter/Manrope.
+*/
+@theme static {
+  --font-pearl: var(--font-golos), system-ui, sans-serif;
+
+  --text-pearl-h1: 28px;
+  --text-pearl-h1--line-height: 34px;
+  --text-pearl-h1--letter-spacing: 0em;
+  --text-pearl-h1--font-weight: 700;
+  --text-pearl-h1-md: 32px;
+  --text-pearl-h1-md--line-height: 38px;
+  --text-pearl-h1-md--letter-spacing: 0em;
+  --text-pearl-h1-md--font-weight: 700;
+  --text-pearl-h1-lg: 36px;
+  --text-pearl-h1-lg--line-height: 43px;
+  --text-pearl-h1-lg--letter-spacing: 0em;
+  --text-pearl-h1-lg--font-weight: 700;
+  --text-pearl-h1-xl: 40px;
+  --text-pearl-h1-xl--line-height: 48px;
+  --text-pearl-h1-xl--letter-spacing: 0em;
+  --text-pearl-h1-xl--font-weight: 700;
+  --text-pearl-h2: 24px;
+  --text-pearl-h2--line-height: 29px;
+  --text-pearl-h2--letter-spacing: 0em;
+  --text-pearl-h2--font-weight: 600;
+  --text-pearl-h2-md: 28px;
+  --text-pearl-h2-md--line-height: 34px;
+  --text-pearl-h2-md--letter-spacing: 0em;
+  --text-pearl-h2-md--font-weight: 600;
+  --text-pearl-h2-lg: 30px;
+  --text-pearl-h2-lg--line-height: 36px;
+  --text-pearl-h2-lg--letter-spacing: 0em;
+  --text-pearl-h2-lg--font-weight: 600;
+  --text-pearl-h2-xl: 32px;
+  --text-pearl-h2-xl--line-height: 38px;
+  --text-pearl-h2-xl--letter-spacing: 0em;
+  --text-pearl-h2-xl--font-weight: 600;
+  --text-pearl-h3: 20px;
+  --text-pearl-h3--line-height: 24px;
+  --text-pearl-h3--letter-spacing: 0em;
+  --text-pearl-h3--font-weight: 600;
+  --text-pearl-h3-lg: 24px;
+  --text-pearl-h3-lg--line-height: 29px;
+  --text-pearl-h3-lg--letter-spacing: 0em;
+  --text-pearl-h3-lg--font-weight: 600;
+  --text-pearl-greeting: 20px;
+  --text-pearl-greeting--line-height: 28px;
+  --text-pearl-greeting--letter-spacing: 0em;
+  --text-pearl-greeting--font-weight: 600;
+  --text-pearl-lead: 18px;
+  --text-pearl-lead--line-height: 28px;
+  --text-pearl-lead--letter-spacing: 0em;
+  --text-pearl-lead--font-weight: 400;
+  --text-pearl-menu: 16px;
+  --text-pearl-menu--line-height: 24px;
+  --text-pearl-menu--letter-spacing: 0em;
+  --text-pearl-menu--font-weight: 500;
+  --text-pearl-button: 16px;
+  --text-pearl-button--line-height: 24px;
+  --text-pearl-button--letter-spacing: 0em;
+  --text-pearl-button--font-weight: 600;
+  --text-pearl-card-title: 18px;
+  --text-pearl-card-title--line-height: 28px;
+  --text-pearl-card-title--letter-spacing: 0em;
+  --text-pearl-card-title--font-weight: 600;
+  --text-pearl-card-caption: 14px;
+  --text-pearl-card-caption--line-height: 20px;
+  --text-pearl-card-caption--letter-spacing: 0em;
+  --text-pearl-card-caption--font-weight: 400;
+  --text-pearl-logo-caption: 12px;
+  --text-pearl-logo-caption--line-height: 16px;
+  --text-pearl-logo-caption--letter-spacing: 0em;
+  --text-pearl-logo-caption--font-weight: 400;
+}
+
+/* ---------- GlassButton ---------- */
+.glass-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    transform var(--glass-duration) var(--glass-ease),
+    box-shadow var(--glass-duration) var(--glass-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.glass-btn > .glass-btn-label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* верхній відблиск: лише верхня третина, текст не перекриває */
+.glass-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 70% 0;
+  z-index: 0;
+  background-image: var(--background-image-glass-gloss);
+  pointer-events: none;
+}
+
+/* смуга світла, що проходить при hover */
+.glass-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--background-image-glass-sheen);
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+
+.glass-btn-primary {
+  /* затемнення під світлим текстом + Terracotta Glass */
+  background-image:
+    linear-gradient(var(--color-glass-scrim), var(--color-glass-scrim)),
+    var(--background-image-terracotta-glass);
+  border-color: var(--color-glass-edge-dark);
+  color: var(--color-brand-milk);
+  box-shadow: var(--shadow-glass-primary);
+}
+
+.glass-btn-secondary {
+  background-image: var(--background-image-pearl-light);
+  border-color: var(--color-brand-clay);
+  color: var(--color-brand-chocolate);
+  box-shadow: var(--shadow-glass-secondary);
+}
+
+.glass-btn-secondary::after {
+  background-image: var(--background-image-glass-sheen-card);
+}
+
+@media (hover: hover) {
+  .glass-btn:not([aria-disabled="true"]):hover {
+    transform: translateY(-1px);
+  }
+  .glass-btn-primary:not([aria-disabled="true"]):hover {
+    box-shadow: var(--shadow-glass-primary-hover);
+  }
+  .glass-btn-secondary:not([aria-disabled="true"]):hover {
+    box-shadow: var(--shadow-glass-secondary-hover);
+  }
+  .glass-btn:not([aria-disabled="true"]):hover::after {
+    transform: translateX(130%);
+    transition: transform var(--glass-sheen-duration) ease;
+  }
+}
+
+.glass-btn:not([aria-disabled="true"]):active {
+  transform: translateY(0) scale(0.98);
+}
+.glass-btn-primary:not([aria-disabled="true"]):active {
+  box-shadow: var(--shadow-glass-pressed);
+}
+.glass-btn-secondary:not([aria-disabled="true"]):active {
+  box-shadow: var(--shadow-glass-secondary-pressed);
+}
+
+/* Disabled: пласка, без скла й відблиску (як у Button) */
+.glass-btn[aria-disabled="true"] {
+  background-image: none;
+  background-color: var(--color-surface);
+  border-color: var(--color-line);
+  color: var(--color-ink-muted);
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+.glass-btn[aria-disabled="true"]::before,
+.glass-btn[aria-disabled="true"]::after {
+  display: none;
+}
+
+/* Loading: клік блокується, спінер на currentColor, без відблиску */
+.glass-btn[aria-busy="true"] {
+  pointer-events: none;
+}
+.glass-btn[aria-busy="true"]::after {
+  display: none;
+}
+.glass-btn-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 9999px;
+  animation: glass-spin var(--glass-spin-duration) linear infinite;
+}
+@keyframes glass-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-btn,
+  .glass-btn::after {
+    transition: none;
+  }
+  .glass-btn:not([aria-disabled="true"]):hover,
+  .glass-btn:not([aria-disabled="true"]):active {
+    transform: none;
+  }
+  .glass-btn::after {
+    display: none; /* відблиск при hover не показуємо */
+  }
+  .glass-btn-spinner {
+    animation: none; /* статичне кільце з розривом, стан «завантаження» читає aria-busy */
+  }
+}
+
+/* ---------- Перламутрові панелі, скляні картки, переходи між секціями ---------- */
+.pearl-panel-rose-plate {
+  background-color: var(--color-glass-fill-strong);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+}
+
+.glass-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--color-glass-fill);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  box-shadow: var(--shadow-glass-card);
+  transition: transform var(--glass-duration) var(--glass-ease);
+}
+.glass-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--background-image-glass-sheen-card);
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+.glass-card > * {
+  position: relative;
+  z-index: 1;
+}
+@media (hover: hover) {
+  a.glass-card:hover {
+    transform: translateY(-2px);
+  }
+  a.glass-card:hover::after {
+    transform: translateX(130%);
+    transition: transform var(--glass-sheen-duration) ease;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-card { transition: none; }
+  a.glass-card:hover { transform: none; }
+  .glass-card::after { display: none; }
+}
+
+/* Плавний перехід між секціями: чисто декоративний, aria-hidden */
+.section-transition {
+  display: block;
+  width: 100%;
+  pointer-events: none;
+}
+.section-transition-curve-down {
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+.section-transition-curve-up {
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+.section-transition-fade-down {
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent);
+  mask-image: linear-gradient(to bottom, black, transparent);
+}
+.section-transition-fade-up {
+  -webkit-mask-image: linear-gradient(to top, black, transparent);
+  mask-image: linear-gradient(to top, black, transparent);
+}
+
+/* Примусові стани для огляду в Storybook (data-preview): hover, active, focus видно без наведення */
+.glass-btn[data-preview="hover"] { transform: translateY(-1px); }
+.glass-btn-primary[data-preview="hover"] { box-shadow: var(--shadow-glass-primary-hover); }
+.glass-btn-secondary[data-preview="hover"] { box-shadow: var(--shadow-glass-secondary-hover); }
+.glass-btn[data-preview="hover"]::after { transform: translateX(0); }
+.glass-btn[data-preview="active"] { transform: scale(0.98); }
+.glass-btn-primary[data-preview="active"] { box-shadow: var(--shadow-glass-pressed); }
+.glass-btn-secondary[data-preview="active"] { box-shadow: var(--shadow-glass-secondary-pressed); }
+.glass-btn[data-preview="focus"] { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }
+
+/*
+  ---------- Warm Pearl Glass: перламутровий відблиск, паріння, перелив пілюлі (на погодженні) ----------
+  Лише затверджені кольори палітри (через токени brand-*). Контраст під відблиском перевірено:
+  основна кнопка milk ≥4,7:1 у момент проходу, пілюля chocolate ≥6,9:1.
+*/
+@theme static {
+  /* Виразний перламутровий відблиск кнопки: рожева облямівка (powder 18 %) і світле ядро (milk 12 %) */
+  --background-image-glass-sheen-pearl: linear-gradient(
+    105deg,
+    transparent 15%,
+    color-mix(in srgb, var(--color-brand-powder) 18%, transparent) 36%,
+    color-mix(in srgb, var(--color-brand-milk) 12%, transparent) 50%,
+    color-mix(in srgb, var(--color-brand-powder) 18%, transparent) 64%,
+    transparent 85%
+  );
+  --glass-pearl-sheen-duration: 1100ms; /* плавний прохід світла й перелив градієнта при hover */
+  --shadow-glass-primary-pearl-hover:
+    0 16px 28px -10px color-mix(in srgb, var(--color-brand-chestnut) 75%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--color-brand-milk) 35%, transparent),
+    0 0 22px color-mix(in srgb, var(--color-brand-powder) 45%, transparent),
+    inset 0 1px 0 var(--color-glass-edge),
+    inset 0 -3px 8px color-mix(in srgb, var(--color-brand-chocolate) 28%, transparent);
+
+  /* Перламутрова пілюля: два шари світла, що рухаються з різною швидкістю (гра світла, не просте зміщення градієнта) */
+  --background-image-pearl-shimmer-a: linear-gradient(
+    105deg,
+    transparent 0%,
+    color-mix(in srgb, var(--color-brand-milk) 55%, transparent) 14%,
+    color-mix(in srgb, var(--color-brand-champagne) 40%, transparent) 24%,
+    color-mix(in srgb, var(--color-brand-powder) 32%, transparent) 33%,
+    color-mix(in srgb, var(--color-brand-terracotta) 14%, transparent) 41%,
+    transparent 52%,
+    transparent 100%
+  );
+  --background-image-pearl-shimmer-b: radial-gradient(
+    40% 160% at 50% 0%,
+    color-mix(in srgb, var(--color-brand-milk) 60%, transparent),
+    transparent 70%
+  );
+  --pearl-shimmer-duration: 12s; /* повний цикл першого шару */
+  --pearl-shimmer-duration-b: 14s; /* повний цикл другого шару */
+  --shadow-pearl-nav:
+    0 8px 20px -14px color-mix(in srgb, var(--color-brand-chestnut) 28%, transparent),
+    inset 0 1px 0 var(--color-glass-edge); /* м'якша за shadow-pearl-panel */
+}
+
+/* ---------- GlassButton: pearl (світле перламутрове скло, текст chocolate) ----------
+   Градієнт 135° milk → champagne → terracotta, тонка світла кромка, прозорі краї (внутрішнє сяйво),
+   вигнутий відблиск зверху, тепла м'яка тінь. Темної пластини немає.
+   Контраст chocolate: на terracotta 5,4:1 (найтемніша точка), у решті ≥8:1; відблиски hover лише світлішають. */
+.glass-btn-pearl::after {
+  background-image: var(--background-image-glass-sheen-pearl);
+}
+/* вигнутий відблиск зверху: лише верхні ~28 % висоти, над текстом не заходить */
+.glass-btn-pearl::before {
+  inset: 2px 12px auto 12px;
+  height: 28%;
+  border-radius: 9999px;
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--color-brand-milk) 70%, transparent), transparent);
+}
+.glass-btn-primary.glass-btn-pearl {
+  color: var(--color-brand-chocolate);
+  background-color: transparent;
+  background-image: linear-gradient(135deg, var(--color-brand-milk) 0%, var(--color-brand-champagne) 50%, var(--color-brand-terracotta) 100%);
+  background-size: 170% 170%;
+  background-position: 0% 0%;
+  background-repeat: no-repeat;
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  border-color: var(--color-brand-milk);
+  box-shadow:
+    0 12px 24px -10px color-mix(in srgb, var(--color-brand-terracotta) 55%, transparent),
+    0 2px 6px -2px color-mix(in srgb, var(--color-brand-clay) 25%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--color-brand-milk) 70%, transparent),
+    inset 0 0 14px 2px color-mix(in srgb, var(--color-brand-milk) 60%, transparent),
+    inset 0 -4px 10px -4px color-mix(in srgb, var(--color-brand-powder) 60%, transparent);
+  transition:
+    transform var(--glass-duration) var(--glass-ease),
+    box-shadow var(--glass-duration) var(--glass-ease),
+    background-position var(--glass-pearl-sheen-duration) ease-in-out;
+}
+@media (hover: hover) {
+  .glass-btn-pearl:not([aria-disabled="true"]):hover::after {
+    transition: transform var(--glass-pearl-sheen-duration) ease-in-out;
+  }
+  .glass-btn-primary.glass-btn-pearl:not([aria-disabled="true"]):hover {
+    box-shadow:
+      0 16px 28px -10px color-mix(in srgb, var(--color-brand-terracotta) 65%, transparent),
+      0 0 20px color-mix(in srgb, var(--color-brand-powder) 45%, transparent),
+      inset 0 0 0 1px var(--color-brand-milk),
+      inset 0 0 16px 3px color-mix(in srgb, var(--color-brand-milk) 70%, transparent),
+      inset 0 -4px 10px -4px color-mix(in srgb, var(--color-brand-powder) 70%, transparent);
+    background-position: 100% 100%;
+  }
+}
+.glass-btn-primary.glass-btn-pearl:not([aria-disabled="true"]):active {
+  box-shadow:
+    0 4px 10px -4px color-mix(in srgb, var(--color-brand-terracotta) 50%, transparent),
+    inset 0 2px 8px color-mix(in srgb, var(--color-brand-clay) 25%, transparent);
+}
+/* Disabled: пласка, як у решти кнопок (специфічність вища за pearl) */
+.glass-btn-primary.glass-btn-pearl[aria-disabled="true"] {
+  background-image: none;
+  background-color: var(--color-surface);
+  border-color: var(--color-line);
+  color: var(--color-ink-muted);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-btn-primary.glass-btn-pearl {
+    transition: none;
+  }
+  .glass-btn-primary.glass-btn-pearl:not([aria-disabled="true"]):hover {
+    background-position: 0% 0%;
+  }
+}
+
+/* ---------- Паріння скляних плашок (з першої чернетки: translateY 0 → -8px, 6 с, ease-in-out) ---------- */
+@keyframes glass-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(var(--float-x), calc(var(--float-amp) * -1), 0); }
+}
+.glass-float {
+  animation: glass-float var(--float-duration) ease-in-out var(--float-delay) infinite;
+  will-change: transform;
+}
+/* кожна плашка: своя амплітуда (6–10 px), цикл (5–8 с) і фаза (від'ємна затримка) */
+.glass-float-1 { --float-amp: 8px; --float-x: 2px; --float-duration: 6s; --float-delay: -1s; }
+.glass-float-2 { --float-amp: 10px; --float-x: -3px; --float-duration: 7.5s; --float-delay: -3.5s; }
+.glass-float-3 { --float-amp: 6px; --float-x: 3px; --float-duration: 5.5s; --float-delay: -2.2s; }
+.glass-float-4 { --float-amp: 9px; --float-x: -2px; --float-duration: 6.8s; --float-delay: -5s; }
+@media (prefers-reduced-motion: reduce) {
+  .glass-float { animation: none; }
+}
+
+/* ---------- Перламутровий перелив поверхні (пілюля навігації) ----------
+   Три шари руху без наведення: (1) основа Pearl із повільним зсувом milk → champagne → powder,
+   (2) широка тепла смуга (powder 40 % + terracotta 30 %) проходить пілюлею за ~9 с із паузою,
+   (3) вужча світла смуга milk іде назустріч (~13 с). Текст chocolate: мін. контраст 6,6:1 під смугою. */
+.pearl-shimmer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--color-brand-champagne);
+  background-image: linear-gradient(100deg,
+    var(--color-brand-milk) 0%,
+    var(--color-brand-champagne) 16%,
+    var(--color-brand-powder) 32%,
+    var(--color-brand-milk) 50%,
+    var(--color-brand-champagne) 66%,
+    var(--color-brand-powder) 82%,
+    var(--color-brand-milk) 100%);
+  background-size: 300% 100%;
+  animation: pearl-flow 16s ease-in-out infinite alternate;
+}
+.pearl-shimmer::before,
+.pearl-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.pearl-shimmer::before {
+  width: 42%;
+  background-image: linear-gradient(100deg,
+    transparent 0%,
+    color-mix(in srgb, var(--color-brand-powder) 40%, transparent) 22%,
+    color-mix(in srgb, var(--color-brand-terracotta) 30%, transparent) 38%,
+    color-mix(in srgb, var(--color-brand-milk) 85%, transparent) 52%,
+    color-mix(in srgb, var(--color-brand-champagne) 55%, transparent) 70%,
+    transparent 100%);
+  animation: pearl-sweep-a 9s ease-in-out infinite;
+}
+.pearl-shimmer::after {
+  width: 24%;
+  background-image: linear-gradient(80deg,
+    transparent 0%,
+    color-mix(in srgb, var(--color-brand-milk) 80%, transparent) 50%,
+    transparent 100%);
+  animation: pearl-sweep-b 13s ease-in-out infinite;
+}
+.pearl-shimmer > * {
+  position: relative;
+  z-index: 1;
+}
+@keyframes pearl-flow {
+  0% { background-position: 0% 0; }
+  100% { background-position: 100% 0; }
+}
+@keyframes pearl-sweep-a {
+  0% { transform: translateX(-110%); }
+  62%, 100% { transform: translateX(290%); }
+}
+@keyframes pearl-sweep-b {
+  0%, 20% { transform: translateX(420%); }
+  80%, 100% { transform: translateX(-130%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pearl-shimmer { animation: none; background-position: 35% 0; }
+  .pearl-shimmer::before,
+  .pearl-shimmer::after { animation: none; }
+  .pearl-shimmer::before { transform: translateX(110%); }
+  .pearl-shimmer::after { transform: translateX(260%); }
+}
+
+/* ---------- Фони за портретом (демо-варіанти A/B/C для Storybook; лише палітра brand-*) ---------- */
+/* B: багатошарові напівпрозорі скляні форми: градієнт 135°, світла кромка, backdrop-blur, внутрішній блиск */
+.hero-glass {
+  border: 1px solid var(--color-glass-edge);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  box-shadow:
+    0 24px 40px -24px color-mix(in srgb, var(--color-brand-chestnut) 40%, transparent),
+    inset 0 1px 0 var(--color-glass-edge),
+    inset 8px 8px 16px -10px color-mix(in srgb, var(--color-brand-milk) 70%, transparent),
+    inset -8px -10px 18px -12px color-mix(in srgb, var(--color-brand-powder) 60%, transparent);
+}
+.hero-glass-1 {
+  background-image: linear-gradient(135deg,
+    color-mix(in srgb, var(--color-brand-champagne) 75%, transparent) 0%,
+    color-mix(in srgb, var(--color-brand-powder) 55%, transparent) 55%,
+    color-mix(in srgb, var(--color-brand-clay) 28%, transparent) 100%);
+}
+.hero-glass-2 {
+  background-image: linear-gradient(135deg,
+    color-mix(in srgb, var(--color-brand-terracotta) 45%, transparent) 0%,
+    color-mix(in srgb, var(--color-brand-powder) 40%, transparent) 100%);
+}
+.hero-glass-3 {
+  background-image: linear-gradient(135deg,
+    color-mix(in srgb, var(--color-brand-milk) 65%, transparent) 0%,
+    color-mix(in srgb, var(--color-brand-champagne) 40%, transparent) 100%);
+}
+.hero-glass-4 {
+  background-image: linear-gradient(135deg,
+    color-mix(in srgb, var(--color-brand-powder) 50%, transparent) 0%,
+    color-mix(in srgb, var(--color-brand-milk) 30%, transparent) 100%);
 }

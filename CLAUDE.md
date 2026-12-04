@@ -38,7 +38,7 @@
 
 ## Типографіка
 
-- Шрифти (`src/app/fonts.ts`, `next/font`): `font-body` (Inter), `font-heading` (Manrope: H1 та ім'я в `Logo`).
+- Шрифт (`src/app/fonts.ts`, `next/font`): Golos Text на всьому сайті; `font-body`, `font-heading` і `font-pearl` вказують на нього. Inter і Manrope прибрано.
 - Розміри (`--text-*`, разом із висотою рядка, трекінгом і жирністю; стандартні скинуті):
   `text-logo-caption` (12/16), `text-h1` (28/34, 375), `text-h1-md` (32/38, 768),
   `text-h1-lg` (36/43, 1024), `text-h1-xl` (40/48, від 1280), `text-greeting` (20/28), `text-lead` (18/28),
@@ -71,6 +71,18 @@
 - Марки: лише чотири `src/assets/stamps/*.webp`; оригінали PNG з `images/` у репозиторій не входять (не додавати, не комітити).
 - Універсальні рішення (плашки, перламутр, тіні, анімація, звук, жести, доступність, 3D), які можна повторно застосувати на головній і «Про мене»: `docs/design-decisions.md`. Дизайн цих сторінок поки не змінено.
 - Не використовувати `filter: drop-shadow` усередині 3D-сцен; тіні лише `box-shadow`.
+
+## Warm Pearl Glass (погоджено 2026-12-04; застосовано на шапці, головній і шрифті сайту)
+
+- Технічну реалізацію палітри, градієнтів і компонентів погоджено попередньо; остаточне візуальне погодження разом із типографікою. Новий напрям у кінці `src/app/globals.css` і в `docs/tokens.md`, розділ 10. Storybook: `Foundations/Warm Pearl Glass`, `Components/GlassButton`, `PearlPanel`, `GlassCard`, `SectionTransition`.
+- Палітра (токени `brand-*`, HEX не змінювати): Milk `#FFFAF3`, Cream `#F5F1EC`, Champagne `#E7C9AE`, Powder `#DFA58E`, Terracotta `#E57D58`, Clay `#AD5B42`, Chestnut `#753C30`, Chocolate `#30221E`. Cream = `canvas`, Terracotta = `accent`; `envelope-*` і інші наявні токени не замінювати без погодження.
+- Градієнти 135°: `bg-pearl-light`, `bg-rose-champagne`, `bg-terracotta-glass`, `bg-deep-luxury`. Прозорість, відблиски, тіні: `glass-*`, `shadow-glass-*`, `shadow-pearl-panel`.
+- Типографіка: Golos Text (`font-pearl`, змінна `--font-golos`), токени `text-pearl-*`; підключено в `layout.tsx`. H1 700, H2/H3 600, текст 400, навігація 500, кнопки 600 (`docs/tokens.md`, 10.6).
+- Лише через токени; нових декоративних відтінків не додавати; функціональні `danger`, `success`, `focus-ring` лишаються.
+- Текст лише на поверхнях із контрастом ≥4,5:1 (таблиця в розділі 10.4): на Terracotta Glass тільки із `glass-scrim`; на Rose Champagne текст лише на внутрішній плашці.
+- `GlassButton` (pearl, pill) використано в `Hero`; `PearlPanel`, `GlassCard`, `SectionTransition` на сторінках поки не використовувати. `Button` не замінювати (форми, `/contact`).
+- Перший екран головної (`src/components/sections/Hero.tsx`) відповідає `Prototypes/Warm Pearl Hero` у Storybook: фон B (нерухома арка, круг, малий круг, закруглений квадрат з незалежним парінням `glass-float`), скляна кнопка, H1 з градієнтом Deep Luxury (`docs/design-decisions.md`, розділ 10). Плашок з послугами немає.
+- Інтерактивні папки: історія й план відновлення в `docs/design-decisions.md`, розділ 9; поки нічого не відновлено.
 
 ## Ширини курсу
 
@@ -107,10 +119,9 @@
 - **Portrait**: пропси `src`, `alt`, `mirrored`, `priority`; нижній край розчиняється (`.portrait` у `globals.css`).
 - **Navigation**: пропси `brand`, `items` (`{ id, label, href }`), `activeId`, `label`, `openLabel`, `closeLabel`.
   Стани пункту: default, hover, focus, активний (`aria-current`: `location` для якорів, інакше `page`). Підкреслення немає: під пунктом
-  при hover і в активного теракотова крапка (`accent-text`). `focus-visible` — контур `focus-ring`. Уся навігація — одна горизонтальна «пілюля»: ліворуч `brand` (`Logo`), праворуч меню
-  (від `lg` (1024) пункти в рядок). Пілюля: рамка `border-interactive`, `rounded-pill`, повільний CSS-перелив `.nav-pill`
-  з теплих відтінків палітри, зупиняється при `prefers-reduced-motion`. Нижче згортається в кнопку з іконкою бургера;
-  кнопка бургера без рамки;
+  при hover і в активного теракотова крапка (`accent-text`). `focus-visible` — контур `focus-ring`. Уся навігація — одна горизонтальна перламутрова «пілюля»: ліворуч `brand` (`Logo`), праворуч меню
+  (від `lg` (1024) пункти в рядок). Пілюля: рамка `brand-champagne`, `rounded-pill`, `.pearl-shimmer` (рух без наведення: зсув основи й дві смуги світла), зупиняється при `prefers-reduced-motion`. Нижче згортається в кнопку з іконкою бургера;
+  кнопка бургера без рамки й заливки (контур лише при фокусі з клавіатури);
   відкрите меню закривається Escape, кліком поза меню або вибором пункту.
   Поточну секцію визначає `Header` і передає в `activeId`.
 

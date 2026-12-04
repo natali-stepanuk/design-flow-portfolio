@@ -4,7 +4,7 @@ import { useActionState, useEffect, useRef } from "react";
 import type { FormEvent } from "react";
 import { submitContact } from "@/app/contact-action";
 import type { ContactField, ContactState } from "@/app/contact-action";
-import { Button } from "../Button/Button";
+import { GlassButton } from "../GlassButton/GlassButton";
 import { FormField } from "../FormField/FormField";
 
 const initialState: ContactState = {
@@ -154,7 +154,7 @@ export function ContactForm({
             error={errors.message}
           />
           <div className="flex flex-col gap-2 lg:items-start">
-            <Button type="submit" disabled={pending} className="w-full gap-2 lg:w-auto">
+            <GlassButton type="submit" shape="pill" pearl loading={pending} className="w-full lg:w-auto">
               {pending ? (
                 "Надсилаю…"
               ) : letter ? (
@@ -178,7 +178,7 @@ export function ContactForm({
               ) : (
                 "Надіслати заявку"
               )}
-            </Button>
+            </GlassButton>
             <p className="text-card-caption text-ink-muted">
               Відповідаю протягом одного робочого дня
             </p>
