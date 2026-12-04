@@ -96,10 +96,10 @@ function Backdrop() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0">
       <div className="absolute -inset-4 rounded-full bg-brand-powder opacity-30 blur-3xl" />
-      <div className="hero-glass hero-glass-1 absolute inset-x-4 bottom-0 top-8 rounded-t-full" />
-      <div className="hero-glass hero-glass-2 glass-float glass-float-1 absolute -right-6 top-4 size-40 rounded-full md:size-48" />
-      <div className="hero-glass hero-glass-3 glass-float glass-float-4 absolute -left-6 bottom-1/4 size-32 -rotate-12 rounded-card md:size-40" />
-      <div className="hero-glass hero-glass-4 glass-float glass-float-2 absolute -right-2 bottom-8 size-20 rounded-full md:size-24" />
+      <div className="glass-shape glass-shape-rose absolute inset-x-4 bottom-0 top-8 rounded-t-full" />
+      <div className="glass-shape glass-shape-terracotta glass-float glass-float-1 absolute -right-6 top-4 size-40 rounded-full md:size-48" />
+      <div className="glass-shape glass-shape-milk glass-float glass-float-4 absolute -left-6 bottom-1/4 size-32 -rotate-12 rounded-card md:size-40" />
+      <div className="glass-shape glass-shape-powder glass-float glass-float-2 absolute -right-2 bottom-8 size-20 rounded-full md:size-24" />
     </div>
   );
 }

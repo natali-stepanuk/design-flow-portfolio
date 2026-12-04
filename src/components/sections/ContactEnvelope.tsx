@@ -320,7 +320,7 @@ export function ContactEnvelope() {
             <p className="letter-sent-line font-heading text-h3 text-ink lg:text-h3-lg">
               Ваш лист відправлено!
             </p>
-            <p className="letter-sent-line text-lead text-ink">Дякую за вашу ідею!</p>
+            <p className="letter-sent-line text-lead text-brand-chestnut">Дякую за вашу ідею!</p>
             <p className="letter-sent-line text-lead text-ink-muted">
               Відповім протягом одного робочого дня
             </p>

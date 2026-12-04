@@ -11,7 +11,7 @@ export function Contacts() {
         <h2 id="contacts-title" className="text-greeting text-ink">
           Обговорімо ваш проєкт
         </h2>
-        <p className="text-lead text-ink">
+        <p className="text-lead text-brand-chestnut">
           Розкажіть про ваш проєкт або ідею, і разом знайдемо рішення для вашого бізнесу
         </p>
       </div>

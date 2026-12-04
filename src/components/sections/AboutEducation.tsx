@@ -12,12 +12,12 @@ export function AboutEducation() {
         Навчання як частина професійного шляху
       </h2>
       <div className="flex flex-col gap-4">
-        <p className="text-lead text-ink">
+        <p className="text-lead text-brand-chestnut">
           Продовжую вдосконалювати свої знання та навички UX/UI-дизайну в GoIT.
           Опановую сучасні технології, інструменти штучного інтелекту та
           автоматизацію дизайнерських процесів.
         </p>
-        <p className="text-lead text-ink">
+        <p className="text-lead text-brand-chestnut">
           Мені цікаво не лише створювати дизайн, а й розуміти, як він
           перетворюється на справжній цифровий продукт. Отримані знання
           застосовую у власних проєктах.

@@ -28,7 +28,7 @@ const languages = [
 const h3 =
   "font-heading text-h3 text-ink lg:text-h3-lg";
 const list =
-  "flex list-disc flex-col gap-2 pl-6 text-lead text-ink marker:text-accent-text";
+  "flex list-disc flex-col gap-2 pl-6 text-lead text-brand-chestnut marker:text-accent-text";
 
 export function AboutTools() {
   return (

@@ -14,8 +14,8 @@ import { Meta, ColorPalette, ColorItem } from "@storybook/addon-docs/blocks";
   <ColorItem title="line" subtitle="Декоративні розділювачі" colors={["var(--color-line)"]} />
   <ColorItem title="accent" subtitle="Заливки кнопок, декор" colors={["var(--color-accent)"]} />
   <ColorItem title="accent-text" subtitle="Акцентний текст" colors={["var(--color-accent-text)"]} />
-  <ColorItem title="ink" subtitle="Основний текст" colors={["var(--color-ink)"]} />
-  <ColorItem title="ink-muted" subtitle="Меню, підписи" colors={["var(--color-ink-muted)"]} />
+  <ColorItem title="ink" subtitle="= brand-chocolate #30221E: H1–H3, навігація, кнопки, підписи полів" colors={["var(--color-ink)"]} />
+  <ColorItem title="ink-muted" subtitle="= brand-chestnut #753C30: основний текст, описи, підказки" colors={["var(--color-ink-muted)"]} />
   <ColorItem title="on-accent" subtitle="Текст на accent" colors={["var(--color-on-accent)"]} />
   <ColorItem title="danger" subtitle="Помилка" colors={["var(--color-danger)"]} />
   <ColorItem title="border-interactive" subtitle="Рамки полів і кнопок" colors={["var(--color-border-interactive)"]} />
@@ -39,11 +39,21 @@ import { Meta, ColorPalette, ColorItem } from "@storybook/addon-docs/blocks";
 
 <div className="sb-unstyled font-body text-ink flex flex-col gap-4">
   <div className="rounded-card bg-contact-panel p-6 shadow-contact-panel">bg-contact-panel + shadow-contact-panel: велика плашка</div>
-  <div className="rounded-card border border-envelope-champagne bg-contact-form p-6 shadow-contact-form">bg-contact-form + shadow-contact-form: спокійна плашка</div>
+  <div className="rounded-card border border-glass-edge bg-contact-form p-6 shadow-contact-form">bg-contact-form + shadow-contact-form: спокійна плашка</div>
   <div className="rounded-card bg-letter-paper p-6 shadow-letter">bg-letter-paper + shadow-letter: лист</div>
 </div>
 
 Тривалості: `--envelope-duration` 700 мс, `--envelope-flap-duration` 700 мс, `--envelope-tilt-duration` 400 мс, `--envelope-pearl-duration` 18 с, `--letter-open-duration` 650 мс, `--letter-fold-duration` 650 мс, `--letter-return-duration` 800 мс, `--stamp-duration` 720 мс, `--stamp-return-duration` 350 мс.
+
+## Кольори типографіки (Warm Pearl Glass)
+
+<div className="sb-unstyled font-body flex flex-col gap-3">
+  <div className="text-h2 font-heading text-brand-chocolate">H1, H2, H3, навігація, кнопки, підписи полів: brand-chocolate #30221E (токен ink)</div>
+  <div className="text-lead text-brand-chestnut">Основний текст і описи: brand-chestnut #753C30 (токен ink-muted)</div>
+  <div className="text-h2 font-heading text-brand-clay">Акцентні слова у великих заголовках: brand-clay #AD5B42</div>
+</div>
+
+Контраст (WCAG): chocolate на canvas 13,6, milk 14,7, champagne 9,7, powder 7,2; chestnut на canvas 7,6, milk 8,3, champagne 5,5, на плашці /contact не нижче 5,6; clay на canvas 4,29 і milk 4,65: лише для великого тексту (≥24 px або ≥18,66 px жирного, потрібно 3:1), на champagne 3,07. Де clay дає менше 3:1 (на powder 2,28) або текст не великий, акцент робиться chestnut. Чистого чорного в типографіці немає. Помилка, успіх і фокус (`danger`, `success`, `focus-ring`) не змінено.
 
 ## Шрифти й шкала тексту
 

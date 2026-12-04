@@ -29,7 +29,7 @@ const variants: Record<ButtonVariant, string> = {
     "border-accent-text bg-accent text-on-accent " +
     "not-aria-disabled:hover:bg-accent/80 not-aria-disabled:hover:underline",
   secondary:
-    "border-ink-muted bg-transparent text-ink-muted " +
+    "border-border-interactive bg-transparent text-ink " +
     "not-aria-disabled:hover:bg-surface not-aria-disabled:hover:underline",
 };
 

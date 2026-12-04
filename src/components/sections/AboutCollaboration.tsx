@@ -17,11 +17,11 @@ export function AboutCollaboration() {
         Відкрита до нових проєктів
       </h2>
       <div className="flex flex-col gap-4">
-        <p className="text-lead text-ink">
+        <p className="text-lead text-brand-chestnut">
           Буду рада співпраці з малим бізнесом, стартапами, досвідченими
           дизайнерами та невеликими командами.
         </p>
-        <p className="text-lead text-ink">
+        <p className="text-lead text-brand-chestnut">
           Віддаю перевагу дистанційній проєктній роботі, відкритому спілкуванню
           та спільному пошуку рішень. Ціную взаємну повагу, відповідальність і
           можливість створювати щось корисне разом.

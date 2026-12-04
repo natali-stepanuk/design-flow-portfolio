@@ -23,7 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="uk"
       className={`${golos.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-canvas font-body text-ink">
+      <body className="min-h-full flex flex-col bg-canvas font-body text-brand-chestnut">
         <div className="overflow-x-clip">
           {/* Sticky-шапка: фон canvas на всю ширину, контент у тих самих межах, що й сторінка. */}
           <div className={`sticky top-0 z-10 bg-canvas ${sidePadding}`}>

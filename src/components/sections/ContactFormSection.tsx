@@ -10,7 +10,7 @@ export function ContactFormSection() {
     <section
       id="contact-form"
       aria-labelledby="contact-form-title"
-      className="flex flex-col gap-6 rounded-card border border-envelope-champagne bg-contact-form p-6 shadow-contact-form md:gap-8 md:p-8 lg:grid lg:grid-cols-5 lg:items-start lg:gap-columns xl:gap-columns-xl"
+      className="flex flex-col gap-6 rounded-card border border-glass-edge bg-contact-form p-6 shadow-contact-form md:gap-8 md:p-8 lg:grid lg:grid-cols-5 lg:items-start lg:gap-columns xl:gap-columns-xl"
     >
       <div className="flex flex-col gap-4 lg:col-span-2">
         <h2
@@ -19,7 +19,7 @@ export function ContactFormSection() {
         >
           Або залиште заявку
         </h2>
-        <p className="text-lead text-ink">
+        <p className="text-lead text-brand-chestnut">
           Достатньо коротко описати вашу ідею чи завдання, щоб ми могли розпочати розмову
         </p>
       </div>

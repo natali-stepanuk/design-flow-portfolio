@@ -187,7 +187,7 @@ export function ContactForm({
       ) : null}
 
       {/* Область є на сторінці завжди, щоб скрінрідер оголосив появу тексту. */}
-      <p role="status" className="text-lead text-ink">
+      <p role="status" className="text-lead text-brand-chestnut">
         {state.status === "success" && !letter
           ? "Дякую, заявку отримала! Відповім на вашу пошту протягом одного робочого дня."
           : null}

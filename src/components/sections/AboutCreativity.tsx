@@ -18,17 +18,17 @@ export function AboutCreativity() {
         Творчість — частина мого життя
       </h2>
       <div className="flex max-w-text flex-col gap-4">
-        <p className="text-lead text-ink">
+        <p className="text-lead text-brand-chestnut">
           Моя любов до творчості почалася задовго до знайомства з
           UX/UI-дизайном. Захоплююся іконописом, вишивкою, українською культурою
           та історією.
         </p>
-        <p className="text-lead text-ink">
+        <p className="text-lead text-brand-chestnut">
           Мені подобається спостерігати, як із кольорів, ліній і маленьких
           деталей народжується щось цілісне й красиве. Творчість навчила мене
           терпіння, уважності та вміння бачити красу в деталях.
         </p>
-        <p className="text-lead text-ink">
+        <p className="text-lead text-brand-chestnut">
           Сьогодні я відкриваю для себе нові можливості цифрового дизайну, у
           якому можу поєднувати естетику, логіку та користь для людей.
         </p>

@@ -12,7 +12,7 @@ export function ContactHero() {
     <section
       id="contact-intro"
       aria-labelledby="contact-intro-title"
-      className="relative flex flex-col gap-8 overflow-clip rounded-card bg-contact-panel p-6 shadow-contact-panel md:p-8 lg:grid lg:grid-cols-2 lg:items-center lg:gap-columns xl:gap-columns-xl"
+      className="relative flex flex-col gap-8 overflow-clip rounded-card border border-glass-edge bg-contact-panel p-6 shadow-contact-panel md:p-8 lg:grid lg:grid-cols-2 lg:items-center lg:gap-columns xl:gap-columns-xl"
     >
       {/* Декоративні м'які плями для глибини */}
       <span
@@ -33,7 +33,7 @@ export function ContactHero() {
           >
             Контакти
           </h1>
-          <p className="text-lead text-ink">
+          <p className="text-lead text-brand-chestnut">
             Маєте ідею для сайту чи застосунку або хочете оновити наявний дизайн?
             Розкажіть мені про свій проєкт, і ми обговоримо можливості співпраці
           </p>

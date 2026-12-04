@@ -15,8 +15,8 @@
   --color-line: #c5b7ab; /* лише декоративні розділювачі, не рамки елементів */
   --color-accent: #e57d58; /* кораловий: заливки кнопок, декор; не для тексту */
   --color-accent-text: #a6381c; /* акцентний текст, рамка вторинної кнопки */
-  --color-ink: #24211f; /* основний текст */
-  --color-ink-muted: #55504c; /* меню, підписи */
+  --color-ink: #30221e; /* = brand-chocolate: H1–H3, навігація, кнопки, підписи полів */
+  --color-ink-muted: #753c30; /* = brand-chestnut: основний текст, описи, підказки */
   --color-on-accent: #24211f; /* текст на заливці accent */
   --color-danger: #b3123f; /* текст помилки й межа поля в стані помилки */
   --color-border-interactive: #55504c; /* рамки інтерактивних елементів і полів */
@@ -171,6 +171,13 @@
   --header-height виставляє Header. Прокручування плавне, з reduced-motion миттєве.
 */
 @layer base {
+  /* Типографіка Warm Pearl Glass: заголовки chocolate, решта тексту chestnut (задає body у layout) */
+  h1,
+  h2,
+  h3 {
+    color: var(--color-brand-chocolate);
+  }
+
   html {
     scroll-behavior: smooth;
     /* 16 px нижнього відступу шапки + 8 = 24 px від нижнього краю пілюлі */
@@ -210,23 +217,29 @@
 
   /* Тіні: блок контактів і конверт */
   --shadow-contact-panel:
-    0 24px 48px -24px color-mix(in srgb, var(--color-accent-text) 35%, transparent),
-    inset 0 1px 0 var(--color-envelope-highlight);
+    0 24px 48px -24px color-mix(in srgb, var(--color-brand-clay) 40%, transparent),
+    inset 0 1px 0 var(--color-glass-edge);
   --shadow-envelope: 0 20px 40px color-mix(in srgb, var(--color-accent-text) 16%, transparent); /* як у задньої стінки папки з чернетки */
 
-  /* Теплий багатошаровий фон блоку контактів (bg-contact-panel) */
+  /* Єдине оформлення двох панелей /contact (Warm Pearl Glass): те саме закруглення (rounded-card), контур glass-edge,
+     перламутровий градієнт 135° milk → champagne → powder і м'яка тепла тінь. Верхня (конверт) насиченіша, нижня (форма) світліша. */
   --background-image-contact-panel:
-    radial-gradient(60% 80% at 100% 0%, color-mix(in srgb, var(--color-accent) 24%, transparent), transparent 70%),
-    radial-gradient(55% 70% at 0% 100%, color-mix(in srgb, var(--color-envelope-champagne) 90%, transparent), transparent 70%),
-    linear-gradient(135deg, var(--color-envelope-cream), color-mix(in srgb, var(--color-envelope-powder) 60%, var(--color-canvas)));
+    radial-gradient(60% 80% at 100% 0%, color-mix(in srgb, var(--color-brand-terracotta) 22%, transparent), transparent 70%),
+    linear-gradient(135deg,
+      var(--color-brand-milk) 0%,
+      color-mix(in srgb, var(--color-brand-champagne) 85%, var(--color-brand-milk)) 50%,
+      color-mix(in srgb, var(--color-brand-powder) 55%, var(--color-brand-champagne)) 100%);
 
-  /* Нижня плашка «Або залиште заявку»: молочно-кремова, спокійніша за верхню (bg-contact-form) */
   --background-image-contact-form:
-    radial-gradient(70% 90% at 100% 100%, color-mix(in srgb, var(--color-envelope-powder) 45%, transparent), transparent 70%),
-    linear-gradient(160deg, var(--color-envelope-highlight), var(--color-envelope-cream));
-  --shadow-contact-form: 0 12px 28px -18px color-mix(in srgb, var(--color-accent-text) 22%, transparent);
+    radial-gradient(70% 90% at 100% 100%, color-mix(in srgb, var(--color-brand-powder) 35%, transparent), transparent 70%),
+    linear-gradient(135deg,
+      var(--color-brand-milk) 0%,
+      color-mix(in srgb, var(--color-brand-cream) 70%, var(--color-brand-milk)) 55%,
+      color-mix(in srgb, var(--color-brand-champagne) 55%, var(--color-brand-cream)) 100%);
+  --shadow-contact-form:
+    0 16px 32px -22px color-mix(in srgb, var(--color-brand-clay) 32%, transparent),
+    inset 0 1px 0 var(--color-glass-edge);
 
-  /* Параметри анімації конверта */
   --envelope-duration: 700ms; /* відкриття клапана й листівки */
   --envelope-tilt-duration: 400ms; /* реакція на курсор */
   --envelope-pearl-duration: 18s; /* повільний перелив у спокої */
@@ -478,7 +491,11 @@
   );
 }
 
-/* Сургучна печатка на кінчику клапана */
+/* Сургучна печатка на кінчику клапана: теракотова, об'ємна, з перламутровим переливом (Warm Pearl Glass).
+   Форма, колір і розмір ті самі; додано: (1) повільний прохід світла (::before, 9 с), (2) статичний відблиск
+   зверху зліва, що підсилюється при наведенні на конверт (::after), (3) вдавлювання при натисканні.
+   Печатка лежить під кнопкою конверта, тож hover/active беремо з `.envelope-toggle` через :has().
+   Лише тіні box-shadow, без filter (3D-сцена). */
 .envelope-seal {
   position: absolute;
   left: 50%;
@@ -487,14 +504,82 @@
   height: 9cqw;
   margin-left: -4.5cqw;
   border-radius: 50%;
+  isolation: isolate;
+  overflow: hidden;
   background: radial-gradient(
     circle at 35% 30%,
     var(--color-envelope-highlight),
     var(--color-envelope-terracotta) 45%,
     var(--color-accent-text) 100%
   );
-  box-shadow: 0 1cqw 2cqw -0.5cqw color-mix(in srgb, var(--color-accent-text) 55%, transparent);
+  box-shadow:
+    0 1cqw 2cqw -0.5cqw color-mix(in srgb, var(--color-accent-text) 55%, transparent),
+    inset 0.3cqw 0.4cqw 0.8cqw -0.2cqw color-mix(in srgb, var(--color-brand-milk) 55%, transparent),
+    inset -0.4cqw -0.5cqw 1cqw -0.2cqw color-mix(in srgb, var(--color-brand-chestnut) 45%, transparent);
   backface-visibility: hidden;
+  transition: transform 180ms var(--glass-ease), box-shadow 180ms var(--glass-ease);
+}
+.envelope-seal::before,
+.envelope-seal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+/* перламутровий прохід світла: рожево-світла смуга, що повільно ковзає поверхнею */
+.envelope-seal::before {
+  background-image: linear-gradient(
+    115deg,
+    transparent 28%,
+    color-mix(in srgb, var(--color-brand-powder) 45%, transparent) 40%,
+    color-mix(in srgb, var(--color-brand-milk) 60%, transparent) 50%,
+    color-mix(in srgb, var(--color-brand-champagne) 40%, transparent) 60%,
+    transparent 72%
+  );
+  background-size: 300% 100%;
+  background-repeat: no-repeat;
+  background-position: 100% 0;
+  opacity: 0.55;
+  animation: seal-pearl 9s ease-in-out infinite alternate;
+  transition: opacity 240ms var(--glass-ease);
+}
+/* відблиск зверху зліва */
+.envelope-seal::after {
+  background: radial-gradient(
+    ellipse 55% 38% at 34% 24%,
+    color-mix(in srgb, var(--color-brand-milk) 70%, transparent),
+    transparent 100%
+  );
+  opacity: 0.55;
+  transition: opacity 240ms var(--glass-ease);
+}
+.envelope-seal-check {
+  z-index: 1;
+}
+@keyframes seal-pearl {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
+@media (hover: hover) {
+  .envelope:has(.envelope-toggle:hover:not(:disabled)) .envelope-seal::before { opacity: 1; }
+  .envelope:has(.envelope-toggle:hover:not(:disabled)) .envelope-seal::after { opacity: 1; }
+}
+/* натискання: печатка вдавлюється (зменшується, внутрішня тінь зверху зліва, зовнішня зникає) */
+.envelope:has(.envelope-toggle:active:not(:disabled)) .envelope-seal {
+  transform: scale(0.93);
+  box-shadow:
+    0 0.3cqw 0.8cqw -0.4cqw color-mix(in srgb, var(--color-accent-text) 45%, transparent),
+    inset 0.5cqw 0.6cqw 1cqw -0.2cqw color-mix(in srgb, var(--color-brand-chestnut) 55%, transparent),
+    inset -0.2cqw -0.2cqw 0.6cqw -0.2cqw color-mix(in srgb, var(--color-brand-milk) 35%, transparent);
+}
+.envelope:has(.envelope-toggle:active:not(:disabled)) .envelope-seal::after { opacity: 0.3; }
+@media (prefers-reduced-motion: reduce) {
+  .envelope-seal,
+  .envelope-seal::before,
+  .envelope-seal::after { transition: none; }
+  .envelope-seal::before { animation: none; background-position: 40% 0; }
 }
 
 /* Кнопка конверта: накриває тіло; коли відкрито, лишає верх для листівки-кнопки */
@@ -1421,7 +1506,7 @@
 
 /* ---------- Фони за портретом (демо-варіанти A/B/C для Storybook; лише палітра brand-*) ---------- */
 /* B: багатошарові напівпрозорі скляні форми: градієнт 135°, світла кромка, backdrop-blur, внутрішній блиск */
-.hero-glass {
+.glass-shape {
   border: 1px solid var(--color-glass-edge);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(170%);
   backdrop-filter: blur(var(--glass-blur)) saturate(170%);
@@ -1431,24 +1516,31 @@
     inset 8px 8px 16px -10px color-mix(in srgb, var(--color-brand-milk) 70%, transparent),
     inset -8px -10px 18px -12px color-mix(in srgb, var(--color-brand-powder) 60%, transparent);
 }
-.hero-glass-1 {
+.glass-shape-rose {
   background-image: linear-gradient(135deg,
     color-mix(in srgb, var(--color-brand-champagne) 75%, transparent) 0%,
     color-mix(in srgb, var(--color-brand-powder) 55%, transparent) 55%,
     color-mix(in srgb, var(--color-brand-clay) 28%, transparent) 100%);
 }
-.hero-glass-2 {
+.glass-shape-terracotta {
   background-image: linear-gradient(135deg,
     color-mix(in srgb, var(--color-brand-terracotta) 45%, transparent) 0%,
     color-mix(in srgb, var(--color-brand-powder) 40%, transparent) 100%);
 }
-.hero-glass-3 {
+.glass-shape-milk {
   background-image: linear-gradient(135deg,
     color-mix(in srgb, var(--color-brand-milk) 65%, transparent) 0%,
     color-mix(in srgb, var(--color-brand-champagne) 40%, transparent) 100%);
 }
-.hero-glass-4 {
+.glass-shape-powder {
   background-image: linear-gradient(135deg,
     color-mix(in srgb, var(--color-brand-powder) 50%, transparent) 0%,
     color-mix(in srgb, var(--color-brand-milk) 30%, transparent) 100%);
+}
+
+/* ---------- FloatingShapes: трикутник (SVG) ---------- */
+.glass-shape-triangle {
+  overflow: visible;
+  /* Тінь для SVG-форми; FloatingShapes не лежить усередині 3D-сцени, тож drop-shadow допустимий */
+  filter: drop-shadow(0 14px 14px color-mix(in srgb, var(--color-brand-clay) 28%, transparent));
 }

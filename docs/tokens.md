@@ -366,3 +366,24 @@
 | Перелив пілюлі | `.pearl-shimmer`, `pearl-shimmer-a`, `pearl-shimmer-b`, `--pearl-shimmer-duration` (12 с), `--pearl-shimmer-duration-b` (14 с), `shadow-pearl-nav` | два шари світла (смуга milk → champagne → powder → terracotta 14 % і м'який відблиск milk) рухаються з різною швидкістю, тому виходить гра світла, а не зсув одного градієнта; тінь м'якша за `shadow-pearl-panel`; chocolate на пілюлі ≥6,9:1, підпис «UX/UI Designer» тепер `brand-chocolate` (`chestnut` під шаром давав 3,88:1) |
 
 `prefers-reduced-motion`: паріння й перелив зупиняються (шар світла лишається нерухомим), відблиск і перелив кнопки при hover вимкнені.
+
+### 10.8 Кольори типографіки (затверджено 2026-12-04)
+
+Єдині для всіх сторінок. Використовуються лише токени палітри; чистого чорного (#000) у типографіці немає.
+
+| Роль | Колір | Токен / клас |
+|---|---|---|
+| H1, H2, H3 | Chocolate #30221E | базове правило `h1,h2,h3` у `globals.css`, `text-ink` |
+| Навігація, кнопки, підписи полів | Chocolate #30221E | `text-brand-chocolate`, `text-ink` |
+| Основний текст, описи, підказки, підписи під полями | Chestnut #753C30 | `text-brand-chestnut` (`body`), `text-ink-muted` |
+| Акцентні слова у великих заголовках | Clay #AD5B42 | `text-brand-clay` |
+| Помилка, успіх, фокус | без змін | `danger`, `success`, `focus-ring` |
+
+`--color-ink` тепер дорівнює Chocolate (було #24211F), `--color-ink-muted` дорівнює Chestnut (було #55504C). Рамки полів і кнопок лишаються `border-interactive` (#55504C), посилання `accent-text`.
+
+Контраст (WCAG 2.x, обчислено, найгірші поверхні): chocolate на canvas 13,60, milk 14,72, champagne 9,73, powder 7,22, terracotta 5,39; chestnut на canvas 7,64, milk 8,27, cream 7,54, champagne 5,46, на canvas з powder 40 % 6,00, на плашці /contact 5,61–6,76 (powder 4,05 і terracotta 3,03: текст не ставити); clay на canvas 4,29, milk 4,65, canvas з powder 40 % 3,37, champagne 3,07, powder 2,28. Clay дозволений лише для великого тексту на canvas/milk і їхніх м'яких сумішах (потрібно 3:1). Якщо поверхня темніша (powder і насиченіша) або текст не великий, замість clay використовувати chestnut.
+
+### 10.9 Дві панелі /contact і FloatingShapes
+
+- `bg-contact-panel` (верхня, конверт) і `bg-contact-form` (нижня, форма): однакові `rounded-card`, контур `glass-edge`, градієнт 135° milk → champagne → powder (верхня насиченіша, з terracotta 22 % у куті; нижня світліша, milk → cream → champagne), тінь clay 32–40 % з внутрішнім світлим контуром (`shadow-contact-panel`, `shadow-contact-form`).
+- `FloatingShapes` (`src/components/FloatingShapes/`; **у секціях сторінок поки не використовується**, підключатимемо окремо до кожної секції): круг, закруглений квадрат, трикутник із м'якими кутами, арка; тони `rose`, `terracotta`, `milk`, `powder` (`.glass-shape-*`), паріння `glass-float-1…4`. Правила в історії `Components/FloatingShapes`: `aria-hidden`, `pointer-events: none`, батьківська секція `relative isolate`, 2–3 форми на велику секцію, на вузькому екрані менше й менші, без накладання на текст, поля, кнопки, фото й конверт, `prefers-reduced-motion` зупиняє паріння.
