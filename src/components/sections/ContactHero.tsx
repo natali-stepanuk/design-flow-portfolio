@@ -12,7 +12,7 @@ export function ContactHero() {
     <section
       id="contact-intro"
       aria-labelledby="contact-intro-title"
-      className="relative flex flex-col gap-8 overflow-hidden rounded-card bg-contact-panel p-6 shadow-contact-panel md:p-8 lg:grid lg:grid-cols-2 lg:items-center lg:gap-columns xl:gap-columns-xl"
+      className="relative flex flex-col gap-8 overflow-clip rounded-card bg-contact-panel p-6 shadow-contact-panel md:p-8 lg:grid lg:grid-cols-2 lg:items-center lg:gap-columns xl:gap-columns-xl"
     >
       {/* Декоративні м'які плями для глибини */}
       <span
