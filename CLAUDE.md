@@ -69,7 +69,7 @@
   `gap-section md:gap-section-md lg:gap-section-lg xl:gap-section-xl`.
 - Лише для секції «Контакти»: `max-w-contact` (560 px, блок нижче `lg`), `max-w-form` (640 px, форма від `xl`),
   відстань між колонками `gap-columns` (40) і `gap-columns-xl` (64 px); вони діють і в Hero.
-- Лише для сторінки «Про мене» (`docs/about.md`): `max-w-text` (640 px, текст в `AboutCreativity`, `AboutEducation`, `AboutCollaboration`, а також `ContactIntro` на `/contact` (`docs/contact.md`); фото творчих робіт на всю ширину секції),
+- Лише для сторінки «Про мене» (`docs/about.md`): `max-w-text` (640 px, лише `ContactIntro` на `/contact` (`docs/contact.md`); фото творчих робіт на всю ширину секції),
   `w-photo-sm` (240), `md:w-photo` (260), `lg:w-photo-lg` (280), `xl:w-photo-xl` (340 px) для фото знайомства (3:4) і `max-w-work` (280 px) для фото творчих робіт. Колонки знайомства беруть `gap-columns` і `gap-columns-xl`, як Hero.
 - Лише для Hero: `lg:gap-subtitle-lg` (20 px, між H1 і підзаголовком на 1024).
 - Лише для `Portrait`: `max-w-portrait` (480 px; на 1024 `lg:max-w-portrait-lg`, 440 px), `--portrait-fade-from` (65%).

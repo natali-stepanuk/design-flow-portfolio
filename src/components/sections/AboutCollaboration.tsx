@@ -8,7 +8,7 @@ export function AboutCollaboration() {
     <section
       id="about-collaboration"
       aria-labelledby="about-collaboration-title"
-      className="flex max-w-text flex-col items-start gap-6 md:gap-8"
+      className="flex flex-col items-start gap-6 md:gap-8"
     >
       <h2
         id="about-collaboration-title"
@@ -16,7 +16,7 @@ export function AboutCollaboration() {
       >
         Відкрита до нових проєктів
       </h2>
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-columns xl:gap-columns-xl w-full">
         <p className="text-lead text-brand-chestnut">
           Буду рада співпраці з малим бізнесом, стартапами, досвідченими
           дизайнерами та невеликими командами.
@@ -27,7 +27,12 @@ export function AboutCollaboration() {
           можливість створювати щось корисне разом.
         </p>
       </div>
-      <GlassButton href="/contact" shape="pill" pearl className="w-full md:w-auto">
+      <GlassButton
+        href="/contact"
+        shape="pill"
+        pearl
+        className="w-full md:w-auto"
+      >
         Обговорити проєкт
       </GlassButton>
     </section>

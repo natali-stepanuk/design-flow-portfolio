@@ -46,7 +46,7 @@
 
 ## Ширина тексту
 
-Для `about-creativity`, `about-education` і `about-collaboration` максимальна ширина тексту 640 на всіх ширинах: токен `max-w-text` (640 px), лише для цих секцій; токен форми `max-w-form` не використовується. У `about-creativity` обмежений тільки текст, фотографії мають власну ширину `max-w-work` (280). На `about-experience` (текст на всю ширину контейнера, погоджено), `about-intro` і `about-tools` обмеження не поширюється.
+Токен `max-w-text` на `/about` більше не використовується: текстові секції `about-experience`, `about-education`, `about-collaboration` займають усю ширину контейнера; від 1024 два абзаци (в `about-experience` дві пари абзаців) стоять у двох рівних колонках (`lg:grid-cols-2`, `gap-columns` / `xl:gap-columns-xl`), нижче 1024 одна колонка. `about-tools`: від 768 ліворуч можливості, праворуч інструменти й під ними мови; відступ між колонками від 1024 `gap-columns` / `gap-columns-xl`. Відстані між секціями лишаються токенами `section*`.
 
 ## 1. Знайомство (`#about-intro`)
 
