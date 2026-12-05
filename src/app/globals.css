@@ -149,9 +149,12 @@
   --spacing-subtitle-lg: 20px; /* між H1 і підзаголовком на lg (lg:gap-subtitle-lg) */
 
   /* ---------- Сторінка «Про мене», лише для неї ---------- */
-  --container-text: 640px; /* макс. ширина тексту в секціях about-experience, about-education, about-collaboration, contact-intro (max-w-text) */
-  --container-photo: 480px; /* макс. ширина фото знайомства на md (md:max-w-photo) */
-  --container-photo-lg: 440px; /* макс. ширина фото знайомства від lg (lg:max-w-photo-lg) */
+  --container-text: 640px; /* макс. ширина тексту в секціях about-education, about-collaboration, contact-intro (max-w-text) */
+  --container-photo-sm: 240px; /* ширина фото знайомства на 375 (w-photo-sm) */
+  --container-photo: 260px; /* на 768 (md:w-photo) */
+  --container-photo-lg: 280px; /* на 1024 (lg:w-photo-lg) */
+  --container-photo-xl: 340px; /* від 1280, на 1440 (xl:w-photo-xl) */
+  --container-work: 280px; /* макс. ширина фото творчих робіт (max-w-work) */
 
   /* ---------- Портрет (компонент Portrait) ---------- */
   --container-portrait: 480px; /* макс. ширина фото на md і від xl (max-w-portrait) */

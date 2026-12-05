@@ -1,16 +1,19 @@
+import Image from "next/image";
+import intro from "@/assets/about-intro.webp";
+
 /*
   Знайомство (docs/about.md, #about-intro). Порядок у розмітці: заголовок, текст, фото.
-  На lg фото візуально ліворуч (40%), текст праворуч (60%), по центру вертикально.
-  Поки фото немає, на його місці нейтральна заглушка 4:5.
+  Від md фото візуально ліворуч, текст праворуч, по центру вертикально; на 375 фото під текстом по центру.
+  Фото 3:4 без обрізання, ширини 240 / 260 / 280 / 340 (токени photo-*).
 */
 export function AboutIntro() {
   return (
     <section
       id="about-intro"
       aria-labelledby="about-intro-title"
-      className="flex flex-col gap-6 md:gap-8 lg:grid lg:grid-cols-5 lg:items-center lg:gap-columns xl:gap-columns-xl"
+      className="flex flex-col items-center gap-6 md:flex-row md:gap-columns xl:gap-columns-xl"
     >
-      <div className="flex flex-col gap-4 lg:col-span-3 lg:col-start-3 lg:row-start-1 lg:gap-subtitle-lg xl:gap-6">
+      <div className="flex w-full flex-col gap-4 md:flex-1 lg:gap-subtitle-lg xl:gap-6">
         <h1
           id="about-intro-title"
           className="font-heading text-h1 text-ink md:text-h1-md lg:text-h1-lg xl:text-h1-xl"
@@ -30,10 +33,16 @@ export function AboutIntro() {
         </div>
       </div>
 
-      <div
-        aria-hidden="true"
-        className="aspect-portrait w-full rounded-card bg-surface md:max-w-photo lg:col-span-2 lg:col-start-1 lg:row-start-1 lg:max-w-photo-lg"
-      />
+      <div className="relative aspect-3/4 w-photo-sm shrink-0 overflow-hidden rounded-card md:order-first md:w-photo lg:w-photo-lg xl:w-photo-xl">
+        <Image
+          src={intro}
+          alt="Наталія в білій вишиванці з вишивкою на осінній лісовій алеї, усміхається й тримає жовтий кленовий лист"
+          fill
+          priority
+          sizes="(min-width: 1280px) 340px, (min-width: 1024px) 280px, (min-width: 768px) 260px, 240px"
+          className="object-cover"
+        />
+      </div>
     </section>
   );
 }

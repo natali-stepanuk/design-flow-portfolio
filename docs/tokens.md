@@ -88,8 +88,9 @@
 | «Контакти» і Hero: між колонками 1024 / від 1280 (`columns`, `columns-xl`); у Hero `columns` діє вже з 768 | 40 / 64 px | `docs/homepage.md` |
 | Hero: між H1 і підзаголовком на 1024 (`lg:gap-subtitle-lg`) | 20 px | `docs/homepage.md` |
 | Портрет: макс. ширина на 768 і від 1280 / на 1024 (`max-w-portrait`, `lg:max-w-portrait-lg`) | 480 / 440 px | `docs/homepage.md` |
-| «Про мене»: макс. ширина тексту в `about-experience`, `about-education`, `about-collaboration`, `contact-intro` (`max-w-text`) | 640 px | `docs/about.md`, `docs/contact.md` |
-| «Про мене»: макс. ширина фото знайомства на 768 / від 1024 (`md:max-w-photo`, `lg:max-w-photo-lg`) | 480 / 440 px | `docs/about.md` |
+| «Про мене»: макс. ширина тексту в `about-education`, `about-collaboration`, `contact-intro` (`max-w-text`) | 640 px | `docs/about.md`, `docs/contact.md` |
+| «Про мене»: ширина фото знайомства 375 / 768 / 1024 / 1440 (`w-photo-sm`, `md:w-photo`, `lg:w-photo-lg`, `xl:w-photo-xl`) | 240 / 260 / 280 / 340 px | `docs/about.md` |
+| «Про мене»: макс. ширина фото творчих робіт (`max-w-work`) | 280 px | `docs/about.md` |
 | Висота кнопки в Hero (розмір `md`: рядок 24 px, padding 2×12, рамка 2×1) | 50 px | рішення автора (у `homepage.md` було 48) |
 | Радіус пілюлі навігації (`rounded-pill`) | повне заокруглення | рішення автора |
 | Радіуси | **8 / 12 / 24 px** | Figma (8: кнопки, 12: картки, 24: портрет) |

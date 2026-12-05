@@ -113,7 +113,7 @@
 
 Дві реалізації, обидві затверджені; їх не змішувати в одному контексті:
 
-- **`GlassButton`** (`primary` / `secondary`, `md` / `lg`, `shape="control"` 8 px або `"pill"`, `pearl`, `loading`, `disabled` + `disabledReason`, `href` → `<a>`). Використано в `Hero` («Обговорити проєкт») і як кнопка відправлення форми заявки (`ContactForm`, `loading` під час надсилання), в обох випадках `shape="pill" pearl`.
+- **`GlassButton`** (`primary` / `secondary`, `md` / `lg`, `shape="control"` 8 px або `"pill"`, `pearl`, `loading`, `disabled` + `disabledReason`, `href` → `<a>`). Використано в `Hero` і `AboutCollaboration` («Обговорити проєкт») і як кнопка відправлення форми заявки (`ContactForm`, `loading` під час надсилання), в обох випадках `shape="pill" pearl`.
 - **`Button`** (`primary` на `accent` з рамкою `accent-text`, `secondary` з рамкою `border-interactive`; `md`, `lg`; `disabled` + `disabledReason`; `href`). Лишається для форм і `/contact`; `GlassButton` його не замінює.
 
 | Стан | `GlassButton` primary | `GlassButton` secondary | `GlassButton` pearl | `Button` |
@@ -196,7 +196,7 @@
 - Радіуси: `rounded-control` 8 px (кнопки, поля), `rounded-card` 12 px (картки, панелі, квадрат), `rounded-pill` 9999 px (навігація, `GlassButton shape="pill"`), `rounded-full` лише для кіл і круглих елементів.
 - Пропорції: `aspect-cover` 2/1, `aspect-portrait` 4/5.
 - Лише на рівні сторінки: `max-w-page` 1280 px; відстані між секціями `gap-section md:gap-section-md lg:gap-section-lg xl:gap-section-xl` (48 / 64 / 80 / 96).
-- Спеціальні розміри: `max-w-contact`, `max-w-form`, `gap-columns`, `gap-columns-xl`, `max-w-text`, `max-w-photo`, `max-w-portrait*`, `lg:gap-subtitle-lg`, `max-w-envelope`: лише там, де вказано в `CLAUDE.md`.
+- Спеціальні розміри: `max-w-contact`, `max-w-form`, `gap-columns`, `gap-columns-xl`, `max-w-text`, `w-photo-sm`, `md:w-photo`, `lg:w-photo-lg`, `xl:w-photo-xl`, `max-w-work`, `max-w-portrait*`, `lg:gap-subtitle-lg`, `max-w-envelope`: лише там, де вказано в `CLAUDE.md`.
 
 ## 11. Адаптивність
 
@@ -232,7 +232,7 @@
 1. Остаточне візуальне погодження Warm Pearl Glass разом із типографікою (технічну реалізацію погоджено попередньо).
 2. `PearlPanel`, `GlassCard`, `SectionTransition` на сторінках сайту (існують лише як компоненти й історії).
 3. Розташування `FloatingShapes` у змістових секціях: компонент і правила є, пробні розташування на головній, `/about`, `/contact` прибрано; кожна секція погоджується окремо.
-4. Оформлення фото на `/about` (знайомство, творчі роботи): наразі заглушки `bg-surface` / `bg-canvas`.
+4. Оформлення фото на `/about` (знайомство 4:5, творчі роботи 3:4) застосовано, чекає візуального погодження.
 5. Перенесення `envelope-*` на `brand-*` і `/contact` на нову палітру; об'єднання `Button` і `GlassButton`.
 6. Інтерактивні папки проєктів (історія в `docs/design-decisions.md` 9) і `WorkCard` у стилі Warm Pearl Glass.
 7. Мобільна й планшетна шкала для типографіки, окрім H1–H3.

@@ -3,7 +3,7 @@ export function AboutExperience() {
     <section
       id="about-experience"
       aria-labelledby="about-experience-title"
-      className="flex max-w-text flex-col gap-6 md:gap-8"
+      className="flex flex-col gap-6 md:gap-8"
     >
       <h2
         id="about-experience-title"

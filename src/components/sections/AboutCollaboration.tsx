@@ -1,4 +1,4 @@
-import { Button } from "../Button/Button";
+import { GlassButton } from "../GlassButton/GlassButton";
 
 /*
   Співпраця (docs/about.md, #about-collaboration). Кнопка веде на сторінку «Контакти» (/contact).
@@ -27,9 +27,9 @@ export function AboutCollaboration() {
           можливість створювати щось корисне разом.
         </p>
       </div>
-      <Button size="md" href="/contact" className="w-full md:w-auto">
+      <GlassButton href="/contact" shape="pill" pearl className="w-full md:w-auto">
         Обговорити проєкт
-      </Button>
+      </GlassButton>
     </section>
   );
 }
