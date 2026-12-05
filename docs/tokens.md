@@ -389,6 +389,7 @@
 ### 10.9 Дві панелі /contact і FloatingShapes
 
 - `bg-contact-panel` (верхня, конверт) і `bg-contact-form` (нижня, форма): однакові `rounded-card`, контур `glass-edge`, градієнт 135° milk → champagne → powder (верхня насиченіша, з terracotta 22 % у куті; нижня світліша, milk → cream → champagne), тінь clay 32–40 % з внутрішнім світлим контуром (`shadow-contact-panel`, `shadow-contact-form`).
+- Погоджені композиції геометрії (Hero, «Знайомство» 8.1, «Творчість» 8.2 у `docs/design-system.md`) не використовують компонент `FloatingShapes` напряму. «Творчість» має власні скляні форми з парінням `glass-float`.
 - `FloatingShapes` (`src/components/FloatingShapes/`; **у секціях сторінок поки не використовується**, підключатимемо окремо до кожної секції): круг, закруглений квадрат, трикутник із м'якими кутами, арка; тони `rose`, `terracotta`, `milk`, `powder` (`.glass-shape-*`), паріння `glass-float-1…4`. Правила в історії `Components/FloatingShapes`: `aria-hidden`, `pointer-events: none`, батьківська секція `relative isolate`, 2–3 форми на велику секцію, на вузькому екрані менше й менші, без накладання на текст, поля, кнопки, фото й конверт, `prefers-reduced-motion` зупиняє паріння.
 
 Уточнення за реалізацією (коміт `6f510e2`): змінні `--pearl-shimmer-duration` (12 с) і `--pearl-shimmer-duration-b` (14 с) оголошені, але фактичні цикли в `.pearl-shimmer*` — 16 с (основа, alternate), 9 с і 13 с (смуги). Правила композиції геометрії, кнопок, навігації й фото: `docs/design-system.md`, розділи 4–9.
