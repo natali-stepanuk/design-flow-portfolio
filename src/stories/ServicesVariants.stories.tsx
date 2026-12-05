@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { Services } from "@/components/sections/Services";
 import {
   DiscussButton,
   Page,
@@ -13,7 +14,7 @@ import {
 } from "./servicesParts";
 
 const docs = `
-**Чотири варіанти оформлення секції «Послуги»** (\`#services\`, 2026-12-05). Це **прототипи**: на головну не перенесено, \`Services.tsx\` і інші секції не змінено, нічого не закомічено.
+**Чотири варіанти оформлення секції «Послуги»** (\`#services\`, 2026-12-05). **Варіант D затверджено 2026-12-05 і перенесено на головну** (\`Services.tsx\`, компонент \`ServiceCard\`, \`docs/design-system.md\`, 6.3). A, B і C лишаються як історія пошуку.
 
 Спільне для всіх: H2 «Чим можу допомогти вашому бізнесу», підзаголовок, шість карток (семантичний список \`ul\`, картки інформаційні), під ними «Маєте ідею? Давайте обговоримо її!» і \`GlassButton\` (\`pill\`, \`pearl\`) у \`ContactModal\` (правило «усі кнопки "Обговорити проєкт" відкривають ContactModal»). Golos Text, **назви карток 500**, опис 400. Розкладка: **1 колонка (375) → 2×3 (768) → 3×2 (від 1024)**. Іконки одна родина: шість об'ємних багатошарових іконок (ґрунтова тінь, задня площина powder → clay, скляне тіло milk → champagne з відблиском, акцентний шар terracotta → clay), при hover шари розходяться по глибині, у спокої іконки ледь помітно паряться. Картки з'являються по черзі при прокрутці. Лише токени Warm Pearl Glass; нових кольорів і тіней немає; keyframes і допоміжні стилі лише в \`services-variants.css\` поруч з історією.
 
@@ -21,7 +22,7 @@ const docs = `
 - **B — «Хвиля».** Редакційна: заголовок ліворуч, підзаголовок праворуч; картки зі східцями (середня колонка нижче на 32 px, на планшеті права), великі іконки **виступають за верхню кромку** картки, великі напівпрозорі номери 01–06, картки на \`bg-pearl-light\`. Заклик — довга пілюля з повільним переливом (\`.pearl-sheen-*\`).
 - **C — «Скляна сцена».** Усе зібране на одній рожево-шампанській сцені (\`bg-rose-champagne\`): заголовок, плитки й заклик лежать на внутрішніх плашках \`glass-fill-strong\` (текст не на градієнті), іконки в круглих «куполах», позаду сцени паріють скляне коло й квадрат. Hover: світлова пляма йде за курсором.
 
-- **D — комбінований (A + виступні іконки з B).** Рівна симетрична сітка й центрований заголовок з A; великі іконки (96 px) частково виступають за верхню кромку картки; без нумерації й без спільної підкладки. Іконки: у спокої повільне паріння (7 с); при hover/фокусі задня площина виходить уперед (над символом, прозора ≈40 %), а акцентний шар і скляне тіло відступають углиб з невеликим поворотом, ~0,9 с, після відведення курсора плавне повернення. Текст і картки не зміщуються (рухається лише SVG). Автоматичний перелив поверхні: «.pearl-sheen-a/b» (24 і 32 с, keyframes навігації) з різним зсувом фази в кожної картки.
+- **D — комбінований (A + виступні іконки з B), затверджено.** Історія рендерить справжню секцію \`Services\`. Рівна симетрична сітка й центрований заголовок з A; великі іконки (96 px) частково виступають за верхню кромку картки; без нумерації й без спільної підкладки. Іконки: у спокої повільне паріння (7 с); при hover/фокусі задня площина виходить уперед (над символом, прозора ≈40 %), а акцентний шар і скляне тіло відступають углиб з невеликим поворотом, ~0,9 с, після відведення курсора плавне повернення. Текст і картки не зміщуються (рухається лише SVG). Автоматичний перелив поверхні: «.pearl-sheen-a/b» (24 і 32 с, keyframes навігації) з різним зсувом фази в кожної картки.
 
 Контраст: Chocolate (H2, назви) і Chestnut (опис) на milk / Pearl Light / \`glass-fill-strong\`, мін. 7:1 (\`docs/tokens.md\`, 10.4). Без hover (сенсор) усе видно; \`prefers-reduced-motion\` вимикає паріння, появу, прохід світла, пляму й перелив.
 
@@ -196,51 +197,6 @@ function ServicesC() {
   );
 }
 
-/* ---------- D. Перламутрові плитки + виступні іконки ---------- */
-
-function ServicesD() {
-  const ref = useReveal<HTMLElement>();
-  return (
-    <section
-      ref={ref}
-      id="services"
-      aria-labelledby="services-title-d"
-      className="relative isolate flex flex-col gap-8 md:gap-12"
-    >
-      <header className="flex flex-col gap-4 lg:gap-5 xl:gap-6">
-        <SectionTitle id="services-title-d">{SERVICES_TITLE}</SectionTitle>
-        <p className="max-w-text text-pretty text-lead text-brand-chestnut">{SERVICES_LEAD}</p>
-      </header>
-      <ul className="mt-8 grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-        {services.map((s, i) => (
-          <li
-            key={s.title}
-            style={{ "--i": i } as React.CSSProperties}
-            className="svc-card svc-reveal relative isolate svc-card-d rounded-card border border-brand-champagne bg-glass-fill p-6 shadow-glass-card"
-          >
-            <div aria-hidden="true" className="svc-clip pointer-events-none absolute inset-0 overflow-hidden rounded-card">
-              <div className="absolute inset-x-0 top-0 h-1/3 bg-glass-gloss opacity-40" />
-              <div className="absolute -bottom-10 -right-8 size-32 rounded-full bg-brand-powder opacity-30 blur-3xl" />
-              <div className="pearl-sheen-layer pearl-sheen-a" style={{ animationDelay: `${-i * 5}s` }} />
-              <div className="pearl-sheen-layer pearl-sheen-b" style={{ animationDelay: `${-i * 7}s` }} />
-              <div className="svc-glare" />
-            </div>
-            <ServiceIcon depth name={s.icon} className="svc-icon-bob-d relative z-10 -mt-14 size-24" />
-            <div className="relative z-10 mt-4 flex flex-col gap-2">
-              <h3 className={titleCls}>{s.title}</h3>
-              <p className={textCls}>{s.text}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
-      <div className="flex flex-col items-center gap-4 text-center">
-        <p className="font-heading text-card-title font-medium text-ink">{SERVICES_CTA_TEXT}</p>
-        <DiscussButton className="w-full md:w-auto" />
-      </div>
-    </section>
-  );
-}
-
 const wrap = (node: React.ReactNode) => <Page>{node}</Page>;
 
 /** Світлі скляні плитки прямо на canvas, заголовок по центру. */
@@ -252,5 +208,5 @@ export const B_Wave: Story = { name: "B · Хвиля", render: () => wrap(<Serv
 /** Одна рожево-шампанська сцена з плашками, куполами-іконками й скляними формами позаду. */
 export const C_GlassStage: Story = { name: "C · Скляна сцена", render: () => wrap(<ServicesC />) };
 
-/** Комбінований: симетрична сітка A, великі виступні іконки з B, глибина іконок при hover, автоматичний перелив карток. */
-export const D_Combined: Story = { name: "D · Комбінований", render: () => wrap(<ServicesD />) };
+/** Затверджений комбінований варіант: рендерить справжню секцію з головної (Services). */
+export const D_Combined: Story = { name: "D · Комбінований (затверджено)", render: () => wrap(<Services />) };

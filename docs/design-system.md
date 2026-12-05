@@ -175,6 +175,17 @@
 - **Доступність:** кнопка-тригер накриває папку (`aria-haspopup="dialog"`, `aria-expanded`); вікно має назву й опис; неактивні слайди `inert`; зміна слайда оголошується (`aria-live`); цілі ≥44 px; `focus-ring`. `prefers-reduced-motion`: без руху, переходів, переливу й відблиску. Без hover (сенсор): макет напіввиглядає, Behance видно завжди.
 - Перевірено на 375, 768, 1024, 1440: горизонтальної прокрутки немає.
 
+### 6.3 ServiceCard і секція «Послуги» (погоджено 2026-12-05)
+
+`src/components/ServiceCard/` (`ServiceCard.tsx`, `ServiceCard.css`, об'ємні іконки `serviceIcons.tsx`; історії `Components/ServiceCard`, `Prototypes/Services Variants`, варіант D). Секція `src/components/sections/Services.tsx`, дані `servicesData.ts`, `docs/homepage.md`, розділ 3. Варіанти A–C лишаються в Storybook як історія пошуку.
+
+- **Картка:** `rounded-card-lg` (24 px, токен `--radius-card-lg`), `border-brand-champagne`, `bg-glass-fill`, `shadow-glass-card`, відступи 24 з усіх боків, висота за вмістом. Назва Golos Text 500 (18/28, `text-ink`), опис 400 (16/24, `text-brand-chestnut`). Інформаційна, не посилання.
+- **Іконки:** шість об'ємних багатошарових іконок в одному стилі (ґрунтова тінь, задня площина powder → clay, скляне тіло milk → champagne, акцентний шар terracotta → clay), 96 px, на третину виступають над верхньою кромкою (`-mt-14` при відступі 24). Нові іконки послуг додавати лише в `serviceIcons.tsx` у тому ж стилі (окрема родина від лінійних `infoIcons.tsx`).
+- **Сітка:** 1 колонка (375) → 2×3 (768) → 3×2 (від 1024); `gap-x-6` (24) і `gap-y-12` (48) на всіх ширинах, щоб іконки не торкалися карток вище. Заголовок і підзаголовок ліворуч (`max-w-text`), як у «Мої проєкти». Під сіткою заклик «Маєте ідею? Давайте обговоримо її!» (Golos Text 500, 18/28) і `GlassButton` (`pill`, `pearl`) у `ContactModal`.
+- **Анімація:** паріння іконки (7 с, своя фаза); при hover/фокусі задня й передня площини міняються місцями (~0,9 с, поворот, передня скляна копія ≈42 %), символ лишається впізнаваним, повернення плавне; повільний перламутровий перелив поверхні (`.pearl-sheen-a/b`, 24 і 32 с, ширші смуги 75 % і 55 %, прозорість 0,95 / 0,8, фаза кожної картки своя); внутрішнє підсвічування кромок; при hover широкий діагональний відблиск (1,2 с). Картки з'являються по черзі при прокрутці. Текст і розкладка не зміщуються. `prefers-reduced-motion`: усе вимкнено, перелив зупинений.
+- **Контраст:** Chocolate і Chestnut на `glass-fill` ≥7:1 (`docs/tokens.md`, 10.4, 10.12); усі світлові шари під текстом, лише milk і champagne.
+- Перевірено на 375, 768, 1024, 1440: горизонтальної прокрутки й накладання іконок на сусідні картки немає.
+
 ## 7. Геометричні елементи
 
 Чотири форми, компонент `FloatingShapes` (`circle`, `square`, `triangle`, `arch`) і той самий вигляд у фоні `Hero` (`.glass-shape*`).
@@ -307,7 +318,7 @@
 ## 10. Відступи, закруглення, розкладка
 
 - Відступи: 8, 12, 16, 24, 32 px (числа 2, 3, 4, 6, 8: `p-4`, `gap-2`, `px-6`). Виняток: 4 px між рядками логотипу (`gap-1`).
-- Радіуси: `rounded-control` 8 px (кнопки, поля), `rounded-card` 12 px (картки, панелі, квадрат), `rounded-pill` 9999 px (навігація, `GlassButton shape="pill"`), `rounded-full` лише для кіл і круглих елементів.
+- Радіуси: `rounded-control` 8 px (кнопки, поля), `rounded-card` 12 px (картки, панелі, квадрат), `rounded-card-lg` 24 px (лише `ServiceCard`), `rounded-pill` 9999 px (навігація, `GlassButton shape="pill"`), `rounded-full` лише для кіл і круглих елементів.
 - Пропорції: `aspect-cover` 2/1, `aspect-portrait` 4/5.
 - Лише на рівні сторінки: `max-w-page` 1280 px; відстані між секціями `gap-section md:gap-section-md lg:gap-section-lg xl:gap-section-xl` (48 / 64 / 80 / 96).
 - Спеціальні розміри: `max-w-contact`, `max-w-form`, `gap-columns`, `gap-columns-xl`, `max-w-text`, `w-photo-sm`, `md:w-photo`, `lg:w-photo-lg`, `xl:w-photo-xl`, `max-w-work`, `max-w-portrait*`, `lg:gap-subtitle-lg`, `max-w-envelope`: лише там, де вказано в `CLAUDE.md`.

@@ -1,0 +1,122 @@
+/* ServiceCard (погоджено 2026-12-05, docs/design-system.md, 6.3): лише токени Warm Pearl Glass (--color-brand-*, --color-glass-*,
+   --glass-ease, --glass-duration). Перелив використовує keyframes навігації pearl-sweep-a/b (.pearl-sheen-* у globals.css). */
+
+/* ---------- Поява при прокрутці (по черзі; без JS і з prefers-reduced-motion картка видна одразу) ---------- */
+.service-card[data-reveal="pending"] {
+  opacity: 0;
+  translate: 0 16px;
+}
+.service-card[data-reveal="shown"] {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 700ms var(--glass-ease),
+    translate 700ms var(--glass-ease);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+/* ---------- Іконка: паріння ---------- */
+@keyframes service-icon-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-4px) rotate(-1.2deg); }
+}
+.service-icon-bob {
+  animation: service-icon-bob 7s ease-in-out calc(var(--i, 0) * -1.3s) infinite;
+}
+
+/* ---------- Іконка: глибина при hover/фокусі картки ----------
+   У спокої передня копія задньої площини прихована. При hover задня площина «виходить» уперед (скляна копія над символом,
+   прозора ≈42 %), оригінал позаду гасне й відлітає, акцентний шар і скляне тіло відступають углиб. Повернення плавне. */
+.svc-icon-d .svc-layer-back,
+.svc-icon-d .svc-plate-front,
+.svc-icon-d .svc-layer-front,
+.svc-icon-d .svc-layer-top {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 900ms var(--glass-ease),
+    opacity 900ms var(--glass-ease);
+}
+.svc-icon-d .svc-plate-front {
+  opacity: 0;
+  transform: translate(-5px, 5px) rotate(-7deg) scale(0.88);
+}
+@media (hover: hover) {
+  .service-card:hover .svc-icon-d .svc-layer-back {
+    opacity: 0;
+    transform: translate(9px, -6px) rotate(8deg) scale(1.12);
+  }
+  .service-card:hover .svc-icon-d .svc-plate-front {
+    opacity: 0.42;
+    transform: translate(2px, -1px) rotate(5deg) scale(1.04);
+  }
+  .service-card:hover .svc-icon-d .svc-layer-top {
+    transform: translate(-1.5px, 2px) rotate(-3deg) scale(0.93);
+  }
+  .service-card:hover .svc-icon-d .svc-layer-front {
+    transform: translate(-1px, 1px) scale(0.97);
+  }
+}
+.service-card:focus-within .svc-icon-d .svc-layer-back { opacity: 0; transform: translate(9px, -6px) rotate(8deg) scale(1.12); }
+.service-card:focus-within .svc-icon-d .svc-plate-front { opacity: 0.42; transform: translate(2px, -1px) rotate(5deg) scale(1.04); }
+
+/* ---------- Світлові ефекти картки (під текстом, у шарі .service-card-clip) ----------
+   Перелив: ширші й м'якші смуги .pearl-sheen-a/b (24 і 32 с); фаза в кожної картки своя (inline animation-delay).
+   Кромка: внутрішнє підсвічування. Hover: широкий діагональний відблиск. */
+.service-card-clip .pearl-sheen-a { width: 75%; opacity: 0.95; }
+.service-card-clip .pearl-sheen-b { width: 55%; opacity: 0.8; }
+
+.service-card-clip {
+  box-shadow:
+    inset 0 0 0 1px var(--color-glass-edge),
+    inset 0 0 20px -4px color-mix(in srgb, var(--color-brand-milk) 90%, transparent),
+    inset 0 -10px 24px -14px color-mix(in srgb, var(--color-brand-champagne) 70%, transparent);
+  transition: box-shadow 700ms var(--glass-ease);
+}
+.service-glare {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 70%;
+  pointer-events: none;
+  background-image: linear-gradient(115deg,
+    transparent 0%,
+    color-mix(in srgb, var(--color-brand-champagne) 25%, transparent) 30%,
+    color-mix(in srgb, var(--color-brand-milk) 60%, transparent) 50%,
+    color-mix(in srgb, var(--color-brand-champagne) 25%, transparent) 70%,
+    transparent 100%);
+  transform: translateX(-140%) skewX(-18deg);
+}
+@media (hover: hover) {
+  .service-card:hover .service-glare {
+    transform: translateX(240%) skewX(-18deg);
+    transition: transform 1200ms ease-in-out;
+  }
+  .service-card:hover .service-card-clip {
+    box-shadow:
+      inset 0 0 0 1px var(--color-glass-edge),
+      inset 0 0 28px -2px color-mix(in srgb, var(--color-brand-milk) 100%, transparent),
+      inset 0 -10px 24px -12px color-mix(in srgb, var(--color-brand-powder) 55%, transparent);
+  }
+}
+
+/* ---------- prefers-reduced-motion: без паріння, появи, зміни шарів, відблиску; перелив зупиняє .pearl-sheen-* ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .service-card[data-reveal] { opacity: 1; translate: none; transition: none; }
+  .service-icon-bob { animation: none; }
+  .svc-icon-d .svc-layer-back,
+  .svc-icon-d .svc-plate-front,
+  .svc-icon-d .svc-layer-front,
+  .svc-icon-d .svc-layer-top { transition: none; }
+  .service-card:hover .svc-icon-d .svc-layer-back,
+  .service-card:hover .svc-icon-d .svc-plate-front,
+  .service-card:hover .svc-icon-d .svc-layer-top,
+  .service-card:hover .svc-icon-d .svc-layer-front,
+  .service-card:focus-within .svc-icon-d .svc-layer-back,
+  .service-card:focus-within .svc-icon-d .svc-plate-front { transform: none; }
+  .svc-icon-d .svc-plate-front { opacity: 0 !important; }
+  .svc-icon-d .svc-layer-back { opacity: 1 !important; }
+  .service-glare { display: none; }
+  .service-card-clip { transition: none; }
+}

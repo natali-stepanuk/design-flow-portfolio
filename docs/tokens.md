@@ -94,6 +94,7 @@
 | Висота кнопки в Hero (розмір `md`: рядок 24 px, padding 2×12, рамка 2×1) | 50 px | рішення автора (у `homepage.md` було 48) |
 | Радіус пілюлі навігації (`rounded-pill`) | повне заокруглення | рішення автора |
 | Радіуси | **8 / 12 / 24 px** | Figma (8: кнопки, 12: картки, 24: портрет) |
+| Радіус великих перламутрових карток послуг (`rounded-card-lg`, токен `--radius-card-lg`) | **24 px** | затверджено 2026-12-05 (`ServiceCard`) |
 | Висота кнопки | 44 px | змінено (у макеті 39–41 px) |
 | Мінімальна сенсорна ціль | 44×44 px | запропоновано |
 | Шкала відступів | 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128 | запропоновано, затверджено |
@@ -402,3 +403,7 @@
 ### 10.11 Папки проєктів (PresentationFolder, погоджено 2026-12-05)
 
 Глобальних токенів не додано. Три відтінки папок **експериментальні** й лежать лише в `src/components/PresentationFolder/PresentationFolder.css` (`--folder`): Alerio `#EBC9BB` (`.pfolder`), Real Estate `#D6DED2` (`.pfolder-sage`), Prestige Time `#E7D9C3` (`.pfolder-gold`). Похідні (`--folder-light`, `--folder-dark`, `--mock`) обчислюються `color-mix` від них і від `brand-milk`. Скло кришки зберігає значення оригінальної чернетки (rgba білого); тіні тепла гама `rgba(120, 80, 55)`. Модальне вікно користується наявними токенами (`bg-pearl-light`, `glass-*`, `shadow-pearl-panel`, `shadow-glass-card`, `text-pearl-*`, `focus-ring`). Переливи й keyframes (`pearl-flow`, `pearl-sweep-a`) узято з навігації. Перенесення відтінків у `@theme` потребує окремого погодження.
+
+### 10.12 Картки послуг (ServiceCard, погоджено 2026-12-05)
+
+Додано один токен: `--radius-card-lg: 24px` у `@theme` (`globals.css`), клас `rounded-card-lg`; лише для `ServiceCard` (`docs/design-system.md`, 6.3). Решта кольорів, тіней і переливів наявні: `brand-champagne`, `glass-fill`, `glass-edge`, `shadow-glass-card`, `bg-glass-gloss`, `brand-powder`, `brand-milk`, keyframes `pearl-sweep-a/b` через `.pearl-sheen-*`, `--glass-ease`. Стилі руху (паріння іконок 7 с, зміна площин 0,9 с, відблиск 1,2 с, внутрішнє підсвічування кромок як комбінація `box-shadow` із `glass-edge`, milk, champagne, powder) лежать у `src/components/ServiceCard/ServiceCard.css`; нових HEX немає. Контраст: Chocolate (назви) і Chestnut (описи) на `glass-fill` ≥7:1 (таблиця 10.4), переливи під текстом лише milk і champagne.
