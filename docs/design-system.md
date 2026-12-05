@@ -223,6 +223,16 @@
 - Нових keyframes, тривалостей і амплітуд не додавати; hover і клік фігури не мають, інтерактивними не виглядають.
 - Перевірено на 375, 768, 1024, 1440: накладань на текст і фото немає, горизонтальної прокрутки немає (обрізання `overflow-x-clip` у `layout.tsx`).
 
+### 8.3 Затверджена панель: «Відкрита до нових проєктів» на /about (перламутрова з переливом, без геометрії)
+
+Погоджено 2026-12-05, реалізовано в `src/components/sections/AboutCollaboration.tsx`; історія `Prototypes/About Collaboration Variants` (варіант A; варіант B зі скляними формами лишається як історія пошуку). Нових кольорів і тіней немає.
+
+- **Панель:** `rounded-card border border-glass-edge bg-pearl-light shadow-pearl-panel`, відступи `p-4 md:p-6 xl:p-8`, `relative isolate`. Оформлення лише тонка світла скляна кромка `glass-edge`, **темного контуру немає** (не додавати `ring` без явного кольору: він малюється `ink`).
+- **Внутрішнє світло** (шар `aria-hidden`, `overflow-hidden rounded-card`, під текстом): `bg-brand-milk opacity-15`, світіння milk зліва зверху (`opacity-80 blur-3xl`), легке terracotta знизу справа (`opacity-15 blur-3xl`), верхній відблиск `bg-glass-gloss` (висота 1/3, `opacity-40`).
+- **Перелив:** `.pearl-sheen-layer` + `.pearl-sheen-a` (24 с) і `.pearl-sheen-b` (32 с), keyframes навігації `pearl-sweep-a/b`, смуги лише milk і champagne; `prefers-reduced-motion` зупиняє рух (смуги нерухомі).
+- **Вміст:** H2 → два абзаци `text-lead text-brand-chestnut` (від 1024 у дві колонки `lg:grid-cols-2`) → `GlassButton href="/contact" shape="pill" pearl` (на 375 на всю ширину, від 768 за шириною тексту). Панель невисока (≈160 px на 1440). Вміст `relative` над світлом.
+- Геометричних елементів немає. Перевірено на 375, 768, 1024, 1440.
+
 ## 9. Фотографії
 
 - **Портрет на першому екрані:** фото з прозорим фоном лежить прямо на композиції фону: без картки, підкладки, рамки, тіні, заокруглення; не обрізати. Нижній край розчиняється (`.portrait`, маска від `--portrait-fade-from`, 65 %). Ширина `max-w-portrait` (480; на 1024 `lg:max-w-portrait-lg`, 440), орієнтир пропорції `aspect-portrait` (4/5), дзеркалення `mirrored` без зміни файлу, `priority` на першому екрані. Позаду арка й скляні форми (розділ 8).
@@ -260,6 +270,7 @@
 | Прохід світла | `--glass-sheen-duration` 900 мс; pearl: `--glass-pearl-sheen-duration` 1100 мс |
 | Спінер | `--glass-spin-duration` 800 мс |
 | Перелив навігації | 16 с (основа), 9 с і 13 с (смуги) |
+| Повільний перелив панелі «Співпраця» | 24 с і 32 с (`.pearl-sheen-a/b`, keyframes навігації), 8.3 |
 | Паріння форм | 5,5–7,5 с, амплітуда 6–10 px |
 | `/contact` (конверт, лист, марки) | `--envelope-*`, `--letter-*`, `--stamp-*` (`docs/tokens.md` 8) |
 

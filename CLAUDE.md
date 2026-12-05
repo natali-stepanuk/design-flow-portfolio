@@ -93,6 +93,7 @@
 - Текст лише на поверхнях із контрастом ≥4,5:1 (таблиця в розділі 10.4): на Terracotta Glass тільки із `glass-scrim`; на Rose Champagne текст лише на внутрішній плашці.
 - `GlassButton` (pearl, pill) використано в `Hero` і як кнопку відправлення `ContactForm`; `PearlPanel`, `GlassCard`, `SectionTransition` на сторінках поки не використовувати. `Button` не замінювати (форми, `/contact`).
 - Перший екран головної (`src/components/sections/Hero.tsx`) відповідає `Prototypes/Warm Pearl Hero` у Storybook: фон B (нерухома арка, круг, малий круг, закруглений квадрат з незалежним парінням `glass-float`), скляна кнопка, акцентні слова H1 кольору Clay (`text-brand-clay`; в прототипі був градієнт Deep Luxury, у реалізації Clay; `docs/design-decisions.md`, розділ 10). Плашок з послугами немає.
+- Панель «Відкрита до нових проєктів» на `/about` (`AboutCollaboration`, погоджено 2026-12-05): перламутрова панель `bg-pearl-light` із кромкою `glass-edge` (без темного контуру), `shadow-pearl-panel` і повільним переливом `.pearl-sheen-layer` / `.pearl-sheen-a` (24 с) / `.pearl-sheen-b` (32 с) на keyframes навігації; без геометрії; `prefers-reduced-motion` зупиняє рух (`docs/design-system.md`, 8.3; Storybook `Prototypes/About Collaboration Variants`).
 - Інтерактивні папки: історія й план відновлення в `docs/design-decisions.md`, розділ 9; поки нічого не відновлено.
 
 ## Кольори типографіки (погоджено 2026-12-04)

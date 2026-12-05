@@ -1,22 +1,34 @@
 import { GlassButton } from "../GlassButton/GlassButton";
 
 /*
-  Співпраця (docs/about.md, #about-collaboration). Кнопка веде на сторінку «Контакти» (/contact).
+  Співпраця (docs/about.md, #about-collaboration). Перламутрова панель з повільним переливом
+  (docs/design-system.md, 8.3). Кнопка веде на сторінку «Контакти» (/contact).
 */
 export function AboutCollaboration() {
   return (
     <section
       id="about-collaboration"
       aria-labelledby="about-collaboration-title"
-      className="flex flex-col items-start gap-6 md:gap-8"
+      className="relative isolate flex flex-col items-start gap-6 rounded-card border border-glass-edge bg-pearl-light p-4 shadow-pearl-panel md:gap-8 md:p-6 xl:p-8"
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden rounded-card"
+      >
+        <div className="absolute inset-0 bg-brand-milk opacity-15" />
+        <div className="absolute -left-10 -top-10 size-48 rounded-full bg-brand-milk opacity-80 blur-3xl md:size-72" />
+        <div className="absolute -bottom-12 -right-8 size-40 rounded-full bg-brand-terracotta opacity-15 blur-3xl md:size-64" />
+        <div className="absolute inset-x-0 top-0 h-1/3 bg-glass-gloss opacity-40" />
+        <div className="pearl-sheen-layer pearl-sheen-a" />
+        <div className="pearl-sheen-layer pearl-sheen-b" />
+      </div>
       <h2
         id="about-collaboration-title"
-        className="font-heading text-h2 text-ink md:text-h2-md lg:text-h2-lg xl:text-h2-xl"
+        className="relative font-heading text-h2 text-ink md:text-h2-md lg:text-h2-lg xl:text-h2-xl"
       >
         Відкрита до нових проєктів
       </h2>
-      <div className="flex flex-col gap-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-columns xl:gap-columns-xl w-full">
+      <div className="relative flex w-full flex-col gap-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-columns xl:gap-columns-xl">
         <p className="text-lead text-brand-chestnut">
           Буду рада співпраці з малим бізнесом, стартапами, досвідченими
           дизайнерами та невеликими командами.
@@ -31,7 +43,7 @@ export function AboutCollaboration() {
         href="/contact"
         shape="pill"
         pearl
-        className="w-full md:w-auto"
+        className="relative w-full md:w-auto"
       >
         Обговорити проєкт
       </GlassButton>

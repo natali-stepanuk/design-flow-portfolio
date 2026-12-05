@@ -1507,6 +1507,43 @@
   .pearl-shimmer::after { transform: translateX(260%); }
 }
 
+/* ---------- Повільний перелив панелі (панель «Співпраця» на /about) ----------
+   Окремий варіант анімації переливу навігації: ті самі keyframes pearl-sweep-a / pearl-sweep-b,
+   але лише світлі смуги milk і champagne (без terracotta і powder, щоб не темнити поверхню під текстом)
+   і повільніші цикли (24 с і 32 с проти 9 с і 13 с). Шари кладуться всередину панелі з overflow-hidden
+   і rounded-card (aria-hidden, pointer-events: none), під текстом. */
+.pearl-sheen-layer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+}
+.pearl-sheen-a {
+  width: 42%;
+  background-image: linear-gradient(100deg,
+    transparent 0%,
+    color-mix(in srgb, var(--color-brand-champagne) 30%, transparent) 30%,
+    color-mix(in srgb, var(--color-brand-milk) 40%, transparent) 52%,
+    color-mix(in srgb, var(--color-brand-champagne) 25%, transparent) 72%,
+    transparent 100%);
+  animation: pearl-sweep-a 24s ease-in-out infinite;
+}
+.pearl-sheen-b {
+  width: 24%;
+  background-image: linear-gradient(80deg,
+    transparent 0%,
+    color-mix(in srgb, var(--color-brand-milk) 45%, transparent) 50%,
+    transparent 100%);
+  animation: pearl-sweep-b 32s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pearl-sheen-a,
+  .pearl-sheen-b { animation: none; }
+  .pearl-sheen-a { transform: translateX(110%); }
+  .pearl-sheen-b { transform: translateX(260%); }
+}
+
 /* ---------- Скляні форми (фон Hero і FloatingShapes; лише палітра brand-*) ---------- */
 /* Багатошарові напівпрозорі скляні форми: градієнт 135°, світла кромка, backdrop-blur, внутрішній блиск */
 .glass-shape {

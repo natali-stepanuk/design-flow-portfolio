@@ -367,8 +367,9 @@
 | Основна кнопка, виразний відблиск | `GlassButton shape="pill" pearl`, `glass-sheen-pearl`, `shadow-glass-primary-pearl-hover`, `--glass-pearl-sheen-duration` | повністю закруглена (`rounded-pill`, 9999 px); при hover смуга світла (powder 18 % по краях, milk 12 % у ядрі) проходить 1,1 с, градієнт перетікає, сяйво powder; milk на кнопці ≥4,7:1 під відблиском |
 | Паріння скляних плашок | `.glass-float`, `.glass-float-1…4` | як у першій чернетці (`translateY` 0 → −8 px, 6 с, ease-in-out), але кожна плашка окремо: амплітуда 8 / 10 / 6 / 9 px, цикл 6 / 7,5 / 5,5 / 6,8 с, фаза (від'ємна затримка) −1 / −3,5 / −2,2 / −5 с, невеликий зсув по X ±2–3 px |
 | Перелив пілюлі | `.pearl-shimmer`, `pearl-shimmer-a`, `pearl-shimmer-b`, `--pearl-shimmer-duration` (12 с), `--pearl-shimmer-duration-b` (14 с), `shadow-pearl-nav` | два шари світла (смуга milk → champagne → powder → terracotta 14 % і м'який відблиск milk) рухаються з різною швидкістю, тому виходить гра світла, а не зсув одного градієнта; тінь м'якша за `shadow-pearl-panel`; chocolate на пілюлі ≥6,9:1, підпис «UX/UI Designer» тепер `brand-chocolate` (`chestnut` під шаром давав 3,88:1) |
+| Повільний перелив панелі (погоджено 2026-12-05) | `.pearl-sheen-layer`, `.pearl-sheen-a`, `.pearl-sheen-b` | окремий варіант переливу навігації для великої панелі: ті самі keyframes `pearl-sweep-a` і `pearl-sweep-b`, але смуги лише milk 40–45 % і champagne 25–30 % (без terracotta і powder), цикли 24 с і 32 с (у навігації 9 с і 13 с). Шари `aria-hidden`, `pointer-events: none`, лежать у панелі з `overflow-hidden rounded-card` під текстом; світлі смуги лише підвищують контраст chocolate і chestnut (≥7:1 лишається). Використано в `AboutCollaboration` |
 
-`prefers-reduced-motion`: паріння й перелив зупиняються (шар світла лишається нерухомим), відблиск і перелив кнопки при hover вимкнені.
+`prefers-reduced-motion`: паріння й перелив зупиняються (шар світла лишається нерухомим), відблиск і перелив кнопки при hover вимкнені. Для `.pearl-sheen-*` смуги нерухомі (`translateX` 110 % і 260 %).
 
 ### 10.8 Кольори типографіки (затверджено 2026-12-04)
 
