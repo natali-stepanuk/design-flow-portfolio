@@ -1,0 +1,590 @@
+/* PresentationFolder (ПРОТОТИП, чекає погодження): інтерактивна папка з мініпрезентацією проєкту.
+   Конструкція й механіка папки відновлені з оригіналу (../portfolio, коміт 14f6310) і не змінювались.
+   Матеріали: задня стінка світла з делікатним перламутровим градієнтом; передня скляна стінка прозоріша,
+   зі світлою кромкою, молочними відблисками, м'якими розсіяними тінями й повільним автоматичним переливом
+   (ті самі keyframes pearl-sweep-a / pearl-flow, що в навігації, повільніше й лише світлі тони).
+   Три кольори папок ЕКСПЕРИМЕНТАЛЬНІ й лежать лише тут (не в глобальних токенах, доки їх не погоджено):
+   peach #EBC9BB, sage #D6DED2, gold #E7D9C3. Шрифт Golos Text. Модальна презентація — на токенах Warm Pearl Glass. */
+
+.pfolder { --folder: #ebc9bb; }
+.pfolder-sage { --folder: #d6ded2; }
+.pfolder-gold { --folder: #e7d9c3; }
+.pfolder {
+  --milk: #fffaf3; /* = brand-milk */
+  --folder-light: color-mix(in srgb, var(--folder) 45%, var(--milk));
+  --folder-dark: color-mix(in srgb, var(--folder) 90%, #8a5a43);
+  --mock: color-mix(in srgb, var(--folder) 30%, #ffffff);
+  --mock-dot: color-mix(in srgb, var(--folder) 60%, #8a5a43);
+  --lid: 150px;
+  --out: 150px; /* top аркуша у спокої; на стільки він виїжджає при відкритті */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative;
+  display: block;
+  height: 380px;
+  perspective: 900px;
+  font-family: var(--font-pearl);
+  color: var(--color-brand-chocolate);
+  -webkit-tap-highlight-color: transparent;
+}
+[hidden] { display: none !important; }
+
+/* задня стінка з вушком */
+.pfolder-back {
+  position: absolute;
+  inset: 40px 0 0;
+  border-radius: 0 24px 24px 24px;
+  background:
+    radial-gradient(90% 70% at 18% 0%, color-mix(in srgb, var(--milk) 70%, transparent), transparent 62%),
+    linear-gradient(135deg, var(--folder-light) 0%, var(--folder) 48%, var(--folder-dark) 100%);
+  box-shadow:
+    0 28px 56px -20px rgba(120, 80, 55, 0.16),
+    inset 0 1px 0 color-mix(in srgb, var(--milk) 85%, transparent);
+}
+.pfolder-back::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -24px;
+  width: 42%;
+  height: 40px;
+  border-radius: 16px 16px 0 0;
+  background: linear-gradient(135deg, var(--folder-light), var(--folder));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--milk) 85%, transparent);
+}
+
+/* вікно, що обрізає аркуш по верху передньої стінки (230 = 380 - 150) */
+.pfolder-window {
+  position: absolute;
+  inset: 0 0 var(--lid);
+  overflow: clip;
+  pointer-events: none;
+}
+/* аркуш із проєктом */
+.pfolder-sheet {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: var(--out);
+  height: 220px;
+  display: block;
+  border-radius: 14px;
+  background: var(--color-brand-milk);
+  box-shadow: 0 10px 24px rgba(85, 80, 76, 0.18);
+  overflow: hidden;
+  transition: transform 0.7s var(--ease);
+}
+
+/* стилізоване віконце в колір папки (як .mock в оригіналі); при відкритті зникає й показує справжній макет */
+.pfolder-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  padding: 14px;
+  background: var(--mock);
+  transition: opacity 0.7s var(--ease);
+}
+.pfolder-veil-bar { display: flex; gap: 5px; margin-bottom: 12px; }
+.pfolder-veil-bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--mock-dot); opacity: 0.55; }
+.pfolder-veil-hero {
+  display: block;
+  height: 86px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--folder), rgba(255, 255, 255, 0.6));
+  opacity: 0.85;
+}
+.pfolder-veil-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+.pfolder-veil-row b { height: 44px; border-radius: 8px; background: rgba(255, 255, 255, 0.85); }
+
+/* справжній макет: три екрани застосунку */
+.pfolder-phones {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+}
+.pfolder-phone {
+  position: relative;
+  display: block;
+  flex: none;
+  height: 82%;
+  aspect-ratio: 9 / 19;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--color-brand-champagne);
+  background: var(--color-brand-milk);
+  box-shadow: var(--shadow-glass-card);
+}
+.pfolder-phone-main { z-index: 1; height: 100%; }
+.pfolder-phone-left { transform: rotate(-3deg); margin-right: -12px; }
+.pfolder-phone-right { transform: rotate(3deg); margin-left: -12px; }
+/* справжній макет: сайт у вікні браузера */
+.pfolder-browser { display: flex; flex-direction: column; width: 100%; height: 100%; }
+.pfolder-browser-bar {
+  display: flex;
+  flex: none;
+  gap: 5px;
+  padding: 10px 14px;
+  background: var(--color-brand-milk);
+  border-bottom: 1px solid var(--color-brand-champagne);
+}
+.pfolder-browser-bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--mock-dot); opacity: 0.55; }
+.pfolder-browser-shot { position: relative; flex: 1; }
+
+/* кнопка-тригер накриває всю папку; Behance лежить над нею */
+.pfolder-trigger {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.pfolder-trigger:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 6px;
+}
+
+/* скляна кришка: прозоріша, світла кромка, молочні відблиски, м'які тіні, повільний перелив */
+.pfolder-front {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  height: var(--lid);
+  padding: 20px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 20px 20px 24px 24px;
+  background:
+    radial-gradient(110% 90% at 12% 0%, color-mix(in srgb, var(--milk) 55%, transparent), transparent 60%),
+    linear-gradient(100deg,
+      color-mix(in srgb, var(--milk) 14%, transparent) 0%,
+      color-mix(in srgb, var(--folder-light) 34%, transparent) 20%,
+      color-mix(in srgb, var(--folder-dark) 16%, transparent) 36%,
+      color-mix(in srgb, var(--milk) 20%, transparent) 50%,
+      color-mix(in srgb, var(--folder-light) 34%, transparent) 66%,
+      color-mix(in srgb, var(--folder-dark) 16%, transparent) 82%,
+      color-mix(in srgb, var(--milk) 14%, transparent) 100%),
+    linear-gradient(135deg, rgba(255, 250, 243, 0.5), rgba(255, 250, 243, 0.14));
+  background-size: 100% 100%, 300% 100%, 100% 100%;
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  box-shadow:
+    0 -6px 20px rgba(120, 80, 55, 0.06),
+    0 18px 36px -14px rgba(120, 80, 55, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 0 0 1px rgba(255, 250, 243, 0.35),
+    inset 0 -10px 24px -12px rgba(255, 250, 243, 0.6);
+  overflow: hidden;
+  transform-origin: 50% 100%;
+  transition: transform 0.7s var(--ease);
+  pointer-events: none;
+  animation: pearl-flow 24s ease-in-out infinite alternate;
+}
+/* повільна світла смуга перелива (keyframes навігації, лише milk і folder-light) */
+.pfolder-front::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 42%;
+  background-image: linear-gradient(100deg,
+    transparent 0%,
+    color-mix(in srgb, var(--folder-light) 40%, transparent) 30%,
+    color-mix(in srgb, var(--milk) 50%, transparent) 52%,
+    color-mix(in srgb, var(--folder-light) 30%, transparent) 72%,
+    transparent 100%);
+  pointer-events: none;
+  animation: pearl-sweep-a 20s ease-in-out infinite;
+}
+/* молочний відблиск по склу при наведенні (без насиченої заливки) */
+.pfolder-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 250, 243, 0.7) 50%, rgba(255, 250, 243, 0.25) 58%, transparent 70%);
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+.pfolder-name,
+.pfolder-desc { position: relative; z-index: 1; display: block; }
+.pfolder-name {
+  font-family: var(--font-pearl); /* Golos Text */
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 500; /* Medium: легша назва, гармонія з перламутровим склом */
+  letter-spacing: -0.01em;
+  color: var(--color-brand-chocolate);
+}
+.pfolder-desc {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-brand-chestnut);
+}
+.pfolder-behance {
+  position: absolute;
+  left: 20px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 4px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--color-accent-text) 45%, transparent);
+  z-index: 1;
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.4s 0.15s, transform 0.4s 0.15s, text-decoration-color 0.3s;
+}
+.pfolder-behance i { font-style: normal; transition: transform 0.3s; }
+.pfolder-behance:hover { text-decoration-color: currentColor; }
+.pfolder-behance:hover i { transform: translate(2px, -2px); }
+.pfolder-behance:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* hover / фокус: кришка нахиляється, аркуш виїжджає, градієнт зникає, відкриваючи макет */
+@media (hover: hover) {
+  .pfolder:hover .pfolder-sheet { transform: translateY(calc(var(--out) * -1)); }
+  .pfolder:hover .pfolder-veil { opacity: 0; }
+  .pfolder:hover .pfolder-front { transform: rotateX(-14deg) translateY(12px); }
+  .pfolder:hover .pfolder-front::after { transform: translateX(130%); transition: transform 0.9s ease 0.1s; }
+  .pfolder:hover .pfolder-behance { opacity: 1; transform: none; }
+}
+.pfolder:has(.pfolder-trigger:focus-visible) .pfolder-sheet { transform: translateY(calc(var(--out) * -1)); }
+.pfolder:has(.pfolder-trigger:focus-visible) .pfolder-veil { opacity: 0; }
+.pfolder:has(.pfolder-trigger:focus-visible) .pfolder-front { transform: rotateX(-14deg) translateY(12px); }
+.pfolder:has(.pfolder-trigger:focus-visible) .pfolder-front::after { transform: translateX(130%); transition: transform 0.9s ease 0.1s; }
+.pfolder:has(.pfolder-trigger:focus-visible) .pfolder-behance,
+.pfolder .pfolder-behance:focus-visible { opacity: 1; transform: none; }
+/* на дотик немає hover: аркуш напіввиглядає, дія Behance видна завжди (як у оригіналі) */
+@media (hover: none) {
+  .pfolder .pfolder-sheet { transform: translateY(-70px); }
+  .pfolder .pfolder-behance { opacity: 1; transform: none; }
+}
+/* клік: макет виїжджає повністю й лишається, поки відкрита презентація; градієнт зникає; кришка нахилена */
+.pfolder[data-phase="rising"] .pfolder-sheet,
+.pfolder[data-phase="open"] .pfolder-sheet,
+.pfolder[data-phase="closing"] .pfolder-sheet { transform: translateY(calc(var(--out) * -1)); }
+.pfolder[data-phase="rising"] .pfolder-veil,
+.pfolder[data-phase="open"] .pfolder-veil,
+.pfolder[data-phase="closing"] .pfolder-veil { opacity: 0; }
+.pfolder[data-phase="rising"] .pfolder-front,
+.pfolder[data-phase="open"] .pfolder-front,
+.pfolder[data-phase="closing"] .pfolder-front { transform: rotateX(-14deg) translateY(12px); }
+.pfolder[data-phase="rising"] .pfolder-behance,
+.pfolder[data-phase="open"] .pfolder-behance,
+.pfolder[data-phase="closing"] .pfolder-behance { opacity: 1; transform: none; }
+
+/* ---------- модальна презентація ---------- */
+.pfolder-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 16px;
+  border: 0;
+  background: transparent;
+  color: var(--color-brand-chocolate);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.pfolder-dialog[open] { display: flex; }
+.pfolder-dialog:focus { outline: none; }
+/* затемнення й делікатне розмиття фону (як у .glass-dialog) з плавною появою й зникненням */
+.pfolder-dialog::backdrop {
+  background: color-mix(in srgb, var(--color-ink) 45%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.pfolder-dialog[open]::backdrop { animation: pfolder-backdrop-in 0.64s ease both; }
+.pfolder[data-phase="closing"] .pfolder-dialog::backdrop { animation: pfolder-backdrop-out 0.56s ease both; }
+@keyframes pfolder-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pfolder-backdrop-out { from { opacity: 1; } to { opacity: 0; } }
+
+.pfolder-panel {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  width: 100%;
+  max-width: 960px;
+  margin: auto;
+  padding: 16px;
+  overflow: hidden;
+  border: 1px solid var(--color-glass-edge);
+  border-radius: 20px;
+  background: var(--background-image-pearl-light);
+  box-shadow: var(--shadow-pearl-panel);
+}
+.pfolder-panel-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 6%, color-mix(in srgb, var(--color-brand-milk) 80%, transparent), transparent 42%),
+    var(--background-image-glass-gloss);
+}
+
+.pfolder-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding-top: 40px; /* місце під хрестик на мобільному */
+}
+.pfolder-carousel {
+  width: 100%;
+  height: clamp(220px, 38dvh, 440px);
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.pfolder-carousel:active { cursor: grabbing; }
+.pfolder-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.5s var(--ease);
+  will-change: transform;
+}
+.pfolder-track[data-dragging] { transition: none; }
+.pfolder-slide {
+  flex: 0 0 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 4px 0;
+}
+.pfolder-screen {
+  height: 100%;
+  aspect-ratio: 375 / 812;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--color-brand-champagne);
+  background: var(--color-brand-milk);
+  box-shadow: var(--shadow-glass-card);
+}
+.pfolder-screen-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* без обрізання й розтягування */
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.pfolder-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.pfolder-arrow,
+.pfolder-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 999px;
+  border: 1px solid var(--color-glass-edge);
+  background: var(--color-glass-fill);
+  color: var(--color-brand-chocolate);
+  transition: background-color 0.3s, opacity 0.3s;
+}
+.pfolder-arrow:hover,
+.pfolder-close:hover { background: var(--color-glass-fill-strong); }
+.pfolder-arrow[aria-disabled="true"] { opacity: 0.4; cursor: default; }
+.pfolder-arrow[aria-disabled="true"]:hover { background: var(--color-glass-fill); }
+.pfolder-arrow:focus-visible,
+.pfolder-close:focus-visible,
+.pfolder-dot:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+.pfolder-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+}
+
+.pfolder-dots {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pfolder-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.pfolder-dot span {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-brand-chestnut) 40%, transparent);
+  transition: width 0.4s var(--ease), background-color 0.3s;
+}
+.pfolder-dot[aria-current="true"] span {
+  width: 24px;
+  background: var(--color-accent-text);
+}
+
+.pfolder-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px 8px 8px;
+}
+.pfolder-count {
+  display: none;
+  margin: 0;
+  font-size: var(--text-pearl-card-caption);
+  line-height: var(--text-pearl-card-caption--line-height);
+  font-weight: 600;
+  color: var(--color-accent-text);
+}
+.pfolder-title {
+  margin: 0;
+  font-size: var(--text-pearl-h2);
+  line-height: var(--text-pearl-h2--line-height);
+  font-weight: 600;
+  color: var(--color-brand-chocolate);
+}
+.pfolder-text {
+  margin: 0;
+  font-size: var(--text-pearl-lead);
+  line-height: var(--text-pearl-lead--line-height);
+  color: var(--color-brand-chestnut);
+}
+.pfolder-slide-caption {
+  margin: 0;
+  padding: 12px 16px;
+  align-self: flex-start;
+  border: 1px solid var(--color-brand-champagne);
+  border-radius: 12px;
+  background: var(--color-glass-fill-strong);
+  font-size: var(--text-pearl-card-caption);
+  line-height: var(--text-pearl-card-caption--line-height);
+  font-weight: 600;
+  color: var(--color-brand-chocolate);
+}
+.pfolder-behance-btn { margin-top: 8px; align-self: flex-start; }
+
+/* шар-«макет», що розгортається з папки в презентацію й назад (позиціонується з JS) */
+.pfolder-morph {
+  position: fixed;
+  z-index: 5;
+  display: none;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--color-brand-milk);
+  border: 1px solid var(--color-glass-edge);
+  box-shadow: var(--shadow-pearl-panel);
+}
+.pfolder-morph .pfolder-phone { height: 72%; }
+.pfolder-morph .pfolder-phone-main { height: 88%; }
+
+@media (min-width: 768px) {
+  .pfolder-dialog { padding: 32px; }
+  .pfolder-panel {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 32px;
+    padding: 32px;
+  }
+  .pfolder-stage { padding-top: 0; }
+  .pfolder-count { display: block; }
+  .pfolder-carousel { height: clamp(360px, 66dvh, 560px); }
+  .pfolder-info { padding: 40px 32px 8px 0; }
+  .pfolder-title { font-size: var(--text-pearl-h2-md); line-height: var(--text-pearl-h2-md--line-height); }
+}
+@media (min-width: 1024px) {
+  .pfolder-title { font-size: var(--text-pearl-h2-lg); line-height: var(--text-pearl-h2-lg--line-height); }
+}
+
+/* prefers-reduced-motion: без руху; стани змінюються миттєво */
+@media (prefers-reduced-motion: reduce) {
+  .pfolder-sheet,
+  .pfolder-front,
+  .pfolder-track,
+  .pfolder-dot span,
+  .pfolder-behance,
+  .pfolder-behance i,
+  .pfolder-behance-btn,
+  .pfolder-behance-btn i,
+  .pfolder-arrow,
+  .pfolder-close { transition: none !important; }
+  .pfolder-front::after { display: none; }
+  .pfolder-front { animation: none; background-position: 0 0, 35% 0, 0 0; }
+  .pfolder-front::before { animation: none; transform: translateX(110%); }
+  .pfolder-dialog[open]::backdrop,
+  .pfolder[data-phase="closing"] .pfolder-dialog::backdrop { animation: none; }
+}
+
+/* сайти (kind="browser"): слайди різних пропорцій (сторінка, дашборд, довга сторінка) показуються цілком:
+   екран прилягає до зображення, без розтягування й обрізання; висота каруселі стала. */
+.pfolder-panel[data-kind="browser"] { --car-h: clamp(240px, 40dvh, 360px); }
+.pfolder-panel[data-kind="browser"] .pfolder-carousel { height: var(--car-h); }
+.pfolder-panel[data-kind="browser"] .pfolder-slide { padding: 0; }
+.pfolder-panel[data-kind="browser"] .pfolder-screen {
+  display: flex;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: auto;
+  border-radius: 12px;
+}
+.pfolder-panel[data-kind="browser"] .pfolder-screen-img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: var(--car-h);
+  object-fit: contain;
+}
+@media (min-width: 768px) {
+  .pfolder-panel[data-kind="browser"] { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); --car-h: clamp(320px, 62dvh, 540px); }
+  .pfolder-panel[data-kind="browser"] .pfolder-info { padding-right: 8px; }
+}

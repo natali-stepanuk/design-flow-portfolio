@@ -91,7 +91,7 @@
 - Типографіка: Golos Text (`font-pearl`, змінна `--font-golos`), токени `text-pearl-*`; підключено в `layout.tsx`. H1 700, H2/H3 600, текст 400, навігація 500, кнопки 600 (`docs/tokens.md`, 10.6).
 - Лише через токени; нових декоративних відтінків не додавати; функціональні `danger`, `success`, `focus-ring` лишаються.
 - Текст лише на поверхнях із контрастом ≥4,5:1 (таблиця в розділі 10.4): на Terracotta Glass тільки із `glass-scrim`; на Rose Champagne текст лише на внутрішній плашці.
-- `GlassButton` (pearl, pill) використано в `Hero` і як кнопку відправлення `ContactForm`; `PearlPanel`, `GlassCard`, `SectionTransition` на сторінках поки не використовувати. `Button` не замінювати (форми, `/contact`).
+- `GlassButton` (pearl, pill) використано в `Hero`, у модальній презентації папок і як кнопку відправлення `ContactForm` (для `href` є `target`, `rel`); `PearlPanel`, `GlassCard`, `SectionTransition` на сторінках поки не використовувати. `Button` не замінювати (форми, `/contact`).
 - Перший екран головної (`src/components/sections/Hero.tsx`) відповідає `Prototypes/Warm Pearl Hero` у Storybook: фон B (нерухома арка, круг, малий круг, закруглений квадрат з незалежним парінням `glass-float`), скляна кнопка, акцентні слова H1 кольору Clay (`text-brand-clay`; в прототипі був градієнт Deep Luxury, у реалізації Clay; `docs/design-decisions.md`, розділ 10). Плашок з послугами немає.
 - Панель «Відкрита до нових проєктів» на `/about` (`AboutCollaboration`, погоджено 2026-12-05): перламутрова панель `bg-pearl-light` із кромкою `glass-edge` (без темного контуру), `shadow-pearl-panel` і повільним переливом `.pearl-sheen-layer` / `.pearl-sheen-a` (24 с) / `.pearl-sheen-b` (32 с) на keyframes навігації; без геометрії; `prefers-reduced-motion` зупиняє рух (`docs/design-system.md`, 8.3; Storybook `Prototypes/About Collaboration Variants`).
 - Інтерактивні папки: історія й план відновлення в `docs/design-decisions.md`, розділ 9; поки нічого не відновлено.
@@ -105,6 +105,13 @@
 ## ContactModal (погоджено 2026-12-05; `docs/design-system.md`, 6.1)
 
 - `src/components/ContactModal/` (історія `Components/ContactModal`): форма заявки в модальному вікні Warm Pearl Glass. Нативний `<dialog>` + `showModal()`, усередині наявний `ContactForm` без змін (не дублювати логіку форми). Закриття хрестиком, Escape, кліком поза вікном; фон не прокручується; фокус повертається на тригер. Тригер: посилання на `/contact` в `children`; без JS воно веде на `/contact`. Затемнення `.glass-dialog::backdrop`. Використано лише в `AboutCollaboration` («Обговорити проєкт»); інші кнопки не змінено.
+
+## PresentationFolder і «Мої проєкти» (погоджено 2026-12-05; `docs/design-system.md`, 6.2; `docs/homepage.md`, 2а)
+
+- Секція «Мої проєкти» `#projects` на головній одразу після Hero, перед «Послугами»: `src/components/sections/FeaturedProjects.tsx`, дані `projectsData.ts` (Alerio, Real Estate, Prestige Time, по три слайди зі справжніх макетів з `src/assets/projects/`). Заголовок «Мої проєкти», підзаголовок про мої роботи з дизайну застосунків, вебсайтів і магазинів та підказка «Відкрийте папку, щоб познайомитися з проєктом ближче» (`docs/homepage.md`, 2а).
+- Компонент `src/components/PresentationFolder/` (історії `Components/PresentationFolder`, `Sections/Featured Projects`): інтерактивна папка (оригінал чернетки `14f6310`, перламутровий перелив) і модальна презентація (нативний `<dialog>`, FLIP на Web Animations API, без бібліотек анімації). Behance на папці працює окремо; у вікні `GlassButton` secondary pill pearl.
+- Три відтінки папок (#EBC9BB, #D6DED2, #E7D9C3) експериментальні й лежать лише в `PresentationFolder.css`; у `@theme` не додавати без погодження. Вигляд, кольори й анімацію не змінювати без погодження.
+- Нові проєкти додавати лише в `projectsData.ts` зі справжніми макетами (нічого не вигадувати). Для Prestige Time посилання на Behance ще немає.
 
 ## Кольори типографіки (погоджено 2026-12-04)
 

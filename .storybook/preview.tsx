@@ -22,6 +22,8 @@ const preview: Preview = {
     viewport: {
       options: {
         desktop1440: { name: "Desktop 1440", styles: { width: "1440px", height: "900px" }, type: "desktop" },
+        tablet768: { name: "Tablet 768", styles: { width: "768px", height: "1024px" }, type: "tablet" },
+        laptop1024: { name: "Laptop 1024", styles: { width: "1024px", height: "768px" }, type: "desktop" },
         mobile375: { name: "Mobile 375", styles: { width: "375px", height: "812px" }, type: "mobile" },
       },
     },

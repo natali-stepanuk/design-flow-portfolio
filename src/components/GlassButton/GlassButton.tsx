@@ -23,6 +23,10 @@ export interface GlassButtonProps
   loading?: boolean;
   /** Якщо задано, кнопка стає посиланням (`<a>`) з тим самим виглядом. */
   href?: string;
+  /** Лише з `href`: куди відкривати посилання (наприклад, `_blank`). */
+  target?: string;
+  /** Лише з `href`: `rel` посилання (для `_blank` додайте `noopener noreferrer`). */
+  rel?: string;
 }
 
 const base =
@@ -53,6 +57,8 @@ export function GlassButton({
   disabledReason,
   loading = false,
   href,
+  target,
+  rel,
   type = "button",
   className = "",
   onClick,
@@ -73,7 +79,7 @@ export function GlassButton({
 
   if (href) {
     return (
-      <a href={href} className={classes}>
+      <a href={href} target={target} rel={rel} className={classes}>
         {content}
       </a>
     );
