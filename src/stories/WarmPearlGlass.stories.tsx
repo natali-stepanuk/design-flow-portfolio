@@ -5,7 +5,7 @@ import { PearlPanel } from "@/components/PearlPanel/PearlPanel";
 import { SectionTransition } from "@/components/SectionTransition/SectionTransition";
 
 const docs = `
-Новий візуальний напрям **Warm Pearl Glass** на основі погодженої сторінки \`/contact\`. Тут усе для візуального погодження: палітра, градієнти, прозорість і тіні, кнопки, панелі, картки, переходи. **До готових сторінок нічого не застосовано.** Значення й правила: \`docs/tokens.md\`, розділ 10; \`docs/design-decisions.md\`; \`CLAUDE.md\`.
+Затверджений візуальний напрям **Warm Pearl Glass**: палітра, градієнти, прозорість і тіні, кнопки, панелі, картки, переходи. На сайті застосовано шрифт, навігацію, перший екран і кнопку форми; \`PearlPanel\`, \`GlassCard\`, \`SectionTransition\` поки лише тут. Повний огляд системи: \`Foundations/Design System\`; текст і перелік непогодженого: \`docs/design-system.md\`; значення: \`docs/tokens.md\`, розділ 10.
 `;
 
 const meta = {

@@ -17,6 +17,17 @@
 - Нових гілок не створюй, поки я прямо не попрошу.
 - Пуш у `main` публікує сайт, тому перед пушем питай мене.
 
+## Дизайн-система Warm Pearl Glass: обов'язкові правила
+
+Актуальне зведення затвердженої системи: `docs/design-system.md` (джерело істини: фактична реалізація, перелік непогодженого в розділі 14). Огляд у Storybook: `Foundations/Design System`, `Foundations/Warm Pearl Glass`, `Foundations/Tokens`.
+
+1. Перед створенням або редагуванням будь-якої секції використовувати актуальну дизайн-систему Warm Pearl Glass: прочитати `docs/design-system.md` і подивитися Storybook.
+2. Повторно використовувати наявні токени та компоненти.
+3. Не створювати довільних кольорів, градієнтів, тіней, графічних елементів чи стилів.
+4. Нові компоненти, яких немає в системі, спочатку погоджувати з авторкою; після затвердження додавати до дизайн-системи (токени, історія Storybook, `docs/design-system.md`, цей файл).
+5. Геометричні елементи (`FloatingShapes`, фон першого екрана) використовувати композиційно: навколо змістового центру, у порожніх полях, різного розміру й характеру, а не механічно розставляти по кутах секцій (`docs/design-system.md`, розділ 8).
+6. Правило, яке ще не погоджено, не застосовувати: воно позначене в `docs/design-system.md`, розділ 14. Змінюючи систему, оновлювати `globals.css`, `docs/tokens.md`, `docs/design-system.md`, Storybook і цей файл разом.
+
 ## Кольори
 
 Стандартна палітра Tailwind скинута (`--color-*: initial`), працюють лише ці токени
@@ -74,14 +85,14 @@
 
 ## Warm Pearl Glass (погоджено 2026-12-04; застосовано на шапці, головній і шрифті сайту)
 
-- Технічну реалізацію палітри, градієнтів і компонентів погоджено попередньо; остаточне візуальне погодження разом із типографікою. Новий напрям у кінці `src/app/globals.css` і в `docs/tokens.md`, розділ 10. Storybook: `Foundations/Warm Pearl Glass`, `Components/GlassButton`, `PearlPanel`, `GlassCard`, `SectionTransition`.
+- Технічну реалізацію палітри, градієнтів і компонентів погоджено попередньо; остаточне візуальне погодження разом із типографікою. Новий напрям у кінці `src/app/globals.css` і в `docs/tokens.md`, розділ 10. Storybook: `Foundations/Design System`, `Foundations/Warm Pearl Glass`, `Components/GlassButton`, `PearlPanel`, `GlassCard`, `SectionTransition`.
 - Палітра (токени `brand-*`, HEX не змінювати): Milk `#FFFAF3`, Cream `#F5F1EC`, Champagne `#E7C9AE`, Powder `#DFA58E`, Terracotta `#E57D58`, Clay `#AD5B42`, Chestnut `#753C30`, Chocolate `#30221E`. Cream = `canvas`, Terracotta = `accent`; `envelope-*` і інші наявні токени не замінювати без погодження.
 - Градієнти 135°: `bg-pearl-light`, `bg-rose-champagne`, `bg-terracotta-glass`, `bg-deep-luxury`. Прозорість, відблиски, тіні: `glass-*`, `shadow-glass-*`, `shadow-pearl-panel`.
 - Типографіка: Golos Text (`font-pearl`, змінна `--font-golos`), токени `text-pearl-*`; підключено в `layout.tsx`. H1 700, H2/H3 600, текст 400, навігація 500, кнопки 600 (`docs/tokens.md`, 10.6).
 - Лише через токени; нових декоративних відтінків не додавати; функціональні `danger`, `success`, `focus-ring` лишаються.
 - Текст лише на поверхнях із контрастом ≥4,5:1 (таблиця в розділі 10.4): на Terracotta Glass тільки із `glass-scrim`; на Rose Champagne текст лише на внутрішній плашці.
-- `GlassButton` (pearl, pill) використано в `Hero`; `PearlPanel`, `GlassCard`, `SectionTransition` на сторінках поки не використовувати. `Button` не замінювати (форми, `/contact`).
-- Перший екран головної (`src/components/sections/Hero.tsx`) відповідає `Prototypes/Warm Pearl Hero` у Storybook: фон B (нерухома арка, круг, малий круг, закруглений квадрат з незалежним парінням `glass-float`), скляна кнопка, H1 з градієнтом Deep Luxury (`docs/design-decisions.md`, розділ 10). Плашок з послугами немає.
+- `GlassButton` (pearl, pill) використано в `Hero` і як кнопку відправлення `ContactForm`; `PearlPanel`, `GlassCard`, `SectionTransition` на сторінках поки не використовувати. `Button` не замінювати (форми, `/contact`).
+- Перший екран головної (`src/components/sections/Hero.tsx`) відповідає `Prototypes/Warm Pearl Hero` у Storybook: фон B (нерухома арка, круг, малий круг, закруглений квадрат з незалежним парінням `glass-float`), скляна кнопка, акцентні слова H1 кольору Clay (`text-brand-clay`; в прототипі був градієнт Deep Luxury, у реалізації Clay; `docs/design-decisions.md`, розділ 10). Плашок з послугами немає.
 - Інтерактивні папки: історія й план відновлення в `docs/design-decisions.md`, розділ 9; поки нічого не відновлено.
 
 ## Кольори типографіки (погоджено 2026-12-04)
@@ -155,6 +166,7 @@
 
 ## Посилання
 
+- Дизайн-система Warm Pearl Glass (єдине зведення, непогоджене): `docs/design-system.md`
 - План сайту: `docs/plan.html`
 - Опис головної по секціях: `docs/homepage.md`
 - Опис сторінки «Про мене» (`/about`) по секціях: `docs/about.md`
