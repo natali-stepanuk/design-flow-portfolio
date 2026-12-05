@@ -1584,3 +1584,10 @@
   /* Тінь для SVG-форми; FloatingShapes не лежить усередині 3D-сцени, тож drop-shadow допустимий */
   filter: drop-shadow(0 14px 14px color-mix(in srgb, var(--color-brand-clay) 28%, transparent));
 }
+
+/* ---------- ContactModal: затемнення за модальним вікном (Warm Pearl Glass, без анімації) ---------- */
+.glass-dialog::backdrop {
+  background: color-mix(in srgb, var(--color-ink) 45%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}

@@ -1,8 +1,9 @@
+import { ContactModal } from "../ContactModal/ContactModal";
 import { GlassButton } from "../GlassButton/GlassButton";
 
 /*
   Співпраця (docs/about.md, #about-collaboration). Перламутрова панель з повільним переливом
-  (docs/design-system.md, 8.3). Кнопка веде на сторінку «Контакти» (/contact).
+  (docs/design-system.md, 8.3). Кнопка відкриває форму заявки в модальному вікні (ContactModal); без JS посилання веде на /contact.
 */
 export function AboutCollaboration() {
   return (
@@ -39,14 +40,16 @@ export function AboutCollaboration() {
           можливість створювати щось корисне разом.
         </p>
       </div>
-      <GlassButton
-        href="/contact"
-        shape="pill"
-        pearl
-        className="relative w-full md:w-auto"
-      >
-        Обговорити проєкт
-      </GlassButton>
+      <ContactModal>
+        <GlassButton
+          href="/contact"
+          shape="pill"
+          pearl
+          className="relative w-full md:w-auto"
+        >
+          Обговорити проєкт
+        </GlassButton>
+      </ContactModal>
     </section>
   );
 }

@@ -96,6 +96,16 @@
 - Панель «Відкрита до нових проєктів» на `/about` (`AboutCollaboration`, погоджено 2026-12-05): перламутрова панель `bg-pearl-light` із кромкою `glass-edge` (без темного контуру), `shadow-pearl-panel` і повільним переливом `.pearl-sheen-layer` / `.pearl-sheen-a` (24 с) / `.pearl-sheen-b` (32 с) на keyframes навігації; без геометрії; `prefers-reduced-motion` зупиняє рух (`docs/design-system.md`, 8.3; Storybook `Prototypes/About Collaboration Variants`).
 - Інтерактивні папки: історія й план відновлення в `docs/design-decisions.md`, розділ 9; поки нічого не відновлено.
 
+## InfoTag, іконки, логотипи, секції /about (погоджено 2026-12-05; `docs/design-system.md`, 7.1 і 8.4)
+
+- `InfoTag` (`src/components/InfoTag/`, історія `Components/InfoTag`): єдиний інформаційний тег-пілюля «іконка + підпис» (`rounded-pill`, h 36, `px-3`, іконка 16 px, 14/20, `glass-fill` + рамка `brand-champagne`). Статичний: без hover/focus/active, не посилання й не кнопка, плоский (без градієнта, тіні, відблиску), щоб відрізнятися від `GlassButton`. Теги лише в `<ul className="flex flex-wrap gap-2">`. Використано в «Новий напрям» і «Навчання».
+- Іконки й логотипи: `src/components/InfoTag/infoIcons.tsx`. Лінійні іконки 24 viewBox, штрих 1,75, `currentColor`, Chestnut; логотипи Figma, Photoshop (для Photoshop Elements), Canva, Claude Code монохромні (`currentColor`, Simple Icons CC0, без брендових кольорів). Розміри: тег 16, позначка картки 20 у колі 40, плитка інструмента 32 у 56. Нові іконки додавати лише в цей файл у тому ж стилі.
+- Секції `AboutExperience`, `AboutEducation`, `AboutTools` (+ `aboutParts.tsx`) затверджені (8.4); історії `Prototypes/About Text Sections` рендерять самі секції. Візуально не змінювати без погодження: «Навчання» зменшене на 20 % реальними розмірами (не `transform`).
+
+## ContactModal (погоджено 2026-12-05; `docs/design-system.md`, 6.1)
+
+- `src/components/ContactModal/` (історія `Components/ContactModal`): форма заявки в модальному вікні Warm Pearl Glass. Нативний `<dialog>` + `showModal()`, усередині наявний `ContactForm` без змін (не дублювати логіку форми). Закриття хрестиком, Escape, кліком поза вікном; фон не прокручується; фокус повертається на тригер. Тригер: посилання на `/contact` в `children`; без JS воно веде на `/contact`. Затемнення `.glass-dialog::backdrop`. Використано лише в `AboutCollaboration` («Обговорити проєкт»); інші кнопки не змінено.
+
 ## Кольори типографіки (погоджено 2026-12-04)
 
 - H1, H2, H3, навігація, кнопки, підписи полів: Chocolate #30221E (`text-ink`, `text-brand-chocolate`; `h1,h2,h3` мають це за замовчуванням).
