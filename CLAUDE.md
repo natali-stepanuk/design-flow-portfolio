@@ -104,7 +104,7 @@
 
 ## ContactModal (погоджено 2026-12-05; `docs/design-system.md`, 6.1)
 
-- `src/components/ContactModal/` (історія `Components/ContactModal`): форма заявки в модальному вікні Warm Pearl Glass. Нативний `<dialog>` + `showModal()`, усередині наявний `ContactForm` без змін (не дублювати логіку форми). Закриття хрестиком, Escape, кліком поза вікном; фон не прокручується; фокус повертається на тригер. Тригер: посилання на `/contact` в `children`; без JS воно веде на `/contact`. Затемнення `.glass-dialog::backdrop`. Використано лише в `AboutCollaboration` («Обговорити проєкт»); інші кнопки не змінено.
+- `src/components/ContactModal/` (історія `Components/ContactModal`): форма заявки в модальному вікні Warm Pearl Glass. Нативний `<dialog>` + `showModal()`, усередині наявний `ContactForm` без змін (не дублювати логіку форми). Закриття хрестиком, Escape, кліком поза вікном; фон не прокручується; фокус повертається на тригер. Тригер: посилання на `/contact` в `children`; без JS воно веде на `/contact`. Затемнення `.glass-dialog::backdrop`. Використано в `AboutCollaboration` і в `Hero`. **Правило: усі кнопки «Обговорити проєкт» відкривають `ContactModal`** (`GlassButton href="/contact"` усередині нього), а не прокручують до `#contacts`; форма внизу головної лишається як є.
 
 ## PresentationFolder і «Мої проєкти» (погоджено 2026-12-05; `docs/design-system.md`, 6.2; `docs/homepage.md`, 2а)
 

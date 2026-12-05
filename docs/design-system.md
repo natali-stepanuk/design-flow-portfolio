@@ -153,7 +153,9 @@
 
 ### 6.1 ContactModal (модальне вікно форми заявки, погоджено 2026-12-05)
 
-`src/components/ContactModal/ContactModal.tsx`, історія `Components/ContactModal`. Використано в `/about` → «Відкрита до нових проєктів» → «Обговорити проєкт».
+`src/components/ContactModal/ContactModal.tsx`, історія `Components/ContactModal`. Використано в `/about` → «Відкрита до нових проєктів» → «Обговорити проєкт» і в Hero головної (той самий `GlassButton`, без змін вигляду).
+
+**Правило:** усі кнопки «Обговорити проєкт» відкривають `ContactModal` (обгортка навколо `GlassButton href="/contact"`), а не прокручують до `#contacts`. Нову таку кнопку робити так само, без дублювання логіки форми. Форма внизу головної (`#contacts`) лишається окремою секцією.
 
 - **Механізм:** той самий, що в листі на `/contact` (`ContactEnvelope`): нативний `<dialog>` + `showModal()` (фокус у вікні, фон недоступний, Escape), без анімації листа. Усередині наявний `ContactForm` (`idPrefix="contact-modal"`) без змін: валідація, надсилання через Resend, повідомлення про помилку й успіх.
 - **Оформлення:** панель `rounded-card border border-glass-edge bg-pearl-light shadow-pearl-panel`, `max-w-contact`, відступи 24 (від 768 32), внутрішнє світло (milk 15 %, світіння milk зліва зверху, terracotta 15 % знизу справа, верхній відблиск `glass-gloss`); заголовок H3 «Обговорити проєкт»; хрестик 44 px (`rounded-pill`, `glass-fill`, кромка `glass-edge`, hover `glass-fill-strong`, фокус `focus-ring`); затемнення `.glass-dialog::backdrop` (`ink` 45 % + blur 6 px, як у листі). Нових кольорів, тіней, keyframes немає.

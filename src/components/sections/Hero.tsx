@@ -1,4 +1,5 @@
 import portrait from "@/assets/portrait.png";
+import { ContactModal } from "../ContactModal/ContactModal";
 import { GlassButton } from "../GlassButton/GlassButton";
 import { Portrait } from "../Portrait/Portrait";
 
@@ -44,9 +45,11 @@ export function Hero() {
             цілей, а бізнесу — ефективніше взаємодіяти з клієнтами
           </p>
         </div>
-        <GlassButton href="#contacts" shape="pill" pearl className="w-full md:w-auto">
-          Обговорити проєкт
-        </GlassButton>
+        <ContactModal>
+          <GlassButton href="/contact" shape="pill" pearl className="w-full md:w-auto">
+            Обговорити проєкт
+          </GlassButton>
+        </ContactModal>
       </div>
 
       <div className="relative mx-auto w-full max-w-portrait lg:ml-auto lg:max-w-portrait-lg xl:max-w-portrait">
