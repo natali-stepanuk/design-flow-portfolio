@@ -1,5 +1,6 @@
 import Image from "next/image";
 import intro from "@/assets/about-intro.webp";
+import { FloatingShapes } from "../FloatingShapes/FloatingShapes";
 import { GlassButton } from "../GlassButton/GlassButton";
 
 /*
@@ -21,11 +22,10 @@ export function About() {
         <div aria-hidden="true" className={deco}>
           <div className="absolute -inset-6 rounded-full bg-brand-champagne opacity-60 blur-3xl" />
           <div className="glass-shape glass-shape-milk absolute inset-0 translate-x-3 translate-y-3 rounded-card md:translate-x-4 md:translate-y-4" />
-          <div className="glass-shape glass-shape-rose absolute -bottom-2 -left-4 -right-2 -top-6 overflow-hidden rounded-t-full rounded-b-card md:-left-6 md:-top-8">
-            <div className="pearl-sheen-layer pearl-sheen-a" />
-            <div className="pearl-sheen-layer pearl-sheen-b" />
-          </div>
         </div>
+        <FloatingShapes
+          shapes={[{ kind: "triangle", tone: "rose", size: "lg", opacity: "medium", gloss: true, mobile: true, float: 1, className: "-left-10 top-1/2 scale-125 md:-left-14 md:top-1/2 md:scale-150 xl:-left-20 xl:top-3/4 xl:scale-200 xl:-rotate-12" }]}
+        />
         <div className="relative aspect-3/4 overflow-hidden rounded-card shadow-glass-card">
           <Image
             src={intro}

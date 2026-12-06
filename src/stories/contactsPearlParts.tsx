@@ -54,7 +54,7 @@ export function PearlContacts({ composition = true }: { composition?: boolean } 
           href="/contact"
           className="inline-flex py-3 text-button text-ink-muted underline underline-offset-4 hover:text-ink hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
         >
-          Інші способи зв'язку
+          Інші способи зв’язку
         </a>
       </div>
     </section>

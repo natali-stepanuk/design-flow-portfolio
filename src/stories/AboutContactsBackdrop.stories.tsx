@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { About } from "@/components/sections/About";
+import { AboutTriangle } from "./aboutTriangle";
 import { FloatingShapes } from "@/components/FloatingShapes/FloatingShapes";
 import { PearlContacts } from "./contactsPearlParts";
 
@@ -47,7 +47,7 @@ function Combined() {
           { kind: "triangle", tone: "milk", size: "lg", opacity: "full", gloss: true, float: 3, className: "left-1/6 top-9/10 rotate-12 md:left-1/4 xl:left-1/4 xl:top-4/5 xl:scale-110" },
         ]}
       />
-      <About />
+      <AboutTriangle />
       <PearlContacts composition={false} />
     </div>
   );
