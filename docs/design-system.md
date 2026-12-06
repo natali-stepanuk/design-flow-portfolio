@@ -325,6 +325,21 @@
 - **Рух:** лише паріння трьох дрібних елементів (`glass-float-2`, `glass-float-3` у «Навчанні», `glass-float-3` у переході «Новий напрям»); панелі, картки, теги, логотипи нерухомі, hover і клік не мають. `prefers-reduced-motion` вимикає паріння (правило `.glass-float`).
 - Перевірено на 375, 768, 1024, 1440: горизонтальної прокрутки й накладання на текст немає.
 
+### 8.5 Затверджена секція: «Про мене» на головній (погоджено 2026-12-06)
+
+`src/components/sections/About.tsx`; історії `Sections/Home About`; `docs/homepage.md`, розділ 5. Фото 3:4 (240 / 260 / 280 / 340) обрамлене (обгортка `relative isolate`):
+
+| Шар | Клас | Розмір / положення |
+|---|---|---|
+| Пляма | `bg-brand-champagne opacity-60 blur-3xl`, `rounded-full` | `-inset-6` |
+| Рамка | `glass-shape glass-shape-milk rounded-card` | `inset-0 translate-x-3 translate-y-3` (від 768 `4`) |
+| Арка (перелив) | `glass-shape glass-shape-rose rounded-t-full rounded-b-card overflow-hidden` + `.pearl-sheen-layer .pearl-sheen-a/-b` | `-bottom-2 -left-4 -right-2 -top-6` (від 768 `-left-6 -top-8`) |
+| Фото | `rounded-card shadow-glass-card` | `aspect-3/4` |
+| Terracotta-коло (`z-20`) | `glass-float-2` | `size-10 md:size-14`, `-right-3 -top-3` (від 768 `-right-5 -top-4`) |
+| Powder-коло (`z-20`) | `glass-float-1` | `size-6 md:size-8`, `-bottom-3 -left-3` (від 768 `-bottom-4 -left-4`) |
+
+Текст: H2 `text-h2*`, абзаци `text-lead` Chestnut, `GlassButton` pearl pill (на 375 на всю ширину). Без панелі під текстом; `FloatingShapes` не використано, шари `aria-hidden`, лише `box-shadow`. Перелив і паріння вимикає `prefers-reduced-motion`. Нових кольорів, тіней і keyframes немає. Перевірено на 375, 768, 1024, 1440.
+
 ## 9. Фотографії
 
 - **Портрет на першому екрані:** фото з прозорим фоном лежить прямо на композиції фону: без картки, підкладки, рамки, тіні, заокруглення; не обрізати. Нижній край розчиняється (`.portrait`, маска від `--portrait-fade-from`, 65 %). Ширина `max-w-portrait` (480; на 1024 `lg:max-w-portrait-lg`, 440), орієнтир пропорції `aspect-portrait` (4/5), дзеркалення `mirrored` без зміни файлу, `priority` на першому екрані. Позаду арка й скляні форми (розділ 8).
