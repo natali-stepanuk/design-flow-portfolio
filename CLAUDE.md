@@ -128,7 +128,12 @@
 
 ## Секція «Про мене» на головній (погоджено 2026-12-06; `docs/design-system.md`, 8.5; `docs/homepage.md`, розділ 5)
 
-- `#about` після «Процес роботи»: `src/components/sections/About.tsx` (історії `Sections/Home About`). Фото `about-intro.webp` ліворуч (токени `photo-*`), текст і `GlassButton` «Більше про мене» (`/about`, звичайне посилання, не `ContactModal`) праворуч; на 375 фото зверху. Обрамлення: арка з переливом `.pearl-sheen-*`, скляна рамка milk, два кола. Тексти, композицію й анімацію без погодження не змінювати.
+- `#about` після «Процес роботи»: `src/components/sections/About.tsx` (історії `Sections/Home About`). Фото `about-intro.webp` ліворуч (токени `photo-*`), текст і `GlassButton` «Більше про мене» (`/about`, звичайне посилання, не `ContactModal`) праворуч; на 375 фото зверху. Обрамлення: великий скляний трикутник rose за фото (замість арки, 2026-12-06), скляна рамка milk, два кола. Тексти, композицію й анімацію без погодження не змінювати.
+
+## Спільний фон «Про мене» + «Обговорімо ваш проєкт» і панель заявки (погоджено 2026-12-06; `docs/design-system.md`, 8.6)
+
+- `src/components/sections/AboutContacts.tsx` обгортає `About` і `Contacts` на головній (`page.tsx` підключає його замість двох секцій): один шар `FloatingShapes` (великий трикутник rose, коло terracotta, закруглений квадрат powder, менший трикутник milk; `gloss`, різне паріння) позаду обох, лише у вільних полях. Історії `Sections/Home About + Contacts`.
+- `Contacts.tsx`: наявний `ContactForm` на перламутровій панелі (`bg-glass-fill`, `rounded-card-lg`, `glass-edge`, `shadow-pearl-panel`, `.pearl-sheen-*`), під нею посилання «Інші способи зв’язку» → `/contact`. Вигляд, положення форм і анімацію без погодження не змінювати; `ContactForm`, `/contact` і модальні вікна не чіпати.
 
 ## Кольори типографіки (погоджено 2026-12-04)
 

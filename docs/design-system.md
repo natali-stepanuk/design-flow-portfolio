@@ -315,6 +315,21 @@
 - **Вміст:** H2 → два абзаци `text-lead text-brand-chestnut` (від 1024 у дві колонки `lg:grid-cols-2`) → `GlassButton href="/contact" shape="pill" pearl` (на 375 на всю ширину, від 768 за шириною тексту), обгорнутий у `ContactModal`: звичайний клік відкриває форму заявки в модальному вікні (розділ 6.1), Ctrl/Cmd/Shift-клік і режим без JS ведуть на `/contact`. Вигляд кнопки не змінено. Панель невисока (≈160 px на 1440). Вміст `relative` над світлом.
 - Геометричних елементів немає. Перевірено на 375, 768, 1024, 1440.
 
+### 8.6 Затверджений спільний фон «Про мене» + «Обговорімо ваш проєкт» і панель заявки (погоджено 2026-12-06)
+
+`src/components/sections/AboutContacts.tsx` (обгортка `relative isolate`, відстані як між секціями сторінки); історії `Sections/Home About + Contacts`; `docs/homepage.md`, розділи 5–6. Один шар `FloatingShapes` позаду обох секцій, усі форми з `gloss` і різним парінням:
+
+| Форма | Тон / прозорість | Положення |
+|---|---|---|
+| Великий трикутник | `rose`, `medium`, `glass-float-1` | 375: `-bottom-10 right-2`; 768+: `-left-10 top-2/3`, від 1280 `left-0 top-3/5 scale-150` |
+| Коло | `terracotta`, `soft`, `glass-float-2` | `-right-14 top-0`, від 1280 `-right-24 scale-150` |
+| Закруглений квадрат (від 1024) | `powder`, `medium`, `glass-float-4` | `-right-8 top-3/10 -rotate-12`, заходить через межу секцій |
+| Менший трикутник | `milk`, `full`, `glass-float-3` | `left-1/6 top-9/10`, від 1280 `left-1/4 top-4/5` |
+
+Позаду два м'які світіння (champagne, milk, `blur-3xl`). Фігури лише у вільних полях: текст, фото, кнопки й форма не перекриті; на 375 лишаються трикутник і коло.
+
+**Панель заявки:** `bg-glass-fill`, `rounded-card-lg` (24), рамка `glass-edge`, `shadow-pearl-panel`, верхній відблиск `glass-gloss`, перелив `.pearl-sheen-a/-b`, відступи `p-4 md:p-6 xl:p-8`. Під нею посилання «Інші способи зв’язку» (`/contact`, `text-ink-muted`, підкреслене, контур `focus-ring`). `ContactForm` без змін. `prefers-reduced-motion` вимикає паріння й перелив. Нових кольорів, тіней і значень немає.
+
 ### 8.4 Затверджені секції: «Новий напрям», «Навчання», «Чим можу бути корисною» на /about
 
 Остаточно погоджено 2026-12-05, реалізовано в `AboutExperience`, `AboutEducation`, `AboutTools` (спільні частини `aboutParts.tsx`); історії `Prototypes/About Text Sections` рендерять самі секції. Тексти, порядок, H2 і адаптивність збережені, нових кольорів, тіней і keyframes немає. Кожна секція має власний характер, великих градієнтних панелей на всю секцію немає.
@@ -333,12 +348,12 @@
 |---|---|---|
 | Пляма | `bg-brand-champagne opacity-60 blur-3xl`, `rounded-full` | `-inset-6` |
 | Рамка | `glass-shape glass-shape-milk rounded-card` | `inset-0 translate-x-3 translate-y-3` (від 768 `4`) |
-| Арка (перелив) | `glass-shape glass-shape-rose rounded-t-full rounded-b-card overflow-hidden` + `.pearl-sheen-layer .pearl-sheen-a/-b` | `-bottom-2 -left-4 -right-2 -top-6` (від 768 `-left-6 -top-8`) |
+| Трикутник (замість арки, 2026-12-06) | `FloatingShapes`: `triangle`, `tone: rose`, `size: lg`, `opacity: medium`, `gloss`, `glass-float-1` | `-left-10 top-1/2 scale-125`; 768 `-left-14 scale-150`; від 1280 `-left-20 top-3/4 scale-200 -rotate-12` (виглядає з-за фото знизу ліворуч) |
 | Фото | `rounded-card shadow-glass-card` | `aspect-3/4` |
 | Terracotta-коло (`z-20`) | `glass-float-2` | `size-10 md:size-14`, `-right-3 -top-3` (від 768 `-right-5 -top-4`) |
 | Powder-коло (`z-20`) | `glass-float-1` | `size-6 md:size-8`, `-bottom-3 -left-3` (від 768 `-bottom-4 -left-4`) |
 
-Текст: H2 `text-h2*`, абзаци `text-lead` Chestnut, `GlassButton` pearl pill (на 375 на всю ширину). Без панелі під текстом; `FloatingShapes` не використано, шари `aria-hidden`, лише `box-shadow`. Перелив і паріння вимикає `prefers-reduced-motion`. Нових кольорів, тіней і keyframes немає. Перевірено на 375, 768, 1024, 1440.
+Текст: H2 `text-h2*`, абзаци `text-lead` Chestnut, `GlassButton` pearl pill (на 375 на всю ширину). Без панелі під текстом; `FloatingShapes` лише для трикутника, шари `aria-hidden`, лише `box-shadow`. Перелив і паріння вимикає `prefers-reduced-motion`. Нових кольорів, тіней і keyframes немає. Перевірено на 375, 768, 1024, 1440.
 
 ## 9. Фотографії
 

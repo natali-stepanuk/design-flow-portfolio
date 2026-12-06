@@ -16,10 +16,10 @@ export function AboutContacts() {
       </div>
       <FloatingShapes
         shapes={[
-          { kind: "triangle", tone: "rose", size: "lg", opacity: "medium", gloss: true, mobile: true, float: 1, className: "-bottom-10 right-2 md:bottom-auto md:right-auto md:-left-10 md:top-2/3 md:scale-110 xl:left-0 xl:top-3/5 xl:scale-150" },
-          { kind: "circle", tone: "terracotta", size: "lg", opacity: "soft", gloss: true, mobile: true, float: 2, className: "-right-14 top-0 md:-right-12 md:top-2 md:scale-110 xl:-right-24 xl:top-0 xl:scale-150" },
+          { kind: "triangle", tone: "rose", size: "lg", opacity: "medium", gloss: true, mobile: true, float: 1, className: "-bottom-14 right-2 lg:bottom-auto lg:right-auto lg:-left-10 lg:top-2/3 lg:scale-110 xl:left-0 xl:top-3/5 xl:scale-150" },
+          { kind: "circle", tone: "terracotta", size: "lg", opacity: "soft", gloss: true, mobile: true, float: 2, className: "-right-14 top-0 md:-right-20 md:-top-32 lg:-right-24 xl:-right-24 xl:top-0 xl:scale-150" },
           { kind: "square", tone: "powder", size: "md", opacity: "medium", gloss: true, float: 4, showFrom: "lg", className: "-right-8 top-3/10 -rotate-12 scale-110 xl:right-2 xl:scale-125" },
-          { kind: "triangle", tone: "milk", size: "lg", opacity: "full", gloss: true, float: 3, className: "left-1/6 top-9/10 rotate-12 md:left-1/4 xl:left-1/4 xl:top-4/5 xl:scale-110" },
+          { kind: "triangle", tone: "milk", size: "lg", opacity: "full", gloss: true, float: 3, showFrom: "lg", className: "left-1/6 top-9/10 rotate-12 xl:left-1/4 xl:top-4/5 xl:scale-110" },
         ]}
       />
       <About />
