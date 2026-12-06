@@ -24,6 +24,8 @@ export interface ContactModalProps {
 export function ContactModal({ children, title = "Обговорити проєкт", defaultOpen = false }: ContactModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  // Унікальний префікс id полів: на сторінці кілька вікон (Hero, «Послуги»), id не мають повторюватися.
+  const formId = useId();
 
   const lock = () => {
     document.documentElement.style.overflow = "hidden";
@@ -90,7 +92,7 @@ export function ContactModal({ children, title = "Обговорити проє�
                 </svg>
               </button>
             </div>
-            <ContactForm idPrefix="contact-modal" />
+            <ContactForm idPrefix={`contact-modal${formId}`} />
           </div>
         </div>
       </dialog>

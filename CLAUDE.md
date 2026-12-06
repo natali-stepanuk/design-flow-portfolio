@@ -142,7 +142,7 @@
 
 ## Прототипи й аудит (2026-12-06; `docs/design-system.md`, розділи 14–15)
 
-- `ProjectFolder` (`src/components/ProjectFolder/`, `.project-folder-*` у `globals.css`) — застарілий прототип, замінений `PresentationFolder`; лишається як історія (рішення авторки 2026-12-06): не використовувати на сайті, не видаляти.
+- `ProjectFolder` (`src/components/ProjectFolder/`, `.project-folder-*` у `globals.css`) — застарілий **локальний архівний прототип**, замінений `PresentationFolder`; не входить до production-репозиторію (не закомічений; рішення авторки 2026-12-06): не використовувати на сайті, не видаляти й не комітити.
 - Історії `Prototypes/*` (крім `About Text Sections`, `Contact Channels`, `About Creativity Refined`) — історія пошуку; джерело істини — фактичні компоненти й `docs/design-system.md`.
 - Розділів дизайн-системи для SMM і презентацій немає; без погодження не вигадувати.
 - Токени розмірів тексту: єдиний набір `text-*` (2026-12-06; `text-pearl-*` прибрано). Нових розмірів не додавати.

@@ -84,4 +84,6 @@
 
 ## 12. Прототип ProjectFolder (незакомічений, застарілий; 2026-12-05)
 
+**Статус (2026-12-06): `ProjectFolder` — локальний архівний прототип; його файли (компонент, `src/stories/*`, `.project-folder-*` у `globals.css`) лише на комп'ютері авторки й не входять до production-репозиторію (не закомічені).**
+
 Перша спроба повернути оригінальну папку з чернетки (`14f6310`) під Warm Pearl Glass, з посиланням на Behance замість модальної презентації: `src/components/ProjectFolder/`, класи `.project-folder-*` у кінці `globals.css`, `src/stories/original-folder.css`, історії `Components/ProjectFolder` і `Prototypes/Featured Projects`. Затверджено інший варіант: `PresentationFolder` (розділ 9, `docs/design-system.md`, 6.2). `ProjectFolder` на сайті не використовується; файли збережено, за рішенням авторки (2026-12-06) лишається як історія: не видаляти, на сайті не використовувати (`docs/design-system.md`, 15).
