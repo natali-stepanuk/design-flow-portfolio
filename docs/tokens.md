@@ -407,3 +407,7 @@
 ### 10.12 Картки послуг (ServiceCard, погоджено 2026-12-05)
 
 Додано один токен: `--radius-card-lg: 24px` у `@theme` (`globals.css`), клас `rounded-card-lg`; лише для `ServiceCard` (`docs/design-system.md`, 6.3). Решта кольорів, тіней і переливів наявні: `brand-champagne`, `glass-fill`, `glass-edge`, `shadow-glass-card`, `bg-glass-gloss`, `brand-powder`, `brand-milk`, keyframes `pearl-sweep-a/b` через `.pearl-sheen-*`, `--glass-ease`. Стилі руху (паріння іконок 7 с, зміна площин 0,9 с, відблиск 1,2 с, внутрішнє підсвічування кромок як комбінація `box-shadow` із `glass-edge`, milk, champagne, powder) лежать у `src/components/ServiceCard/ServiceCard.css`; нових HEX немає. Контраст: Chocolate (назви) і Chestnut (описи) на `glass-fill` ≥7:1 (таблиця 10.4), переливи під текстом лише milk і champagne.
+
+### 10.13 Футер (SiteFooter, погоджено 2026-12-06)
+
+Нових токенів немає. Панель: `bg-glass-fill`, `bg-pearl-light` (50 %), `glass-edge`, `shadow-pearl-panel`, `.pearl-sheen-*`; іконки соцмереж `.footer-social` (у `SiteFooter.css`) беруть `glass-fill`, `glass-edge`, `--glass-blur`, `--glass-duration`, `--glass-ease`, `--glass-sheen-duration`, `glass-sheen-card`. Контраст: Chestnut ≥5,8:1, Chocolate ≥10,4:1 (`docs/design-system.md`, 6.5).

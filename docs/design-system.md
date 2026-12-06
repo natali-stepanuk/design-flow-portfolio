@@ -202,6 +202,18 @@
 - **`prefers-reduced-motion`:** літачок стоїть у кінці шляху, усі маркери підсвічені, переходи й паріння вимкнені.
 - Перевірено на 375, 768, 1024, 1280, 1440: накладань плашок на лінію й одна на одну немає, фігури поза лінією й плашками, горизонтальної прокрутки немає, перший маркер не обрізається.
 
+### 6.5 SiteFooter: спільний футер (погоджено 2026-12-06)
+
+`src/components/SiteFooter/` (`SiteFooter.tsx`, `SiteFooter.css`; історії `Components/Site Footer`, чотири ширини). Підключено в `src/app/layout.tsx`; зміст і посилання: `docs/layout.md`.
+
+- **Панель:** одна світла перламутрова: `bg-glass-fill`, `rounded-card-lg`, `border-glass-edge`, `shadow-pearl-panel`; під текстом шар `bg-pearl-light` на 50 % (виразніший перелив, ближчий до шапки), верхній відблиск `bg-glass-gloss`, два м'які світлі кола milk і champagne та повільний перелив `.pearl-sheen-a/b`. Без плаваючих геометричних форм.
+- **Іконки:** Telegram, WhatsApp, LinkedIn, Behance (`infoIcons.tsx`, Simple Icons CC0, `currentColor`) у круглих скляних обрамленнях `.footer-social` 48 px: `glass-fill`, кромка `glass-edge`, вигнутий відблиск, hover/focus: підйом на 2 px, сяйво powder/terracotta, прохід світла. Підписи для скрінрідера приховані (`sr-only`), посилання `target="_blank" rel="noopener noreferrer"`.
+- **Типографіка:** Golos Text; ім'я `pearl-greeting` Chocolate, заголовки колонок `pearl-card-title` Chocolate, текст і посилання `pearl-menu` Chestnut, підписи й копірайт `pearl-card-caption`.
+- **Адаптивність:** 1024–1440 три колонки; 768 ім'я й опис на всю ширину, навігація та контакти у двох колонках; 375 одна колонка, навігація у дві колонки.
+- **Контраст (виміряно 2026-12-06, найгірша точка градієнта, лише шари під текстом):** Chestnut на найтемнішому місці панелі (powder 50 % на milk 70 % над canvas, ≈ #EECEBF) 5,8:1, на світлому краї 8,2:1; Chocolate 10,4:1 і вище. Світлі шари поверх (milk, champagne) контраст лише підвищують.
+- **`prefers-reduced-motion`:** перелив зупинений, іконки без підйому й проходу світла, лише зміна кольору й сяйва.
+- Вигляд, розкладку й анімацію без погодження не змінювати.
+
 ## 7. Геометричні елементи
 
 Чотири форми, компонент `FloatingShapes` (`circle`, `square`, `triangle`, `arch`) і той самий вигляд у фоні `Hero` (`.glass-shape*`).

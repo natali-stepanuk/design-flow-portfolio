@@ -1,0 +1,88 @@
+/* ---------- SiteFooter: круглі скляні обрамлення іконок соцмереж ----------
+   Лише палітра brand-* і токени скла. Спокій: світле скло з тонкою кромкою; hover і focus:
+   м'який відблиск (тепле сяйво powder, світліший milk), іконка трохи піднімається.
+   Reduced-motion: без переходів і зсуву, лише зміна кольору й сяйва. */
+.footer-social {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  color: var(--color-brand-chestnut);
+  background-color: var(--color-glass-fill);
+  border: 1px solid var(--color-glass-edge);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  box-shadow:
+    0 8px 16px -10px color-mix(in srgb, var(--color-brand-chestnut) 45%, transparent),
+    inset 0 1px 0 var(--color-glass-edge),
+    inset 0 -3px 8px -4px color-mix(in srgb, var(--color-brand-powder) 55%, transparent);
+  transition:
+    transform var(--glass-duration) var(--glass-ease),
+    box-shadow var(--glass-duration) var(--glass-ease),
+    color var(--glass-duration) var(--glass-ease);
+}
+
+/* вигнутий відблиск у верхній частині кола */
+.footer-social::before {
+  content: "";
+  position: absolute;
+  inset: 3px 9px auto 9px;
+  height: 36%;
+  z-index: -1;
+  border-radius: 9999px;
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--color-brand-milk) 80%, transparent), transparent);
+  pointer-events: none;
+}
+
+/* смуга світла, що проходить при hover/focus */
+.footer-social::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--background-image-glass-sheen-card);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.footer-social:hover,
+.footer-social:focus-visible {
+  color: var(--color-brand-chocolate);
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 20px -10px color-mix(in srgb, var(--color-brand-terracotta) 55%, transparent),
+    0 0 18px color-mix(in srgb, var(--color-brand-powder) 55%, transparent),
+    inset 0 1px 0 var(--color-brand-milk),
+    inset 0 0 12px 2px color-mix(in srgb, var(--color-brand-milk) 75%, transparent);
+}
+
+.footer-social:hover::after,
+.footer-social:focus-visible::after {
+  transform: translateX(120%);
+  transition: transform var(--glass-sheen-duration) ease;
+}
+
+.footer-social:active {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-social {
+    transition: color var(--glass-duration) linear, box-shadow var(--glass-duration) linear;
+  }
+  .footer-social:hover,
+  .footer-social:focus-visible,
+  .footer-social:active {
+    transform: none;
+  }
+  .footer-social:hover::after,
+  .footer-social:focus-visible::after {
+    transform: translateX(-120%);
+    transition: none;
+  }
+}

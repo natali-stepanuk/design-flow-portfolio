@@ -135,6 +135,11 @@
 - `src/components/sections/AboutContacts.tsx` обгортає `About` і `Contacts` на головній (`page.tsx` підключає його замість двох секцій): один шар `FloatingShapes` (великий трикутник rose, коло terracotta, закруглений квадрат powder, менший трикутник milk; `gloss`, різне паріння) позаду обох, лише у вільних полях. Історії `Sections/Home About + Contacts`.
 - `Contacts.tsx`: наявний `ContactForm` на перламутровій панелі (`bg-glass-fill`, `rounded-card-lg`, `glass-edge`, `shadow-pearl-panel`, `.pearl-sheen-*`), під нею посилання «Інші способи зв’язку» → `/contact`. Вигляд, положення форм і анімацію без погодження не змінювати; `ContactForm`, `/contact` і модальні вікна не чіпати.
 
+## SiteFooter: спільний футер (погоджено 2026-12-06; `docs/design-system.md`, 6.5; `docs/layout.md`)
+
+- `src/components/SiteFooter/` (історії `Components/Site Footer`): одна світла перламутрова панель (`bg-glass-fill` + `bg-pearl-light` 50 %, `rounded-card-lg`, `glass-edge`, `shadow-pearl-panel`, `.pearl-sheen-*`), три колонки на десктопі, на планшеті ім'я й опис на всю ширину та дві колонки нижче, на мобільному навігація у дві колонки. Круглі скляні іконки `.footer-social` у `SiteFooter.css`. Підключено лише в `src/app/layout.tsx`; `sections/Footer.tsx` прибрано.
+- Телефон, email, соцмережі й посилання: єдине джерело `src/components/sections/contactLinks.ts` (його використає й `/contact`); логотипи соцмереж у `infoIcons.tsx`. Вигляд, розкладку, іконки й анімацію без погодження не змінювати; плаваючих форм у футері немає.
+
 ## Кольори типографіки (погоджено 2026-12-04)
 
 - H1, H2, H3, навігація, кнопки, підписи полів: Chocolate #30221E (`text-ink`, `text-brand-chocolate`; `h1,h2,h3` мають це за замовчуванням).
@@ -202,7 +207,7 @@
 - Вимкнена кнопка через `aria-disabled` (проп `disabled`) із поясненням (`disabledReason`).
 - Картинки лежать у `src/assets` і імпортуються.
 - Після змін у компоненті (крім секцій) оновлюй його історію й документацію в Storybook.
-- Шапка і футер — лише в `src/app/layout.tsx`, сторінки їх не повторюють.
+- Шапка і футер (`SiteFooter`) — лише в `src/app/layout.tsx`, сторінки їх не повторюють.
 
 ## Посилання
 

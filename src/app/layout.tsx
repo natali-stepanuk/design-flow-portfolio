@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Footer } from "@/components/sections/Footer";
+import { SiteFooter } from "@/components/SiteFooter/SiteFooter";
 import { Header } from "@/components/sections/Header";
 import { golos } from "./fonts";
 import "./globals.css";
@@ -36,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <div className="mx-auto w-full max-w-page pt-2 pb-section md:pt-4 md:pb-section-md lg:pt-6 lg:pb-section-lg xl:pt-8 xl:pb-section-xl">
               <div className={sectionGap}>
                 {children}
-                <Footer />
+                <SiteFooter />
               </div>
             </div>
           </div>
