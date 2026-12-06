@@ -1,6 +1,7 @@
 import { CopyButton } from "../CopyButton/CopyButton";
 import { ContactEnvelope } from "./ContactEnvelope";
-import { BEHANCE_URL, EMAIL, linkClass } from "./contactLinks";
+import { SocialLinks } from "../SiteFooter/SocialLinks";
+import { EMAIL, PHONE_DISPLAY, PHONE_HREF, linkClass } from "./contactLinks";
 
 /*
   Єдиний візуальний блок «Контакти» (docs/contact.md): вступ (#contact-intro) і канали
@@ -52,23 +53,19 @@ export function ContactHero() {
             Зручний для вас спосіб зв’язку
           </h2>
           <ul className="flex flex-col gap-2 md:flex-row md:flex-wrap md:items-center md:gap-x-6">
+            <li>
+              <a href={PHONE_HREF} className={linkClass}>
+                {PHONE_DISPLAY}
+              </a>
+            </li>
             <li className="flex flex-wrap items-center gap-2">
               <a href={`mailto:${EMAIL}`} className={linkClass}>
                 {EMAIL}
               </a>
               <CopyButton value={EMAIL} />
             </li>
-            <li>
-              <a
-                href={BEHANCE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={linkClass}
-              >
-                Behance
-              </a>
-            </li>
           </ul>
+          <SocialLinks className="pt-2" />
         </div>
       </div>
 

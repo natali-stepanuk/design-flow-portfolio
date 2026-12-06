@@ -138,7 +138,7 @@
 ## SiteFooter: спільний футер (погоджено 2026-12-06; `docs/design-system.md`, 6.5; `docs/layout.md`)
 
 - `src/components/SiteFooter/` (історії `Components/Site Footer`): одна світла перламутрова панель (`bg-glass-fill` + `bg-pearl-light` 50 %, `rounded-card-lg`, `glass-edge`, `shadow-pearl-panel`, `.pearl-sheen-*`), три колонки на десктопі, на планшеті ім'я й опис на всю ширину та дві колонки нижче, на мобільному навігація у дві колонки. Круглі скляні іконки `.footer-social` у `SiteFooter.css`. Підключено лише в `src/app/layout.tsx`; `sections/Footer.tsx` прибрано.
-- Телефон, email, соцмережі й посилання: єдине джерело `src/components/sections/contactLinks.ts` (його використає й `/contact`); логотипи соцмереж у `infoIcons.tsx`. Вигляд, розкладку, іконки й анімацію без погодження не змінювати; плаваючих форм у футері немає.
+- Телефон, email, соцмережі й посилання: єдине джерело `src/components/sections/contactLinks.ts` (його використовують футер і `/contact`); логотипи соцмереж у `infoIcons.tsx`. Іконки соцмереж: компонент `SocialLinks` (`src/components/SiteFooter/SocialLinks.tsx`, `.footer-social`), спільний для футера й контактного блоку `/contact` (погоджено 2026-12-06: телефон `tel:`, пошта з копіюванням, чотири іконки ліворуч від конверта); не дублювати стилі. Вигляд, розкладку, іконки й анімацію без погодження не змінювати; плаваючих форм у футері немає.
 
 ## Кольори типографіки (погоджено 2026-12-04)
 

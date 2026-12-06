@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Logo as BrandLogo } from "@/components/InfoTag/infoIcons";
-import { EMAIL, PHONE_DISPLAY, PHONE_HREF, socialLinks } from "@/components/sections/contactLinks";
+import { EMAIL, PHONE_DISPLAY, PHONE_HREF } from "@/components/sections/contactLinks";
+import { SocialLinks } from "./SocialLinks";
 import "./SiteFooter.css";
 
 export interface SiteFooterNavItem {
@@ -93,21 +93,7 @@ export function SiteFooter({ year = 2026 }: { year?: number }) {
                 </a>
               </li>
             </ul>
-            <ul className="flex flex-wrap gap-3" aria-label="Соціальні мережі">
-              {socialLinks.map((item) => (
-                <li key={item.id}>
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`footer-social ${focus}`}
-                  >
-                    <BrandLogo name={item.id} className="size-5" />
-                    <span className="sr-only">{item.label} (відкриється в новій вкладці)</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <SocialLinks />
           </section>
         </div>
 
