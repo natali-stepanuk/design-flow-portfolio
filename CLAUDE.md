@@ -55,7 +55,7 @@
   `text-h1-lg` (36/43, 1024), `text-h1-xl` (40/48, від 1280), `text-greeting` (20/28), `text-lead` (18/28),
   `text-menu` (16/24), `text-button` (16/24), `text-card-title` (18/28), `text-card-caption` (14/20).
 - H1 адаптивний: `font-heading text-h1 md:text-h1-md lg:text-h1-lg xl:text-h1-xl`.
-- H2 адаптивний: `font-heading text-h2 md:text-h2-md lg:text-h2-lg xl:text-h2-xl` (24/29, 28/34, 30/36, 32/38; 700).
+- H2 адаптивний: `font-heading text-h2 md:text-h2-md lg:text-h2-lg xl:text-h2-xl` (24/29, 28/34, 30/36, 32/38; 600).
 - H3: `font-heading text-h3 lg:text-h3-lg` (20/24, від 1024 24/29; 600).
 
 ## Відступи, радіуси й пропорції
@@ -88,7 +88,7 @@
 - Технічну реалізацію палітри, градієнтів і компонентів погоджено попередньо; остаточне візуальне погодження разом із типографікою. Новий напрям у кінці `src/app/globals.css` і в `docs/tokens.md`, розділ 10. Storybook: `Foundations/Design System`, `Foundations/Warm Pearl Glass`, `Components/GlassButton`, `PearlPanel`, `GlassCard`, `SectionTransition`.
 - Палітра (токени `brand-*`, HEX не змінювати): Milk `#FFFAF3`, Cream `#F5F1EC`, Champagne `#E7C9AE`, Powder `#DFA58E`, Terracotta `#E57D58`, Clay `#AD5B42`, Chestnut `#753C30`, Chocolate `#30221E`. Cream = `canvas`, Terracotta = `accent`; `envelope-*` і інші наявні токени не замінювати без погодження.
 - Градієнти 135°: `bg-pearl-light`, `bg-rose-champagne`, `bg-terracotta-glass`, `bg-deep-luxury`. Прозорість, відблиски, тіні: `glass-*`, `shadow-glass-*`, `shadow-pearl-panel`.
-- Типографіка: Golos Text (`font-pearl`, змінна `--font-golos`), токени `text-pearl-*`; підключено в `layout.tsx`. H1 700, H2/H3 600, текст 400, навігація 500, кнопки 600 (`docs/tokens.md`, 10.6).
+- Типографіка: Golos Text (`font-pearl`, змінна `--font-golos`), розміри тексту — єдиний набір `text-*` (колишні `text-pearl-*` об'єднано 2026-12-06); підключено в `layout.tsx`. H1 700, H2/H3 600, текст 400, навігація 500, кнопки 600 (`docs/tokens.md`, 10.6).
 - Лише через токени; нових декоративних відтінків не додавати; функціональні `danger`, `success`, `focus-ring` лишаються.
 - Текст лише на поверхнях із контрастом ≥4,5:1 (таблиця в розділі 10.4): на Terracotta Glass тільки із `glass-scrim`; на Rose Champagne текст лише на внутрішній плашці.
 - `GlassButton` (pearl, pill) використано в `Hero`, у модальній презентації папок і як кнопку відправлення `ContactForm` (для `href` є `target`, `rel`); `PearlPanel`, `GlassCard`, `SectionTransition` на сторінках поки не використовувати. `Button` не замінювати (форми, `/contact`).
@@ -140,6 +140,16 @@
 - `src/components/SiteFooter/` (історії `Components/Site Footer`): одна світла перламутрова панель (`bg-glass-fill` + `bg-pearl-light` 50 %, `rounded-card-lg`, `glass-edge`, `shadow-pearl-panel`, `.pearl-sheen-*`), три колонки на десктопі, на планшеті ім'я й опис на всю ширину та дві колонки нижче, на мобільному навігація у дві колонки. Круглі скляні іконки `.footer-social` у `SiteFooter.css`. Підключено лише в `src/app/layout.tsx`; `sections/Footer.tsx` прибрано.
 - Телефон, email, соцмережі й посилання: єдине джерело `src/components/sections/contactLinks.ts` (його використовують футер і `/contact`); логотипи соцмереж у `infoIcons.tsx`. Іконки соцмереж: компонент `SocialLinks` (`src/components/SiteFooter/SocialLinks.tsx`, `.footer-social`), спільний для футера й контактного блоку `/contact` (погоджено 2026-12-06: телефон `tel:`, пошта з копіюванням, чотири іконки ліворуч від конверта); не дублювати стилі. Вигляд, розкладку, іконки й анімацію без погодження не змінювати; плаваючих форм у футері немає.
 
+## Прототипи й аудит (2026-12-06; `docs/design-system.md`, розділи 14–15)
+
+- `ProjectFolder` (`src/components/ProjectFolder/`, `.project-folder-*` у `globals.css`) — застарілий прототип, замінений `PresentationFolder`; лишається як історія (рішення авторки 2026-12-06): не використовувати на сайті, не видаляти.
+- Історії `Prototypes/*` (крім `About Text Sections`, `Contact Channels`, `About Creativity Refined`) — історія пошуку; джерело істини — фактичні компоненти й `docs/design-system.md`.
+- Розділів дизайн-системи для SMM і презентацій немає; без погодження не вигадувати.
+- Токени розмірів тексту: єдиний набір `text-*` (2026-12-06; `text-pearl-*` прибрано). Нових розмірів не додавати.
+- Погоджені винятки (2026-12-06): `filter: drop-shadow` у `.envelope-front-edge` інтерактивного конверта; текстові посилання футера 40 px і ім'я 28 px (WCAG 2.2 AA, 2.5.8) при внутрішньому правилі 44 px (`docs/design-system.md`, 2.3, 12).
+- Токени тривалості переливу синхронізовано з фактичними циклами (`--pearl-shimmer-duration*`, `--pearl-sheen-duration-*`).
+- Розділи SMM і презентацій — окремий майбутній етап дизайн-системи, поки не створювати.
+
 ## Кольори типографіки (погоджено 2026-12-04)
 
 - H1, H2, H3, навігація, кнопки, підписи полів: Chocolate #30221E (`text-ink`, `text-brand-chocolate`; `h1,h2,h3` мають це за замовчуванням).
@@ -149,7 +159,7 @@
 
 ## FloatingShapes (декоративні форми)
 
-- Затверджені композиції: фон першого екрана головної і «Знайомство» на `/about` (варіант B, багатошарова скляна композиція, `docs/design-system.md`, 8.1; історія `Prototypes/About Intro Variants`) і «Творчість» на `/about` (одна перламутрова панель, дві скляні площини −5° і +7°, коло, квадрат і трикутник з парінням `glass-float`, `docs/design-system.md`, 8.2; історія `Prototypes/About Creativity Refined`). і «Процес роботи» на головній (три форми в найвільніших місцях панелі, `docs/design-system.md`, 6.4). В інших секціях не використовується, підключати лише за окремим погодженням. Компонент `src/components/FloatingShapes/` (історія `Components/FloatingShapes`): круг, закруглений квадрат, трикутник, арка; `aria-hidden`, `pointer-events: none`, батьківська секція `relative isolate`.
+- Затверджені композиції: фон першого екрана головної і «Знайомство» на `/about` (варіант B, багатошарова скляна композиція, `docs/design-system.md`, 8.1; історія `Prototypes/About Intro Variants`) «Творчість» на `/about` (одна перламутрова панель, дві скляні площини −5° і +7°, коло, квадрат і трикутник з парінням `glass-float`, `docs/design-system.md`, 8.2; історія `Prototypes/About Creativity Refined`), «Процес роботи» на головній (три форми в найвільніших місцях панелі, 6.4), «Про мене» на головній (трикутник за фото, 8.5) і спільний фон «Про мене» + «Контакти» (8.6). В інших секціях не використовується, підключати лише за окремим погодженням. Компонент `src/components/FloatingShapes/` (історія `Components/FloatingShapes`): круг, закруглений квадрат, трикутник, арка; `aria-hidden`, `pointer-events: none`, батьківська секція `relative isolate`.
 - Не більше 2–3 форм на велику секцію, лише в порожніх полях (не на тексті, полях, кнопках, фото, конверті); на вузькому екрані менше й менші. Після зміни положення перевірити накладання на 375, 768, 1024, 1440. Деталі: `docs/tokens.md`, 10.9.
 - Дві панелі `/contact` мають спільне оформлення (`bg-contact-panel`, `bg-contact-form`).
 

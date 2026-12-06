@@ -5,7 +5,7 @@ import { PearlPanel } from "@/components/PearlPanel/PearlPanel";
 import { SectionTransition } from "@/components/SectionTransition/SectionTransition";
 
 const docs = `
-Затверджений візуальний напрям **Warm Pearl Glass**: палітра, градієнти, прозорість і тіні, кнопки, панелі, картки, переходи. На сайті застосовано шрифт, навігацію, перший екран і кнопку форми; \`PearlPanel\`, \`GlassCard\`, \`SectionTransition\` поки лише тут. Повний огляд системи: \`Foundations/Design System\`; текст і перелік непогодженого: \`docs/design-system.md\`; значення: \`docs/tokens.md\`, розділ 10.
+Затверджений візуальний напрям **Warm Pearl Glass**: палітра, градієнти, прозорість і тіні, кнопки, панелі, картки, переходи. На сайті застосовано шрифт, навігацію, GlassButton, перламутрові панелі й скляні картки (власні реалізації секцій: ServiceCard, SiteFooter, ProcessRoute тощо); \`PearlPanel\`, \`GlassCard\`, \`SectionTransition\` на сторінках не використовуються й існують лише тут (аудит 2026-12-06). Повний огляд системи: \`Foundations/Design System\`; текст і перелік непогодженого: \`docs/design-system.md\`; значення: \`docs/tokens.md\`, розділ 10.
 `;
 
 const meta = {
@@ -40,8 +40,8 @@ const functional = [
   { name: "focus-ring", cls: "bg-focus-ring", note: "фокус (без змін)" },
 ];
 
-const h2 = "font-pearl text-pearl-h3 lg:text-pearl-h3-lg";
-const cap = "font-pearl text-pearl-card-caption text-ink-muted";
+const h2 = "font-pearl text-h3 lg:text-h3-lg";
+const cap = "font-pearl text-card-caption text-ink-muted";
 
 export const Overview: Story = {
   render: () => (
@@ -52,12 +52,12 @@ export const Overview: Story = {
           {palette.map((c) => (
             <div key={c.token} className="flex flex-col gap-2">
               <div className={`${c.bg} h-24 rounded-card border border-line`} />
-              <p className="text-pearl-card-title">{c.name} <span className={cap}>{c.hex}</span></p>
+              <p className="text-card-title">{c.name} <span className={cap}>{c.hex}</span></p>
               <p className={cap}>{c.token}. {c.note}</p>
             </div>
           ))}
         </div>
-        <h3 className="text-pearl-card-title">Функціональні кольори (збережені)</h3>
+        <h3 className="text-card-title">Функціональні кольори (збережені)</h3>
         <div className="flex flex-wrap gap-6">
           {functional.map((c) => (
             <div key={c.name} className="flex items-center gap-3">
@@ -74,7 +74,7 @@ export const Overview: Story = {
           {gradients.map((g) => (
             <div key={g.name} className="flex flex-col gap-2">
               <div className={`${g.cls} h-28 rounded-card border border-line`} />
-              <p className="text-pearl-card-title">{g.name} <span className={cap}>{g.cls}</span></p>
+              <p className="text-card-title">{g.name} <span className={cap}>{g.cls}</span></p>
               <p className={cap}>linear-gradient({g.css})</p>
               <p className={cap}>Мінімальний контраст по поверхні: milk {g.milk}:1, chocolate {g.chocolate}:1 (потрібно 4,5:1)</p>
             </div>
@@ -87,31 +87,31 @@ export const Overview: Story = {
         <p className={cap}>Шрифт Golos Text, кирилиця включно. Розміри ті самі, що в поточній системі; змінено лише шрифт і жирність.</p>
         <div className="flex flex-col gap-6 rounded-card border border-line p-6">
           <div>
-            <p className="font-pearl text-pearl-h1 md:text-pearl-h1-md lg:text-pearl-h1-lg xl:text-pearl-h1-xl">Ґанок, єдність, їжак, Київ</p>
+            <p className="font-pearl text-h1 md:text-h1-md lg:text-h1-lg xl:text-h1-xl">Ґанок, єдність, їжак, Київ</p>
             <p className={cap}>H1 · 700 · 28/34, 32/38, 36/43, 40/48</p>
           </div>
           <div>
-            <p className="font-pearl text-pearl-h2 md:text-pearl-h2-md lg:text-pearl-h2-lg xl:text-pearl-h2-xl">Дизайн, який відчувається</p>
+            <p className="font-pearl text-h2 md:text-h2-md lg:text-h2-lg xl:text-h2-xl">Дизайн, який відчувається</p>
             <p className={cap}>H2 · 600 · 24/29, 28/34, 30/36, 32/38</p>
           </div>
           <div>
-            <p className="font-pearl text-pearl-h3 lg:text-pearl-h3-lg">Досвід, творчість, співпраця</p>
+            <p className="font-pearl text-h3 lg:text-h3-lg">Досвід, творчість, співпраця</p>
             <p className={cap}>H3 · 600 · 20/24, від 1024 24/29</p>
           </div>
           <div>
-            <p className="font-pearl text-pearl-lead">Основний текст: UX/UI-дизайнерка, яка працює над продуктами від дослідження до готового інтерфейсу.</p>
+            <p className="font-pearl text-lead">Основний текст: UX/UI-дизайнерка, яка працює над продуктами від дослідження до готового інтерфейсу.</p>
             <p className={cap}>Основний (lead) · 400 · 18/28</p>
           </div>
           <div>
-            <p className="font-pearl text-pearl-card-caption">Допоміжний текст: підписи, описи карток, пояснення до полів.</p>
+            <p className="font-pearl text-card-caption">Допоміжний текст: підписи, описи карток, пояснення до полів.</p>
             <p className={cap}>Допоміжний · 400 · 14/20</p>
           </div>
           <div>
-            <p className="font-pearl text-pearl-menu">Про мене · Проєкти · Контакти</p>
+            <p className="font-pearl text-menu">Про мене · Проєкти · Контакти</p>
             <p className={cap}>Навігація · 500 · 16/24</p>
           </div>
           <div>
-            <p className="font-pearl text-pearl-button">Написати мені</p>
+            <p className="font-pearl text-button">Написати мені</p>
             <p className={cap}>Кнопки · 600 · 16/24</p>
           </div>
         </div>
@@ -133,8 +133,8 @@ export const Overview: Story = {
         <div className="grid gap-6 md:grid-cols-2">
           {(["pearl", "rose", "terracotta", "deep"] as const).map((v) => (
             <PearlPanel key={v} variant={v}>
-              <p className="text-pearl-card-title">{v}</p>
-              <p className="text-pearl-card-caption">Текст на всій поверхні панелі.</p>
+              <p className="text-card-title">{v}</p>
+              <p className="text-card-caption">Текст на всій поверхні панелі.</p>
             </PearlPanel>
           ))}
         </div>
@@ -154,13 +154,13 @@ export const Overview: Story = {
       <section className="flex flex-col gap-4">
         <h2 className={h2}>7. Переходи між секціями</h2>
         <div className="flex flex-col">
-          <div className="p-4 text-pearl-card-caption text-ink-muted">Секція canvas</div>
+          <div className="p-4 text-card-caption text-ink-muted">Секція canvas</div>
           <SectionTransition shape="curve" tone="pearl" />
-          <div className="bg-pearl-light p-4 text-pearl-card-caption">Секція pearl</div>
+          <div className="bg-pearl-light p-4 text-card-caption">Секція pearl</div>
           <SectionTransition shape="fade" tone="rose" direction="down" />
-          <div className="p-4 text-pearl-card-caption text-ink-muted">Секція canvas</div>
+          <div className="p-4 text-card-caption text-ink-muted">Секція canvas</div>
           <SectionTransition shape="curve" tone="deep" direction="up" />
-          <div className="bg-deep-luxury p-4 text-pearl-card-caption text-brand-milk">Секція deep</div>
+          <div className="bg-deep-luxury p-4 text-card-caption text-brand-milk">Секція deep</div>
         </div>
       </section>
 
@@ -172,12 +172,12 @@ export const Overview: Story = {
             ["glass-fill-strong", "bg-glass-fill-strong"],
             ["glass-scrim", "bg-glass-scrim"],
           ].map(([n, c]) => (
-            <div key={n} className={`${c} rounded-control p-4 text-pearl-card-caption`}>{n}</div>
+            <div key={n} className={`${c} rounded-control p-4 text-card-caption`}>{n}</div>
           ))}
         </div>
         <div className="grid gap-6 md:grid-cols-4">
           {["shadow-glass-primary", "shadow-glass-secondary", "shadow-pearl-panel", "shadow-glass-card"].map((s) => (
-            <div key={s} className={`${s} rounded-card bg-brand-milk p-4 text-pearl-card-caption`}>{s}</div>
+            <div key={s} className={`${s} rounded-card bg-brand-milk p-4 text-card-caption`}>{s}</div>
           ))}
         </div>
       </section>

@@ -28,7 +28,7 @@ export interface NavigationProps {
 }
 
 const itemBase =
-  "group relative block w-fit rounded-control px-4 py-4 font-pearl text-pearl-menu text-brand-chocolate lg:px-3 lg:py-3 " +
+  "group relative block w-fit rounded-control px-4 py-4 font-pearl text-menu text-brand-chocolate lg:px-3 lg:py-3 " +
   "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
 
 /**

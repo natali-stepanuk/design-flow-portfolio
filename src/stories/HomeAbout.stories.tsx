@@ -63,7 +63,7 @@ const base = "iframe.html?viewMode=story&id=sections-home-about--";
 function Row({ w, h, slug }: { w: number; h: number; slug: string }): ReactNode {
   return (
     <div className="flex flex-col gap-2">
-      <p className="font-pearl text-pearl-card-title text-brand-milk">{w} px</p>
+      <p className="font-pearl text-card-title text-brand-milk">{w} px</p>
       <iframe title={`${w}`} src={`${base}${slug}`} width={w} height={h} className="shrink-0 border-0 bg-canvas" />
     </div>
   );

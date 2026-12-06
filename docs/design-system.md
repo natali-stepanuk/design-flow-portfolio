@@ -1,6 +1,6 @@
 # Дизайн-система Warm Pearl Glass
 
-Єдине зведення затвердженого вигляду сайту. Джерело істини: фактична реалізація (стан на коміт `6f510e2`: `src/app/globals.css`, `src/components/`, `src/app/layout.tsx`). Якщо документ і код розходяться, права реалізація: виправте документ. Нових дизайнерських рішень тут немає; усе, що ще не погоджено авторкою, винесено в розділ 14.
+Єдине зведення затвердженого вигляду сайту. Джерело істини: фактична реалізація (звірено 2026-12-06 з комітом `b2e05bf` і незакоміченим станом: `src/app/globals.css`, `src/components/`, `src/app/layout.tsx`). Якщо документ і код розходяться, права реалізація: виправте документ. Нових дизайнерських рішень тут немає; усе, що ще не погоджено авторкою, винесено в розділ 14.
 
 Деталі й розрахунки: `docs/tokens.md` (значення, контраст), `docs/design-decisions.md` (історія рішень), Storybook (`npm run storybook`, http://localhost:6006): `Foundations/Design System`, `Foundations/Warm Pearl Glass`, `Foundations/Tokens`.
 
@@ -88,24 +88,24 @@
 
 `shadow-glass-primary` (`-hover`, `-pressed`), `shadow-glass-secondary` (`-hover`, `-pressed`), `shadow-glass-primary-pearl-hover`, `shadow-pearl-panel`, `shadow-pearl-nav`, `shadow-glass-card`; для `/contact`: `shadow-contact-panel`, `shadow-contact-form`, `shadow-letter`, `shadow-envelope`, `shadow-stamp*`. Нової тіні вигадувати не можна.
 
-`filter: drop-shadow` не використовувати. Єдиний наявний виняток: SVG-трикутник у `FloatingShapes` (`.glass-shape-triangle`), бо `box-shadow` не повторює контур SVG; він лежить поза 3D-сценами. У 3D-сценах (`Envelope`) тіні лише `box-shadow`.
+`filter: drop-shadow` не використовувати. Погоджені винятки (рішення авторки 2026-12-06): SVG-трикутник у `FloatingShapes` (`.glass-shape-triangle`), бо `box-shadow` не повторює контур SVG, він лежить поза 3D-сценами; плоскі 2D-елементи `/contact` поза 3D-сценою: марки в лотку `.stamp-pick` і «привид» марки `.stamp-ghost`; **інтерактивний конверт**: `.envelope-front-edge` (передня кромка, ≈ рядок 425 `globals.css`) лишається з `drop-shadow` як погоджений виняток, змінювати не можна без окремого рішення. Для решти елементів 3D-сцен (`Envelope`) нові тіні лише `box-shadow`.
 
 ## 3. Типографіка (Golos Text)
 
-Один шрифт на всьому сайті: Golos Text (`src/app/fonts.ts`, `next/font/google`, `latin` + `cyrillic`, змінна `--font-golos`); `font-body`, `font-heading`, `font-pearl` вказують на нього. Класи `text-*` і `text-pearl-*` мають однакові розміри й жирність. Токени розмірів скидають стандартні (`--text-*: initial`), тож `text-sm` тощо не працюють.
+Один шрифт на всьому сайті: Golos Text (`src/app/fonts.ts`, `next/font/google`, `latin` + `cyrillic`, змінна `--font-golos`); `font-body`, `font-heading`, `font-pearl` вказують на нього. Єдиний набір токенів `text-*` (колишні `text-pearl-*` об'єднано з ним 2026-12-06, значення не змінювалися). Токени розмірів скидають стандартні (`--text-*: initial`), тож `text-sm` тощо не працюють.
 
 | Роль | Розмір / висота рядка | Жирність | Клас | Колір |
 |---|---|---|---|---|
-| H1 | 28/34 (375), 32/38 (768), 36/43 (1024), 40/48 (від 1280) | 700 | `font-pearl text-pearl-h1 md:text-pearl-h1-md lg:text-pearl-h1-lg xl:text-pearl-h1-xl` | chocolate |
-| H2 | 24/29, 28/34, 30/36, 32/38 | 600 | `text-pearl-h2 md:… lg:… xl:…` | chocolate |
-| H3 | 20/24, від 1024 24/29 | 600 | `text-pearl-h3 lg:text-pearl-h3-lg` | chocolate |
-| Основний текст (`lead`) | 18/28 | 400 | `text-pearl-lead` | chestnut |
-| Підпис, опис картки | 14/20 | 400 | `text-pearl-card-caption` | chestnut |
-| Підпис логотипу | 12/16 | 400 | `text-pearl-logo-caption` | chocolate |
-| Навігація | 16/24 | 500 | `text-pearl-menu` | chocolate |
-| Кнопки | 16/24 | 600 | `text-pearl-button` | chocolate або milk |
-| Назва картки | 18/28 | 600 | `text-pearl-card-title` | chocolate |
-| Вітання (ім'я в логотипі від 768) | 20/28 | 600 | `text-pearl-greeting` | chocolate |
+| H1 | 28/34 (375), 32/38 (768), 36/43 (1024), 40/48 (від 1280) | 700 | `font-pearl text-h1 md:text-h1-md lg:text-h1-lg xl:text-h1-xl` | chocolate |
+| H2 | 24/29, 28/34, 30/36, 32/38 | 600 | `text-h2 md:text-h2-md lg:text-h2-lg xl:text-h2-xl` | chocolate |
+| H3 | 20/24, від 1024 24/29 | 600 | `text-h3 lg:text-h3-lg` | chocolate |
+| Основний текст (`lead`) | 18/28 | 400 | `text-lead` | chestnut |
+| Підпис, опис картки | 14/20 | 400 | `text-card-caption` | chestnut |
+| Підпис логотипу | 12/16 | 400 | `text-logo-caption` | chocolate |
+| Навігація | 16/24 | 500 | `text-menu` | chocolate |
+| Кнопки | 16/24 | 600 | `text-button` | chocolate або milk |
+| Назва картки | 18/28 | 600 | `text-card-title` | chocolate |
+| Вітання (ім'я в логотипі від 768) | 20/28 | 600 | `text-greeting` | chocolate |
 
 Трекінг скрізь 0. Шкала для планшета й мобільного задана лише для H1, H2, H3 (інші розміри однакові на всіх ширинах).
 
@@ -132,7 +132,7 @@
 Компонент `Navigation` (+ `Logo`), `Header` виставляє `--header-height` і передає `activeId`.
 
 - Одна горизонтальна пілюля: `.pearl-shimmer`, `rounded-pill`, рамка `brand-champagne`, `shadow-pearl-nav`, відступи `px-6 py-3`. Ліворуч `Logo`, праворуч меню (від 1024 у рядок, нижче кнопка-бургер без рамки й заливки).
-- Перелив без наведення, три шари: основа milk → champagne → powder з повільним зсувом (16 с, alternate), широка тепла смуга powder 40 % + terracotta 30 % (9 с), вужча світла milk (13 с); текст chocolate ≥6,6:1 під смугами. Токени тривалості `--pearl-shimmer-duration` (12 с), `--pearl-shimmer-duration-b` (14 с) описані в `docs/tokens.md` 10.7, фактичні тривалості циклів у `.pearl-shimmer*` у `globals.css`.
+- Перелив без наведення, три шари: основа milk → champagne → powder з повільним зсувом (16 с, alternate), широка тепла смуга powder 40 % + terracotta 30 % (9 с), вужча світла milk (13 с); текст chocolate ≥6,6:1 під смугами. Тривалості задано токенами `--pearl-shimmer-duration` (16 с), `--pearl-shimmer-duration-a` (9 с), `--pearl-shimmer-duration-b` (13 с), які використовують `.pearl-shimmer*` (`docs/tokens.md`, 10.7).
 - Стани пункту: default (chocolate), hover (крапка Clay під пунктом), активний (`aria-current`: `location` для якорів, інакше `page`, крапка лишається), focus-visible (контур `focus-ring`), без підкреслення. Ціль не менше 44 px.
 - Мобільне меню: панель під пілюлею на `bg-pearl-light`, рамка champagne, `shadow-pearl-panel`; закривається Escape, кліком поза меню, вибором пункту, виходом фокуса.
 - `prefers-reduced-motion`: усі шари зупинені, світлові смуги стоять у фіксованому положенні.
@@ -208,12 +208,16 @@
 
 - **Панель:** одна світла перламутрова: `bg-glass-fill`, `rounded-card-lg`, `border-glass-edge`, `shadow-pearl-panel`; під текстом шар `bg-pearl-light` на 50 % (виразніший перелив, ближчий до шапки), верхній відблиск `bg-glass-gloss`, два м'які світлі кола milk і champagne та повільний перелив `.pearl-sheen-a/b`. Без плаваючих геометричних форм.
 - **Іконки:** Telegram, WhatsApp, LinkedIn, Behance (`infoIcons.tsx`, Simple Icons CC0, `currentColor`) у круглих скляних обрамленнях `.footer-social` 48 px: `glass-fill`, кромка `glass-edge`, вигнутий відблиск, hover/focus: підйом на 2 px, сяйво powder/terracotta, прохід світла. Підписи для скрінрідера приховані (`sr-only`), посилання `target="_blank" rel="noopener noreferrer"`.
-- **Типографіка:** Golos Text; ім'я `pearl-greeting` Chocolate, заголовки колонок `pearl-card-title` Chocolate, текст і посилання `pearl-menu` Chestnut, підписи й копірайт `pearl-card-caption`.
+- **Типографіка:** Golos Text; ім'я `text-greeting` Chocolate, заголовки колонок `text-card-title` Chocolate, текст і посилання `text-menu` Chestnut, підписи й копірайт `pearl-card-caption`.
 - **Адаптивність:** 1024–1440 три колонки; 768 ім'я й опис на всю ширину, навігація та контакти у двох колонках; 375 одна колонка, навігація у дві колонки.
 - **Контраст (виміряно 2026-12-06, найгірша точка градієнта, лише шари під текстом):** Chestnut на найтемнішому місці панелі (powder 50 % на milk 70 % над canvas, ≈ #EECEBF) 5,8:1, на світлому краї 8,2:1; Chocolate 10,4:1 і вище. Світлі шари поверх (milk, champagne) контраст лише підвищують.
 - **`prefers-reduced-motion`:** перелив зупинений, іконки без підйому й проходу світла, лише зміна кольору й сяйва.
 - **Спільне з `/contact`:** іконки винесено в компонент `SocialLinks` (`src/components/SiteFooter/SocialLinks.tsx`, стилі `.footer-social`); його використовують футер і контактний блок `/contact` (погоджено 2026-12-06: телефон `tel:`, пошта з копіюванням, чотири іконки під контактами ліворуч від конверта). Розмітка футера після виносу не змінилася (перевірено порівнянням HTML).
 - Вигляд, розкладку й анімацію без погодження не змінювати.
+
+### 6.6 Сторінка `/contact`: конверт, марки, копіювання, соцмережі (тепле «паперове» оформлення)
+
+Опис і правила: `docs/contact.md`, токени `envelope-*` і тіні `shadow-stamp*` у `docs/tokens.md`, 8–9, універсальні рішення в `docs/design-decisions.md`. Компоненти (історії `Components/Envelope`, `EnvelopeTools`, `StampPicker`, `CopyButton`, `Components/SocialLinks`, `Prototypes/Contact Channels`): `Envelope` (3D-конверт, перламутровий перелив, відкривання при hover/дотику/Enter, лист у нативному `<dialog>`), `StampPicker` (чотири марки `src/assets/stamps/*.webp`, перетягування, дотик і клавіатура), `SoundToggle` і `paperSound.ts` (звук лише після дії людини, вимкнений при `prefers-reduced-motion`), `CopyButton` (44×44, копіювання пошти), `SocialLinks` (спільний із футером, 6.5). `envelope-*` на інші сторінки не переносяться без погодження (розділ 14, п. 4).
 
 ## 7. Геометричні елементи
 
@@ -328,21 +332,6 @@
 - **Вміст:** H2 → два абзаци `text-lead text-brand-chestnut` (від 1024 у дві колонки `lg:grid-cols-2`) → `GlassButton href="/contact" shape="pill" pearl` (на 375 на всю ширину, від 768 за шириною тексту), обгорнутий у `ContactModal`: звичайний клік відкриває форму заявки в модальному вікні (розділ 6.1), Ctrl/Cmd/Shift-клік і режим без JS ведуть на `/contact`. Вигляд кнопки не змінено. Панель невисока (≈160 px на 1440). Вміст `relative` над світлом.
 - Геометричних елементів немає. Перевірено на 375, 768, 1024, 1440.
 
-### 8.6 Затверджений спільний фон «Про мене» + «Обговорімо ваш проєкт» і панель заявки (погоджено 2026-12-06)
-
-`src/components/sections/AboutContacts.tsx` (обгортка `relative isolate`, відстані як між секціями сторінки); історії `Sections/Home About + Contacts`; `docs/homepage.md`, розділи 5–6. Один шар `FloatingShapes` позаду обох секцій, усі форми з `gloss` і різним парінням:
-
-| Форма | Тон / прозорість | Положення |
-|---|---|---|
-| Великий трикутник | `rose`, `medium`, `glass-float-1` | 375: `-bottom-10 right-2`; 768+: `-left-10 top-2/3`, від 1280 `left-0 top-3/5 scale-150` |
-| Коло | `terracotta`, `soft`, `glass-float-2` | `-right-14 top-0`, від 1280 `-right-24 scale-150` |
-| Закруглений квадрат (від 1024) | `powder`, `medium`, `glass-float-4` | `-right-8 top-3/10 -rotate-12`, заходить через межу секцій |
-| Менший трикутник | `milk`, `full`, `glass-float-3` | `left-1/6 top-9/10`, від 1280 `left-1/4 top-4/5` |
-
-Позаду два м'які світіння (champagne, milk, `blur-3xl`). Фігури лише у вільних полях: текст, фото, кнопки й форма не перекриті; на 375 лишаються трикутник і коло.
-
-**Панель заявки:** `bg-glass-fill`, `rounded-card-lg` (24), рамка `glass-edge`, `shadow-pearl-panel`, верхній відблиск `glass-gloss`, перелив `.pearl-sheen-a/-b`, відступи `p-4 md:p-6 xl:p-8`. Під нею посилання «Інші способи зв’язку» (`/contact`, `text-ink-muted`, підкреслене, контур `focus-ring`). `ContactForm` без змін. `prefers-reduced-motion` вимикає паріння й перелив. Нових кольорів, тіней і значень немає.
-
 ### 8.4 Затверджені секції: «Новий напрям», «Навчання», «Чим можу бути корисною» на /about
 
 Остаточно погоджено 2026-12-05, реалізовано в `AboutExperience`, `AboutEducation`, `AboutTools` (спільні частини `aboutParts.tsx`); історії `Prototypes/About Text Sections` рендерять самі секції. Тексти, порядок, H2 і адаптивність збережені, нових кольорів, тіней і keyframes немає. Кожна секція має власний характер, великих градієнтних панелей на всю секцію немає.
@@ -368,6 +357,21 @@
 
 Текст: H2 `text-h2*`, абзаци `text-lead` Chestnut, `GlassButton` pearl pill (на 375 на всю ширину). Без панелі під текстом; `FloatingShapes` лише для трикутника, шари `aria-hidden`, лише `box-shadow`. Перелив і паріння вимикає `prefers-reduced-motion`. Нових кольорів, тіней і keyframes немає. Перевірено на 375, 768, 1024, 1440.
 
+### 8.6 Затверджений спільний фон «Про мене» + «Обговорімо ваш проєкт» і панель заявки (погоджено 2026-12-06)
+
+`src/components/sections/AboutContacts.tsx` (обгортка `relative isolate`, відстані як між секціями сторінки); історії `Sections/Home About + Contacts`; `docs/homepage.md`, розділи 5–6. Один шар `FloatingShapes` позаду обох секцій, усі форми з `gloss` і різним парінням:
+
+| Форма | Тон / прозорість | Положення |
+|---|---|---|
+| Великий трикутник | `rose`, `medium`, `glass-float-1` | 375: `-bottom-10 right-2`; 768+: `-left-10 top-2/3`, від 1280 `left-0 top-3/5 scale-150` |
+| Коло | `terracotta`, `soft`, `glass-float-2` | `-right-14 top-0`, від 1280 `-right-24 scale-150` |
+| Закруглений квадрат (від 1024) | `powder`, `medium`, `glass-float-4` | `-right-8 top-3/10 -rotate-12`, заходить через межу секцій |
+| Менший трикутник | `milk`, `full`, `glass-float-3` | `left-1/6 top-9/10`, від 1280 `left-1/4 top-4/5` |
+
+Позаду два м'які світіння (champagne, milk, `blur-3xl`). Фігури лише у вільних полях: текст, фото, кнопки й форма не перекриті; на 375 лишаються трикутник і коло.
+
+**Панель заявки:** `bg-glass-fill`, `rounded-card-lg` (24), рамка `glass-edge`, `shadow-pearl-panel`, верхній відблиск `glass-gloss`, перелив `.pearl-sheen-a/-b`, відступи `p-4 md:p-6 xl:p-8`. Під нею посилання «Інші способи зв’язку» (`/contact`, `text-ink-muted`, підкреслене, контур `focus-ring`). `ContactForm` без змін. `prefers-reduced-motion` вимикає паріння й перелив. Нових кольорів, тіней і значень немає.
+
 ## 9. Фотографії
 
 - **Портрет на першому екрані:** фото з прозорим фоном лежить прямо на композиції фону: без картки, підкладки, рамки, тіні, заокруглення; не обрізати. Нижній край розчиняється (`.portrait`, маска від `--portrait-fade-from`, 65 %). Ширина `max-w-portrait` (480; на 1024 `lg:max-w-portrait-lg`, 440), орієнтир пропорції `aspect-portrait` (4/5), дзеркалення `mirrored` без зміни файлу, `priority` на першому екрані. Позаду арка й скляні форми (розділ 8).
@@ -391,7 +395,7 @@
 
 - Контраст не нижче 4,5:1 для тексту (3:1 для великого й для рамок інтерактивних елементів); таблиці в `docs/tokens.md` 6 і 10.4, 10.8. Текст лише на перевірених поверхнях (розділ 2.1).
 - Кожен інтерактивний елемент має default, hover, focus-visible (контур `focus-ring` 3 px, зсув 2 px), disabled (через `aria-disabled` і пояснення); поле форми ще й помилку.
-- Цілі натискання не менші за 44 × 44 px.
+- Цілі натискання не менші за 44 × 44 px. **Погоджений виняток (2026-12-06):** текстові посилання футера мають висоту 40 px, посилання-ім'я 28 px, що нижче внутрішнього правила 44 px, але відповідає WCAG 2.2 AA, критерій 2.5.8 «Target Size (Minimum)»: кожна ціль не менша за 24 × 24 px (виміряно: ширина від 64 px, висота 28 і 40 px), посилання в стовпчиках розташовані з відступами, цілі не накладаються. Іконки соцмереж 48 × 48. Не поширюється на кнопки, меню й поля: там лишається ≥44. Якщо складуть нові посилання у футері, перевіряти 2.5.8.
 - Помилка не передається лише кольором: іконка й прихований префікс «Помилка:».
 - Декоративні елементи (форми, смуги переходу, плями, відблиски) `aria-hidden`, `pointer-events: none`.
 - Навігація: `aria-label`, `aria-expanded`, `aria-controls`, `aria-current`, Escape.
@@ -404,12 +408,18 @@
 | Підйом, тіні кнопки | `--glass-duration` 240 мс, `--glass-ease` `cubic-bezier(0.22, 1, 0.36, 1)` |
 | Прохід світла | `--glass-sheen-duration` 900 мс; pearl: `--glass-pearl-sheen-duration` 1100 мс |
 | Спінер | `--glass-spin-duration` 800 мс |
-| Перелив навігації | 16 с (основа), 9 с і 13 с (смуги) |
-| Повільний перелив панелі «Співпраця» | 24 с і 32 с (`.pearl-sheen-a/b`, keyframes навігації), 8.3 |
-| Паріння форм | 5,5–7,5 с, амплітуда 6–10 px (також у «Новий напрям» і «Навчання» на /about, 8.4) |
+| Перелив навігації | `--pearl-shimmer-duration` 16 с (основа), `-a` 9 с і `-b` 13 с (смуги) |
+| Повільний перелив панелей | `--pearl-sheen-duration-a` 24 с і `-b` 32 с (`.pearl-sheen-a/b`, keyframes навігації), 8.3 |
+| Паріння форм | 5,5–7,5 с, амплітуда 6–10 px (також у «Новий напрям» і «Навчання» на /about, 8.4; у `FloatingShapes` «Про мене», «Процес роботи», 8.5, 8.6, 6.4) |
+| `ServiceCard` | паріння іконки 7 с, обмін площин ≈0,9 с, діагональний відблиск 1,2 с (6.3) |
+| `PresentationFolder` | відкриття 0,7 с (крива оригіналу), перелив 24 і 20 с, FLIP-розгортання у вікно (6.2) |
+| `ProcessRoute` | літачок за прокручуванням із плавним наздоганянням, без таймера (6.4) |
+| `SiteFooter`, `.footer-social` | перелив 24 і 32 с, підйом іконок 2 px, прохід світла (6.5) |
+| `ContactModal` | без анімації вікна, лише затемнення `.glass-dialog::backdrop` (6.1) |
 | `/contact` (конверт, лист, марки) | `--envelope-*`, `--letter-*`, `--stamp-*` (`docs/tokens.md` 8) |
 
 Правила: рух повільний, тепла гама з палітри, без різких переходів; звук лише після дії людини; стан зрозумілий без руху. При `prefers-reduced-motion: reduce` зупиняються перелив навігації, паріння, прохід світла, підйом, нахил, звук, спінер (статичне кільце); переходи кольору лишаються без анімації.
+
 
 ## 14. Що ще не погоджено
 
@@ -422,3 +432,24 @@
 5. `WorkCard` у стилі Warm Pearl Glass (інтерактивні папки проєктів погоджено, 6.2; історія в `docs/design-decisions.md` 9).
 6. Мобільна й планшетна шкала для типографіки, окрім H1–H3.
 7. Відтінки станів `Button` (hover, pressed) і остаточні `card-*`.
+8. Прототип `ProjectFolder` (`src/components/ProjectFolder/`, класи `.project-folder-*` у кінці `globals.css`, історії `Components/ProjectFolder` і `Prototypes/Featured Projects`): оригінальна папка з чернетки з посиланням на Behance, **замінена затвердженою `PresentationFolder`** (6.2). За рішенням авторки (2026-12-06) лишається як історія; на сайті не використовується, до системи не входить.
+9. Розділи дизайн-системи для **SMM** (дизайн для соцмереж) і **презентацій**: у системі їх немає. У коді лише послуги «Дизайн для соцмереж» і «Дизайн презентацій» (`servicesData.ts`, 6.3), а «презентація» в коді означає модальну мініпрезентацію проєкту (6.2). Шаблонів, форматів, сіток чи правил палітри для цих напрямів не затверджено; нічого не вигадувати. За рішенням авторки (2026-12-06) це **окремий майбутній етап розвитку дизайн-системи**; розділи не створюються, доки авторка не запустить цей етап.
+
+## 15. Журнал аудиту 2026-12-06
+
+Перевірено токени (`globals.css` ↔ `docs/tokens.md`: усі змінні `@theme` задокументовані), компоненти, історії Storybook і документацію; `lint`, `tsc`, `build` без помилок. Відхилення документації від реалізації виправлено в документації (реалізація незмінна). Те, що потребує змін коду чи вигляду, лише зафіксовано:
+
+| № | Знахідка | Статус |
+|---|---|---|
+| 1 | Два паралельні набори токенів розмірів тексту (`text-*` і `text-pearl-*`) з однаковими значеннями | **вирішено 2026-12-06:** об'єднано в `text-*`, `text-pearl-*` прибрано, вигляд не змінено |
+| 2 | `.envelope-front-edge` використовує `filter: drop-shadow` усередині 3D-сцени конверта | **погоджений виняток** (2.3) |
+| 3 | `PresentationFolder.css` містить сирі HEX і `rgba` (оригінальне скло, три експериментальні відтінки папок) | задокументовано як експериментальне (`docs/tokens.md`, 10.11); токенізація лише за погодженням |
+| 4 | Прототип `ProjectFolder`: ≈195 рядків `.project-folder-*` у `globals.css` і `src/stories/original-folder.css` дублюють `PresentationFolder` | **рішення авторки:** лишається як історія, не видаляти й не використовувати на сайті |
+| 5 | Токени тривалості переливу (12 / 14 с) не збігалися з фактичними циклами | **вирішено 2026-12-06:** `--pearl-shimmer-duration` 16 с, `-a` 9 с, `-b` 13 с, `--pearl-sheen-duration-a` 24 с, `-b` 32 с; анімації використовують токени, швидкість і характер не змінено |
+| 6 | Прототипи Storybook як історія пошуку: `About Intro Variants` (A, C), `About Collaboration Variants` (B), `About Creativity Variants`, `Services Variants` (A–C), `Warm Pearl Hero`, `Featured Projects` | позначено «ЗАСТАРІЛИЙ ПРОТОТИП» в описі історій, нічого не видалено |
+| 7 | SMM і презентації не мають розділів системи | **майбутній етап** (розділ 14, п. 9); зараз не створюються |
+| 8 | Цілі натискання у футері 40 і 28 px при правилі ≥44 | **погоджений виняток** за WCAG 2.2 AA, 2.5.8 (розділ 12) |
+
+Виміряно на працюючому сайті (375, 768, 1024, 1440; `/`, `/about`, `/contact`): горизонтальної прокрутки немає, усі зображення мають `alt`, безіменних посилань і кнопок немає.
+
+Карта Storybook: `Foundations/*` (огляд), `Components/*` (усі компоненти, крім секцій), `Sections/*` (`Featured Projects`, `Featured Projects: презентації`, `Home About`, `Home About + Contacts`), `Prototypes/*` (історія пошуку; актуальні лише `About Text Sections`, `Contact Channels`, `About Creativity Refined`).

@@ -5,6 +5,8 @@ import icon from "@/assets/about-icon.webp";
 import embroidery from "@/assets/about-embroidery.webp";
 
 const docs = `
+> **ЗАСТАРІЛИЙ ПРОТОТИП (аудит 2026-12-06).** Замінено затвердженою композицією \`Prototypes/About Creativity Refined\` (8.2, \`AboutCreativity.tsx\`). Збережено як історія пошуку, нічого не видалено.
+
 Три варіанти художнього оформлення секції **/about → «Творчість — частина мого життя»** (\`AboutCreativity\`). Лише прототипи в Storybook: живий сайт не змінено, нічого не закомічено й не запушено.
 
 Розкладка, тексти, фото (3:4, \`max-w-work\` на 375, дві колонки від 768, 2 + 3 колонки від 1024), типографіка й відступи **ті самі, що в \`AboutCreativity\`**. Змінюється лише поверхня секції й оформлення карток фото. Лише токени Warm Pearl Glass (\`bg-pearl-light\`, \`shadow-pearl-panel\`, \`shadow-glass-card\`, \`glass-card\`, \`glass-shape-*\`, \`glass-edge\`, \`brand-*\`). Плоских бежевих чи сірих поверхонь немає (\`bg-surface\` не використовується). Жодна декоративна форма не лежить над фото: усі шари або позаду панелі, або по краях за її межами.
@@ -209,7 +211,7 @@ const mobH = 1570;
 function Col({ label, slug }: { label: string; slug: string }): ReactNode {
   return (
     <div className="flex flex-col gap-4">
-      <p className="font-pearl text-pearl-card-title text-brand-milk">{label}</p>
+      <p className="font-pearl text-card-title text-brand-milk">{label}</p>
       <div style={{ width: deskW * scale, height: deskH * scale }} className="overflow-hidden">
         <iframe
           title={`${label} 1440`}

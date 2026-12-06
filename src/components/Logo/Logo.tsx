@@ -8,10 +8,10 @@ export function Logo({ href = "#top" }: { href?: string }) {
       href={href}
       className="group flex w-fit flex-col gap-1 rounded-control focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
     >
-      <span className="font-pearl text-pearl-card-title text-brand-chocolate group-hover:underline md:text-pearl-greeting">
+      <span className="font-pearl text-card-title text-brand-chocolate group-hover:underline md:text-greeting">
         Наталія Рашевська
       </span>
-      <span className="font-pearl text-pearl-logo-caption text-brand-chocolate">
+      <span className="font-pearl text-logo-caption text-brand-chocolate">
         UX/UI Designer
       </span>
     </a>

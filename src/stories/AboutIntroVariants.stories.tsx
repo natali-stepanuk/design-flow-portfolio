@@ -4,6 +4,8 @@ import Image from "next/image";
 import intro from "@/assets/about-intro.webp";
 
 const docs = `
+> **ЗАСТАРІЛИЙ ПРОТОТИП (аудит 2026-12-06).** Затверджено й реалізовано варіант B (\`AboutIntro.tsx\`, \`docs/design-system.md\`, 8.1); варіанти A і C відхилені. Збережено як історія пошуку, нічого не видалено.
+
 Три варіанти художнього оформлення першої секції **/about** «Давайте познайомимося ближче». Лише прототипи в Storybook: живий сайт не змінено, нічого не закомічено.
 
 Розкладка, тексти, фото (3:4, ширини 240 / 260 / 280 / 340), типографіка й відступи **ті самі, що в \`AboutIntro\`**. Змінюється лише декор за фото й навколо нього. Лише токени Warm Pearl Glass: скляні форми \`.glass-shape*\` (rose, terracotta, milk, powder), теплі розмиті плями \`brand-powder\` / \`brand-champagne\`, паріння \`.glass-float\` (вимикається з \`prefers-reduced-motion\`). Усі декоративні шари \`aria-hidden\`, \`pointer-events: none\`; обличчя й текст не перекриті (форми лежать за фото або в нижніх кутах поза обличчям).
@@ -93,16 +95,16 @@ function Intro({ variant }: { variant: "A" | "B" | "C" }) {
             <div className="flex w-full flex-col gap-4 md:flex-1 lg:gap-subtitle-lg xl:gap-6">
               <h1
                 id={`intro-${variant}`}
-                className="font-pearl text-pearl-h1 text-brand-chocolate md:text-pearl-h1-md lg:text-pearl-h1-lg xl:text-pearl-h1-xl"
+                className="font-pearl text-h1 text-brand-chocolate md:text-h1-md lg:text-h1-lg xl:text-h1-xl"
               >
                 Давайте познайомимося ближче
               </h1>
               <div className="flex flex-col gap-4">
-                <p className="font-pearl text-pearl-lead text-brand-chestnut">
+                <p className="font-pearl text-lead text-brand-chestnut">
                   Мене звати Наталія, я UX/UI дизайнерка. Люблю поєднувати творчість,
                   естетику та логіку, створюючи зручні й зрозумілі цифрові продукти.
                 </p>
-                <p className="font-pearl text-pearl-lead text-brand-chestnut">
+                <p className="font-pearl text-lead text-brand-chestnut">
                   Мені важливо не просто зробити красиво, а зрозуміти потреби людей і
                   завдання бізнесу. Вірю, що хороший дизайн починається з уміння
                   слухати, спостерігати та ставити правильні запитання.
@@ -147,7 +149,7 @@ const base = "iframe.html?viewMode=story&id=prototypes-about-intro-variants--";
 function Row({ label, slug }: { label: string; slug: string }): ReactNode {
   return (
     <div className="flex flex-col gap-3">
-      <p className="font-pearl text-pearl-card-title text-brand-milk">{label}</p>
+      <p className="font-pearl text-card-title text-brand-milk">{label}</p>
       <div className="flex items-start gap-8">
         <iframe title={`${label} 1440`} src={`${base}${slug}-desktop-1440`} width={1440} height={620} className="shrink-0 border-0 bg-canvas" />
         <iframe title={`${label} 375`} src={`${base}${slug}-mobile-375`} width={375} height={900} className="shrink-0 border-0 bg-canvas" />

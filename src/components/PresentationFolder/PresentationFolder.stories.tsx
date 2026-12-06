@@ -25,7 +25,7 @@ const docs = `
 
 **Доступність.** Нативний \`<dialog>\` + \`showModal()\`: фокус лишається у вікні, фон недоступний, вікно має назву й опис. Фокус потрапляє на хрестик і повертається на папку. Неактивні слайди недоступні скрінрідеру й клавіатурі (\`inert\`), зміна слайда оголошується. Усі цілі ≥44 px, фокус \`focus-ring\`. \`prefers-reduced-motion\`: без руху й переходів.
 
-**Токени.** \`brand-*\`, \`glass-*\`, \`bg-pearl-light\`, \`bg-terracotta-glass\`, \`shadow-pearl-panel\`, \`shadow-glass-card\`, \`text-pearl-*\`, \`focus-ring\`. Стилі в \`PresentationFolder.css\`.
+**Токени.** \`brand-*\`, \`glass-*\`, \`bg-pearl-light\`, \`bg-terracotta-glass\`, \`shadow-pearl-panel\`, \`shadow-glass-card\`, \`text-*\`, \`focus-ring\`. Стилі в \`PresentationFolder.css\`.
 `;
 
 const meta = {

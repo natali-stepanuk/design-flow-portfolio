@@ -20,9 +20,9 @@ export const footerNav: SiteFooterNavItem[] = [
 const focus =
   "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
 
-const textLink = `inline-flex w-fit items-center rounded-control py-2 font-pearl text-pearl-menu text-brand-chestnut hover:text-brand-chocolate hover:underline hover:underline-offset-4 ${focus}`;
+const textLink = `inline-flex w-fit items-center rounded-control py-2 font-pearl text-menu text-brand-chestnut hover:text-brand-chocolate hover:underline hover:underline-offset-4 ${focus}`;
 
-const columnTitle = "font-pearl text-pearl-card-title text-brand-chocolate";
+const columnTitle = "font-pearl text-card-title text-brand-chocolate";
 
 /**
  * Спільний футер сайту в стилі Warm Pearl Glass: одна світла перламутрова панель з тонкою
@@ -49,13 +49,13 @@ export function SiteFooter({ year = 2026 }: { year?: number }) {
             <div className="flex flex-col gap-1">
               <Link
                 href="/"
-                className={`w-fit rounded-control font-pearl text-pearl-greeting text-brand-chocolate hover:underline hover:underline-offset-4 ${focus}`}
+                className={`w-fit rounded-control font-pearl text-greeting text-brand-chocolate hover:underline hover:underline-offset-4 ${focus}`}
               >
                 Наталія Рашевська
               </Link>
-              <p className="font-pearl text-pearl-card-caption text-brand-chocolate">UX/UI Designer</p>
+              <p className="font-pearl text-card-caption text-brand-chocolate">UX/UI Designer</p>
             </div>
-            <p className="max-w-contact font-pearl text-pearl-menu font-normal md:max-w-none text-brand-chestnut">
+            <p className="max-w-contact font-pearl text-menu font-normal md:max-w-none text-brand-chestnut">
               Створюю дизайн, що поєднує естетику, зручність та потреби бізнесу
             </p>
           </div>
@@ -81,13 +81,13 @@ export function SiteFooter({ year = 2026 }: { year?: number }) {
             </h2>
             <ul className="flex flex-col">
               <li className="flex flex-col">
-                <span className="font-pearl text-pearl-card-caption text-brand-chestnut">Телефон</span>
+                <span className="font-pearl text-card-caption text-brand-chestnut">Телефон</span>
                 <a href={PHONE_HREF} className={textLink}>
                   {PHONE_DISPLAY}
                 </a>
               </li>
               <li className="flex flex-col">
-                <span className="font-pearl text-pearl-card-caption text-brand-chestnut">Email</span>
+                <span className="font-pearl text-card-caption text-brand-chestnut">Email</span>
                 <a href={`mailto:${EMAIL}`} className={`${textLink} break-all`}>
                   {EMAIL}
                 </a>
@@ -98,7 +98,7 @@ export function SiteFooter({ year = 2026 }: { year?: number }) {
         </div>
 
         <div className="mt-4 border-t border-brand-champagne pt-3 md:mt-6">
-          <p className="font-pearl text-pearl-card-caption text-brand-chestnut">
+          <p className="font-pearl text-card-caption text-brand-chestnut">
             © {year} Наталія Рашевська. Усі права захищено
           </p>
         </div>

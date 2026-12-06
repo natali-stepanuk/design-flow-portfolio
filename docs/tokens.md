@@ -45,7 +45,7 @@
 
 ## 2. Типографіка
 
-Шрифт: **Golos Text** на всьому сайті (з 2026-12-04; раніше Manrope і Inter). Колонки «Шрифт» нижче історичні. Трекінг скрізь 0 (Figma, не задано).
+Шрифт: **Golos Text** на всьому сайті (з 2026-12-04; раніше Manrope і Inter). Колонки «Шрифт» нижче історичні; жирність H2 у реалізації 600 (рядки H2 нижче історичні, 700), поточні значення в 10.6. Трекінг скрізь 0 (Figma, не задано).
 
 | Стиль | Шрифт | Розмір / вага | Висота рядка | Джерело |
 |---|---|---|---|---|
@@ -337,13 +337,13 @@
 - Текст ставити тільки на поверхні з таблиці 10.4 зі статусом ✅.
 - Один насичений акцент (`terracotta-glass` або `deep-luxury`) на екран.
 - `prefers-reduced-motion`: без підйому, притиснення, проходу відблиску; спінер статичний.
-- `filter: drop-shadow` не використовувати, лише `box-shadow`.
+- `filter: drop-shadow` не використовувати, лише `box-shadow`; погоджені винятки: SVG-трикутник `FloatingShapes`, марки в лотку й «привид» (`.stamp-pick`, `.stamp-ghost`), передня кромка інтерактивного конверта `.envelope-front-edge` (`docs/design-system.md`, 2.3).
 
 ### 10.6 Типографіка Warm Pearl Glass (Golos Text, застосовано)
 
 Шрифт **Golos Text** (`next/font/google`, subsets `latin` і `cyrillic`, змінний 400–900), змінна `--font-golos`, токен `--font-pearl` (`font-pearl`). Підключений у `layout.tsx` і в Storybook; Inter і Manrope з проєкту прибрано. **Розміри й висоти рядка ті самі, що в наявних `--text-*`**; змінено лише шрифт і жирність. Наявні `--font-*` і `--text-*` не змінені.
 
-| Роль | Токени (класи `text-pearl-*`) | Жирність | Розмір / висота рядка |
+| Роль | Токени (класи `text-*`) | Жирність | Розмір / висота рядка |
 |---|---|---|---|
 | H1 | `h1`, `h1-md`, `h1-lg`, `h1-xl` | 700 | 28/34, 32/38, 36/43, 40/48 |
 | H2 | `h2`, `h2-md`, `h2-lg`, `h2-xl` | 600 | 24/29, 28/34, 30/36, 32/38 |
@@ -355,7 +355,7 @@
 | Назва картки | `card-title` | 600 | 18/28 |
 | Вітання | `greeting` | 600 | 20/28 |
 
-Нотатки для погодження: у ТЗ не названі «назва картки» і «вітання», тому лишив їм 600, як було. Використання: `font-pearl text-pearl-h1 md:text-pearl-h1-md lg:text-pearl-h1-lg xl:text-pearl-h1-xl`.
+Нотатки: у ТЗ не названі «назва картки» і «вітання», тому лишив їм 600, як було. Використання: `font-pearl text-h1 md:text-h1-md lg:text-h1-lg xl:text-h1-xl`. Окремих `text-*` більше немає: з 2026-12-06 єдиний набір `text-*` (значення, висота рядка й жирність не змінилися).
 
 **Перевірка завантаження (Storybook, 2026-12-04).** `document.fonts`: підмножини Golos Text `cyrillic` і `latin` мають статус `loaded`, діапазон ваги 400–900; `document.fonts.check('600 16px "Golos Text"')` = `true`; обчислено: основний текст 18 px / 400, H1 700, кнопка 600, `font-family` «Golos Text». Українські літери `ґ є і ї` відображаються шрифтом.
 
@@ -367,7 +367,7 @@
 |---|---|---|
 | Основна кнопка, виразний відблиск | `GlassButton shape="pill" pearl`, `glass-sheen-pearl`, `shadow-glass-primary-pearl-hover`, `--glass-pearl-sheen-duration` | повністю закруглена (`rounded-pill`, 9999 px); при hover смуга світла (powder 18 % по краях, milk 12 % у ядрі) проходить 1,1 с, градієнт перетікає, сяйво powder; milk на кнопці ≥4,7:1 під відблиском |
 | Паріння скляних плашок | `.glass-float`, `.glass-float-1…4` | як у першій чернетці (`translateY` 0 → −8 px, 6 с, ease-in-out), але кожна плашка окремо: амплітуда 8 / 10 / 6 / 9 px, цикл 6 / 7,5 / 5,5 / 6,8 с, фаза (від'ємна затримка) −1 / −3,5 / −2,2 / −5 с, невеликий зсув по X ±2–3 px |
-| Перелив пілюлі | `.pearl-shimmer`, `pearl-shimmer-a`, `pearl-shimmer-b`, `--pearl-shimmer-duration` (12 с), `--pearl-shimmer-duration-b` (14 с), `shadow-pearl-nav` | два шари світла (смуга milk → champagne → powder → terracotta 14 % і м'який відблиск milk) рухаються з різною швидкістю, тому виходить гра світла, а не зсув одного градієнта; тінь м'якша за `shadow-pearl-panel`; chocolate на пілюлі ≥6,9:1, підпис «UX/UI Designer» тепер `brand-chocolate` (`chestnut` під шаром давав 3,88:1) |
+| Перелив пілюлі | `.pearl-shimmer`, `pearl-shimmer-a`, `pearl-shimmer-b`, `--pearl-shimmer-duration` (16 с, основа), `--pearl-shimmer-duration-a` (9 с), `--pearl-shimmer-duration-b` (13 с), `--pearl-sheen-duration-a` (24 с), `--pearl-sheen-duration-b` (32 с), `shadow-pearl-nav` | два шари світла (смуга milk → champagne → powder → terracotta 14 % і м'який відблиск milk) рухаються з різною швидкістю, тому виходить гра світла, а не зсув одного градієнта; тінь м'якша за `shadow-pearl-panel`; chocolate на пілюлі ≥6,9:1, підпис «UX/UI Designer» тепер `brand-chocolate` (`chestnut` під шаром давав 3,88:1) |
 | Повільний перелив панелі (погоджено 2026-12-05) | `.pearl-sheen-layer`, `.pearl-sheen-a`, `.pearl-sheen-b` | окремий варіант переливу навігації для великої панелі: ті самі keyframes `pearl-sweep-a` і `pearl-sweep-b`, але смуги лише milk 40–45 % і champagne 25–30 % (без terracotta і powder), цикли 24 с і 32 с (у навігації 9 с і 13 с). Шари `aria-hidden`, `pointer-events: none`, лежать у панелі з `overflow-hidden rounded-card` під текстом; світлі смуги лише підвищують контраст chocolate і chestnut (≥7:1 лишається). Використано в `AboutCollaboration` |
 
 `prefers-reduced-motion`: паріння й перелив зупиняються (шар світла лишається нерухомим), відблиск і перелив кнопки при hover вимкнені. Для `.pearl-sheen-*` смуги нерухомі (`translateX` 110 % і 260 %).
@@ -392,9 +392,9 @@
 
 - `bg-contact-panel` (верхня, конверт) і `bg-contact-form` (нижня, форма): однакові `rounded-card`, контур `glass-edge`, градієнт 135° milk → champagne → powder (верхня насиченіша, з terracotta 22 % у куті; нижня світліша, milk → cream → champagne), тінь clay 32–40 % з внутрішнім світлим контуром (`shadow-contact-panel`, `shadow-contact-form`).
 - Погоджені композиції геометрії (Hero, «Знайомство» 8.1, «Творчість» 8.2 у `docs/design-system.md`) не використовують компонент `FloatingShapes` напряму. «Творчість» має власні скляні форми з парінням `glass-float`.
-- `FloatingShapes` (`src/components/FloatingShapes/`; **у секціях сторінок поки не використовується**, підключатимемо окремо до кожної секції): круг, закруглений квадрат, трикутник із м'якими кутами, арка; тони `rose`, `terracotta`, `milk`, `powder` (`.glass-shape-*`), паріння `glass-float-1…4`. Правила в історії `Components/FloatingShapes`: `aria-hidden`, `pointer-events: none`, батьківська секція `relative isolate`, 2–3 форми на велику секцію, на вузькому екрані менше й менші, без накладання на текст, поля, кнопки, фото й конверт, `prefers-reduced-motion` зупиняє паріння.
+- `FloatingShapes` (`src/components/FloatingShapes/`; використано в «Процес роботи», «Про мене» і спільному фоні «Про мене» + «Контакти» на головній; на `/about` власні композиції зі скляних форм; в інших секціях лише за погодженням): круг, закруглений квадрат, трикутник із м'якими кутами, арка; тони `rose`, `terracotta`, `milk`, `powder` (`.glass-shape-*`), паріння `glass-float-1…4`. Правила в історії `Components/FloatingShapes`: `aria-hidden`, `pointer-events: none`, батьківська секція `relative isolate`, 2–3 форми на велику секцію, на вузькому екрані менше й менші, без накладання на текст, поля, кнопки, фото й конверт, `prefers-reduced-motion` зупиняє паріння.
 
-Уточнення за реалізацією (коміт `6f510e2`): змінні `--pearl-shimmer-duration` (12 с) і `--pearl-shimmer-duration-b` (14 с) оголошені, але фактичні цикли в `.pearl-shimmer*` — 16 с (основа, alternate), 9 с і 13 с (смуги). Правила композиції геометрії, кнопок, навігації й фото: `docs/design-system.md`, розділи 4–9.
+Уточнення за реалізацією (перевірено 2026-12-06): змінні тривалості переливу з 2026-12-06 збігаються з фактичними циклами й використовуються в анімаціях: `--pearl-shimmer-duration` 16 с (основа, alternate), `-a` 9 с, `-b` 13 с (смуги), `--pearl-sheen-duration-a` 24 с, `-b` 32 с (панелі). Правила композиції геометрії, кнопок, навігації й фото: `docs/design-system.md`, розділи 4–9.
 
 ### 10.10 InfoTag, іконки, логотипи, секції /about (погоджено 2026-12-05)
 
@@ -402,7 +402,7 @@
 
 ### 10.11 Папки проєктів (PresentationFolder, погоджено 2026-12-05)
 
-Глобальних токенів не додано. Три відтінки папок **експериментальні** й лежать лише в `src/components/PresentationFolder/PresentationFolder.css` (`--folder`): Alerio `#EBC9BB` (`.pfolder`), Real Estate `#D6DED2` (`.pfolder-sage`), Prestige Time `#E7D9C3` (`.pfolder-gold`). Похідні (`--folder-light`, `--folder-dark`, `--mock`) обчислюються `color-mix` від них і від `brand-milk`. Скло кришки зберігає значення оригінальної чернетки (rgba білого); тіні тепла гама `rgba(120, 80, 55)`. Модальне вікно користується наявними токенами (`bg-pearl-light`, `glass-*`, `shadow-pearl-panel`, `shadow-glass-card`, `text-pearl-*`, `focus-ring`). Переливи й keyframes (`pearl-flow`, `pearl-sweep-a`) узято з навігації. Перенесення відтінків у `@theme` потребує окремого погодження.
+Глобальних токенів не додано. Три відтінки папок **експериментальні** й лежать лише в `src/components/PresentationFolder/PresentationFolder.css` (`--folder`): Alerio `#EBC9BB` (`.pfolder`), Real Estate `#D6DED2` (`.pfolder-sage`), Prestige Time `#E7D9C3` (`.pfolder-gold`). Похідні (`--folder-light`, `--folder-dark`, `--mock`) обчислюються `color-mix` від них і від `brand-milk`. Скло кришки зберігає значення оригінальної чернетки (rgba білого); тіні тепла гама `rgba(120, 80, 55)`. Модальне вікно користується наявними токенами (`bg-pearl-light`, `glass-*`, `shadow-pearl-panel`, `shadow-glass-card`, `text-*`, `focus-ring`). Переливи й keyframes (`pearl-flow`, `pearl-sweep-a`) узято з навігації. Перенесення відтінків у `@theme` потребує окремого погодження.
 
 ### 10.12 Картки послуг (ServiceCard, погоджено 2026-12-05)
 
@@ -411,3 +411,7 @@
 ### 10.13 Футер (SiteFooter, погоджено 2026-12-06)
 
 Нових токенів немає. Панель: `bg-glass-fill`, `bg-pearl-light` (50 %), `glass-edge`, `shadow-pearl-panel`, `.pearl-sheen-*`; іконки соцмереж `.footer-social` (у `SiteFooter.css`) беруть `glass-fill`, `glass-edge`, `--glass-blur`, `--glass-duration`, `--glass-ease`, `--glass-sheen-duration`, `glass-sheen-card`. Контраст: Chestnut ≥5,8:1, Chocolate ≥10,4:1 (`docs/design-system.md`, 6.5).
+
+### 10.14 Прототип ProjectFolder (не погоджено, не на сайті)
+
+`.project-folder-*` у кінці `globals.css` (≈195 рядків) і `src/stories/original-folder.css`: оригінальна папка з чернетки у кольорах `brand-*` через `color-mix`. Містить значення поза кроками відступів (радіуси 14, 16, 20, 24 px, відступи 22, 18, 150, 380 px, `font-size` 14/22 px, `outline 3px`), успадковані з оригіналу. Замінено затвердженою `PresentationFolder` (10.11); у систему не входить, за рішенням авторки (2026-12-06) лишається як історія, на сайті не використовується (`docs/design-system.md`, розділи 14–15).

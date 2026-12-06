@@ -5,6 +5,8 @@ import icon from "@/assets/about-icon.webp";
 import embroidery from "@/assets/about-embroidery.webp";
 
 const docs = `
+> **Актуально:** затверджена композиція, реалізована в \`AboutCreativity.tsx\` (\`docs/design-system.md\`, 8.2).
+
 **Остаточно погоджена композиція й анімація** секції **/about → «Творчість — частина мого життя»** (2026-12-05), застосована в \`AboutCreativity\`; правила й розміри зафіксовані в \`docs/design-system.md\`, 8.2. Попередні ітерації (варіанти A, B, C) лишаються в історії \`Prototypes/About Creativity Variants\`.
 
 - **Основна панель** \`bg-pearl-light\` із кромкою \`glass-edge\`, легкою тінню \`shadow-contact-form\` і приглушеним градієнтом (milk 15 %), нерухома.

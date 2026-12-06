@@ -24,8 +24,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const h2 = "font-pearl text-pearl-h3 text-brand-chocolate lg:text-pearl-h3-lg";
-const cap = "font-pearl text-pearl-card-caption text-brand-chestnut";
+const h2 = "font-pearl text-h3 text-brand-chocolate lg:text-h3-lg";
+const cap = "font-pearl text-card-caption text-brand-chestnut";
 const wrap = "flex flex-col gap-12 bg-canvas p-8 font-pearl text-brand-chocolate";
 
 const brand = [
@@ -93,7 +93,7 @@ export const ColorsAndSurfaces: Story = {
             ["terracotta-glass + glass-scrim", "bg-terracotta-glass", "text-brand-milk"],
             ["deep-luxury", "bg-deep-luxury", "text-brand-milk"],
           ].map(([name, cls, text]) => (
-            <div key={name} className={`${cls} ${text} flex h-28 items-end rounded-card p-4 text-pearl-card-caption`}>
+            <div key={name} className={`${cls} ${text} flex h-28 items-end rounded-card p-4 text-card-caption`}>
               {name}
             </div>
           ))}
@@ -103,14 +103,14 @@ export const ColorsAndSurfaces: Story = {
         <h2 className={h2}>Прозорість, контури, скло</h2>
         <div className="grid gap-4 rounded-card bg-rose-champagne p-6 md:grid-cols-4">
           {glass.map(([name, cls]) => (
-            <div key={name} className={`${cls} rounded-control border border-glass-edge p-4 text-pearl-card-caption text-brand-chocolate`}>
+            <div key={name} className={`${cls} rounded-control border border-glass-edge p-4 text-card-caption text-brand-chocolate`}>
               {name}
             </div>
           ))}
         </div>
         <div className="grid gap-6 md:grid-cols-4">
           {["shadow-glass-primary", "shadow-glass-secondary", "shadow-pearl-panel", "shadow-glass-card"].map((s) => (
-            <div key={s} className={`${s} rounded-card bg-brand-milk p-4 text-pearl-card-caption`}>
+            <div key={s} className={`${s} rounded-card bg-brand-milk p-4 text-card-caption`}>
               {s}
             </div>
           ))}
@@ -126,33 +126,33 @@ export const TypographyAndColors: Story = {
     <div className={wrap}>
       <section className="flex flex-col gap-4 rounded-card border border-line p-6">
         <div>
-          <p className="font-pearl text-pearl-h1 md:text-pearl-h1-md lg:text-pearl-h1-lg xl:text-pearl-h1-xl">
+          <p className="font-pearl text-h1 md:text-h1-md lg:text-h1-lg xl:text-h1-xl">
             Створюю зручні <span className="text-brand-clay">цифрові продукти</span> для людей і бізнесу
           </p>
           <p className={cap}>H1 · 700 · 28/34, 32/38, 36/43, 40/48 · chocolate; акцентні слова Clay (великий текст)</p>
         </div>
         <div>
-          <p className="font-pearl text-pearl-h2 md:text-pearl-h2-md lg:text-pearl-h2-lg xl:text-pearl-h2-xl">Заголовок секції</p>
+          <p className="font-pearl text-h2 md:text-h2-md lg:text-h2-lg xl:text-h2-xl">Заголовок секції</p>
           <p className={cap}>H2 · 600 · 24/29, 28/34, 30/36, 32/38 · chocolate</p>
         </div>
         <div>
-          <p className="font-pearl text-pearl-h3 lg:text-pearl-h3-lg">Підзаголовок</p>
+          <p className="font-pearl text-h3 lg:text-h3-lg">Підзаголовок</p>
           <p className={cap}>H3 · 600 · 20/24, від 1024 24/29 · chocolate</p>
         </div>
         <div>
-          <p className="font-pearl text-pearl-lead text-brand-chestnut">Основний текст: UX/UI-дизайнерка, що веде продукт від дослідження до готового інтерфейсу.</p>
+          <p className="font-pearl text-lead text-brand-chestnut">Основний текст: UX/UI-дизайнерка, що веде продукт від дослідження до готового інтерфейсу.</p>
           <p className={cap}>lead · 400 · 18/28 · chestnut</p>
         </div>
         <div>
-          <p className="font-pearl text-pearl-card-caption text-brand-chestnut">Допоміжний текст і підказки під полем.</p>
+          <p className="font-pearl text-card-caption text-brand-chestnut">Допоміжний текст і підказки під полем.</p>
           <p className={cap}>card-caption · 400 · 14/20 · chestnut</p>
         </div>
         <div>
-          <p className="font-pearl text-pearl-menu">Про мене · Проєкти · Контакти</p>
+          <p className="font-pearl text-menu">Про мене · Проєкти · Контакти</p>
           <p className={cap}>menu · 500 · 16/24 · chocolate</p>
         </div>
         <div>
-          <p className="font-pearl text-pearl-button">Обговорити проєкт</p>
+          <p className="font-pearl text-button">Обговорити проєкт</p>
           <p className={cap}>button · 600 · 16/24</p>
         </div>
       </section>
@@ -194,20 +194,20 @@ export const ControlsAndPanels: Story = {
         <h2 className={h2}>Панелі й картки</h2>
         <div className="grid gap-6 md:grid-cols-2">
           <PearlPanel variant="pearl">
-            <p className="text-pearl-card-title">Pearl Light</p>
-            <p className="text-pearl-card-caption">Світла панель, текст chocolate.</p>
+            <p className="text-card-title">Pearl Light</p>
+            <p className="text-card-caption">Світла панель, текст chocolate.</p>
           </PearlPanel>
           <PearlPanel variant="deep">
-            <p className="text-pearl-card-title">Deep Luxury</p>
-            <p className="text-pearl-card-caption">Глибока панель, текст milk.</p>
+            <p className="text-card-title">Deep Luxury</p>
+            <p className="text-card-caption">Глибока панель, текст milk.</p>
           </PearlPanel>
           <div className="rounded-card border border-glass-edge bg-contact-panel p-6 shadow-contact-panel">
-            <p className="text-pearl-card-title">bg-contact-panel</p>
-            <p className="text-pearl-card-caption text-brand-chestnut">Верхня плашка /contact, насиченіша.</p>
+            <p className="text-card-title">bg-contact-panel</p>
+            <p className="text-card-caption text-brand-chestnut">Верхня плашка /contact, насиченіша.</p>
           </div>
           <div className="rounded-card border border-glass-edge bg-contact-form p-6 shadow-contact-form">
-            <p className="text-pearl-card-title">bg-contact-form</p>
-            <p className="text-pearl-card-caption text-brand-chestnut">Нижня плашка /contact, спокійніша.</p>
+            <p className="text-card-title">bg-contact-form</p>
+            <p className="text-card-caption text-brand-chestnut">Нижня плашка /contact, спокійніша.</p>
           </div>
         </div>
         <div className="grid gap-6 rounded-card bg-pearl-light p-6 md:grid-cols-2">
@@ -299,8 +299,8 @@ export const GeometryAndComposition: Story = {
               { kind: "circle", tone: "milk", size: "sm", className: "left-full top-48 ml-32", showFrom: "lg" },
             ]}
           />
-          <p className="font-pearl text-pearl-h2 text-brand-chocolate">Форми в порожньому полі</p>
-          <p className="font-pearl text-pearl-lead text-brand-chestnut">
+          <p className="font-pearl text-h2 text-brand-chocolate">Форми в порожньому полі</p>
+          <p className="font-pearl text-lead text-brand-chestnut">
             Від 1024 px форми стоять праворуч від вузького тексту й не перекривають його. Застосування в секціях потребує окремого погодження.
           </p>
         </section>

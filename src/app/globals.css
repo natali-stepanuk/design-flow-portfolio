@@ -1007,81 +1007,12 @@
 
 /*
   ---------- Warm Pearl Glass: типографіка (Golos Text) ----------
-  Розміри й висоти рядка ті самі, що в наявних токенах `--text-*`; змінено лише шрифт і жирність:
-  H1 700; H2, H3 600; основний і допоміжний текст 400; навігація 500; кнопки 600.
-  Наявні `--font-*` і `--text-*` не змінені, сторінки лишаються на Inter/Manrope.
+  Єдиний набір розмірів тексту `--text-*` лежить у блоці `@theme` вище (колишні `--text-pearl-*` об'єднано з ним
+  2026-12-06, значення не змінено). Тут лише шрифт `--font-pearl` (Golos Text).
+  Жирність: H1 700; H2, H3 600; основний і допоміжний текст 400; навігація 500; кнопки 600.
 */
 @theme static {
   --font-pearl: var(--font-golos), system-ui, sans-serif;
-
-  --text-pearl-h1: 28px;
-  --text-pearl-h1--line-height: 34px;
-  --text-pearl-h1--letter-spacing: 0em;
-  --text-pearl-h1--font-weight: 700;
-  --text-pearl-h1-md: 32px;
-  --text-pearl-h1-md--line-height: 38px;
-  --text-pearl-h1-md--letter-spacing: 0em;
-  --text-pearl-h1-md--font-weight: 700;
-  --text-pearl-h1-lg: 36px;
-  --text-pearl-h1-lg--line-height: 43px;
-  --text-pearl-h1-lg--letter-spacing: 0em;
-  --text-pearl-h1-lg--font-weight: 700;
-  --text-pearl-h1-xl: 40px;
-  --text-pearl-h1-xl--line-height: 48px;
-  --text-pearl-h1-xl--letter-spacing: 0em;
-  --text-pearl-h1-xl--font-weight: 700;
-  --text-pearl-h2: 24px;
-  --text-pearl-h2--line-height: 29px;
-  --text-pearl-h2--letter-spacing: 0em;
-  --text-pearl-h2--font-weight: 600;
-  --text-pearl-h2-md: 28px;
-  --text-pearl-h2-md--line-height: 34px;
-  --text-pearl-h2-md--letter-spacing: 0em;
-  --text-pearl-h2-md--font-weight: 600;
-  --text-pearl-h2-lg: 30px;
-  --text-pearl-h2-lg--line-height: 36px;
-  --text-pearl-h2-lg--letter-spacing: 0em;
-  --text-pearl-h2-lg--font-weight: 600;
-  --text-pearl-h2-xl: 32px;
-  --text-pearl-h2-xl--line-height: 38px;
-  --text-pearl-h2-xl--letter-spacing: 0em;
-  --text-pearl-h2-xl--font-weight: 600;
-  --text-pearl-h3: 20px;
-  --text-pearl-h3--line-height: 24px;
-  --text-pearl-h3--letter-spacing: 0em;
-  --text-pearl-h3--font-weight: 600;
-  --text-pearl-h3-lg: 24px;
-  --text-pearl-h3-lg--line-height: 29px;
-  --text-pearl-h3-lg--letter-spacing: 0em;
-  --text-pearl-h3-lg--font-weight: 600;
-  --text-pearl-greeting: 20px;
-  --text-pearl-greeting--line-height: 28px;
-  --text-pearl-greeting--letter-spacing: 0em;
-  --text-pearl-greeting--font-weight: 600;
-  --text-pearl-lead: 18px;
-  --text-pearl-lead--line-height: 28px;
-  --text-pearl-lead--letter-spacing: 0em;
-  --text-pearl-lead--font-weight: 400;
-  --text-pearl-menu: 16px;
-  --text-pearl-menu--line-height: 24px;
-  --text-pearl-menu--letter-spacing: 0em;
-  --text-pearl-menu--font-weight: 500;
-  --text-pearl-button: 16px;
-  --text-pearl-button--line-height: 24px;
-  --text-pearl-button--letter-spacing: 0em;
-  --text-pearl-button--font-weight: 600;
-  --text-pearl-card-title: 18px;
-  --text-pearl-card-title--line-height: 28px;
-  --text-pearl-card-title--letter-spacing: 0em;
-  --text-pearl-card-title--font-weight: 600;
-  --text-pearl-card-caption: 14px;
-  --text-pearl-card-caption--line-height: 20px;
-  --text-pearl-card-caption--letter-spacing: 0em;
-  --text-pearl-card-caption--font-weight: 400;
-  --text-pearl-logo-caption: 12px;
-  --text-pearl-logo-caption--line-height: 16px;
-  --text-pearl-logo-caption--letter-spacing: 0em;
-  --text-pearl-logo-caption--font-weight: 400;
 }
 
 /* ---------- GlassButton ---------- */
@@ -1337,8 +1268,12 @@
     color-mix(in srgb, var(--color-brand-milk) 60%, transparent),
     transparent 70%
   );
-  --pearl-shimmer-duration: 12s; /* повний цикл першого шару */
-  --pearl-shimmer-duration-b: 14s; /* повний цикл другого шару */
+  /* Фактичні цикли (синхронізовано з анімаціями 2026-12-06, швидкість не змінено) */
+  --pearl-shimmer-duration: 16s; /* основа пілюлі, alternate */
+  --pearl-shimmer-duration-a: 9s; /* широка тепла смуга */
+  --pearl-shimmer-duration-b: 13s; /* вужча світла смуга */
+  --pearl-sheen-duration-a: 24s; /* перелив панелей, смуга a */
+  --pearl-sheen-duration-b: 32s; /* перелив панелей, смуга b */
   --shadow-pearl-nav:
     0 8px 20px -14px color-mix(in srgb, var(--color-brand-chestnut) 28%, transparent),
     inset 0 1px 0 var(--color-glass-edge); /* м'якша за shadow-pearl-panel */
@@ -1453,7 +1388,7 @@
     var(--color-brand-powder) 82%,
     var(--color-brand-milk) 100%);
   background-size: 300% 100%;
-  animation: pearl-flow 16s ease-in-out infinite alternate;
+  animation: pearl-flow var(--pearl-shimmer-duration) ease-in-out infinite alternate;
 }
 .pearl-shimmer::before,
 .pearl-shimmer::after {
@@ -1474,7 +1409,7 @@
     color-mix(in srgb, var(--color-brand-milk) 85%, transparent) 52%,
     color-mix(in srgb, var(--color-brand-champagne) 55%, transparent) 70%,
     transparent 100%);
-  animation: pearl-sweep-a 9s ease-in-out infinite;
+  animation: pearl-sweep-a var(--pearl-shimmer-duration-a) ease-in-out infinite;
 }
 .pearl-shimmer::after {
   width: 24%;
@@ -1482,7 +1417,7 @@
     transparent 0%,
     color-mix(in srgb, var(--color-brand-milk) 80%, transparent) 50%,
     transparent 100%);
-  animation: pearl-sweep-b 13s ease-in-out infinite;
+  animation: pearl-sweep-b var(--pearl-shimmer-duration-b) ease-in-out infinite;
 }
 .pearl-shimmer > * {
   position: relative;
@@ -1528,7 +1463,7 @@
     color-mix(in srgb, var(--color-brand-milk) 40%, transparent) 52%,
     color-mix(in srgb, var(--color-brand-champagne) 25%, transparent) 72%,
     transparent 100%);
-  animation: pearl-sweep-a 24s ease-in-out infinite;
+  animation: pearl-sweep-a var(--pearl-sheen-duration-a) ease-in-out infinite;
 }
 .pearl-sheen-b {
   width: 24%;
@@ -1536,7 +1471,7 @@
     transparent 0%,
     color-mix(in srgb, var(--color-brand-milk) 45%, transparent) 50%,
     transparent 100%);
-  animation: pearl-sweep-b 32s ease-in-out infinite;
+  animation: pearl-sweep-b var(--pearl-sheen-duration-b) ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
   .pearl-sheen-a,

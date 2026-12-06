@@ -56,7 +56,7 @@ export const Default: StoryObj<Args> = {
   render: (args) => (
     <section className="relative isolate m-8 h-80 overflow-clip rounded-card border border-glass-edge bg-contact-panel p-8 shadow-contact-panel">
       <FloatingShapes shapes={[{ ...args, mobile: true, className: "left-1/2 top-1/2 -ml-16 -mt-16" }]} />
-      <p className="font-pearl text-pearl-lead text-brand-chestnut">Форма лежить під вмістом секції.</p>
+      <p className="font-pearl text-lead text-brand-chestnut">Форма лежить під вмістом секції.</p>
     </section>
   ),
 };
@@ -83,8 +83,8 @@ export const Composition: Story = {
             { kind: "circle", tone: "milk", size: "sm", className: "left-full top-48 ml-32", showFrom: "lg" },
           ]}
         />
-        <h2 className="font-pearl text-pearl-h2 text-brand-chocolate">Форми біля тексту</h2>
-        <p className="font-pearl text-pearl-lead text-brand-chestnut">
+        <h2 className="font-pearl text-h2 text-brand-chocolate">Форми біля тексту</h2>
+        <p className="font-pearl text-lead text-brand-chestnut">
           Форми стоять у порожньому полі праворуч від вузького тексту (від 1024 px) і не перекривають його.
         </p>
       </section>

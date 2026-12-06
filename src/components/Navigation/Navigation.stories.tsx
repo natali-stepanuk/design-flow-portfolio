@@ -52,7 +52,7 @@ const docs = `
 ## Токени
 
 - Кольори: \`brand-chocolate\` (текст, іконка), \`brand-clay\` (крапка), \`brand-champagne\` (рамка пілюлі й панелі), \`pearl-light\` (панель), \`focus-ring\`.
-- Текст: \`text-pearl-menu\`, шрифт \`font-pearl\` (Golos Text).
+- Текст: \`text-menu\`, шрифт \`font-pearl\` (Golos Text).
 - Радіуси: \`rounded-pill\` (пілюля), \`rounded-control\` (контур фокуса пункту), \`rounded-card\` (панель на вузькому екрані й круглість крапки).
 - Пілюля: на всю ширину контейнера, рамка 1 px, \`shadow-pearl-nav\`, відступи \`px-6 py-3\`; пункти заввишки 48 px.
 - Відступи: числа 2, 3, 4, 6 (\`px-4\`, \`py-4\`, \`lg:px-3\`, \`lg:py-3\`, \`gap-2\`, \`p-2\`, \`mt-2\`, \`bottom-2\`).

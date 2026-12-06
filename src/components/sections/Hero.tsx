@@ -32,14 +32,14 @@ export function Hero() {
 
       <div className="relative flex flex-col items-start gap-6 lg:gap-8">
         <div className="flex flex-col gap-4 lg:gap-subtitle-lg xl:gap-6">
-          <h1 className="font-pearl text-pearl-h1 md:text-pearl-h1-md lg:text-pearl-h1-lg xl:text-pearl-h1-xl">
+          <h1 className="font-pearl text-h1 md:text-h1-md lg:text-h1-lg xl:text-h1-xl">
             Створюю зручні{" "}
             <span className="text-brand-clay">
               цифрові продукти
             </span>{" "}
             для людей і бізнесу
           </h1>
-          <p className="max-w-3xl font-pearl text-pearl-lead text-brand-chestnut">
+          <p className="max-w-3xl font-pearl text-lead text-brand-chestnut">
             Допомагаю малому бізнесу та стартапам створювати й удосконалювати
             сайти та застосунки, щоб користувачам було простіше досягати своїх
             цілей, а бізнесу — ефективніше взаємодіяти з клієнтами

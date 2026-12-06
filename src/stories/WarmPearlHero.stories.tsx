@@ -6,6 +6,8 @@ import { Portrait } from "@/components/Portrait/Portrait";
 import { SectionTransition } from "@/components/SectionTransition/SectionTransition";
 
 const docs = `
+> **ЗАСТАРІЛИЙ ПРОТОТИП (аудит 2026-12-06).** Прототип першого екрана розходиться з сайтом: на сайті (\`Hero.tsx\`) акцентні слова H1 кольору Clay (не градієнт Deep Luxury), плашок з послугами немає, кнопка відкриває \`ContactModal\`, перехід \`SectionTransition\` не застосовано. Джерело істини — \`Hero.tsx\`. Збережено як історія пошуку, нічого не видалено.
+
 Демонстраційний перший екран портфоліо у стилі **Warm Pearl Glass**. Лише прототип у Storybook: живий сайт не змінено. Тексти взято із затвердженого \`docs/homepage.md\` (H1, підзаголовок, кнопка, пункти меню, назви послуг), фото \`src/assets/portrait.png\`, шрифт Golos Text, палітра й градієнти з \`docs/tokens.md\`, розділ 10.
 
 Перегляд: історії **Desktop 1440** і **Mobile 375** (панель viewport), а **Both** показує обидві ширини поруч.
@@ -37,7 +39,7 @@ const items = [
 ];
 
 const itemClass =
-  "group relative block w-fit rounded-control px-4 py-4 font-pearl text-pearl-menu text-brand-chocolate lg:px-3 lg:py-3 " +
+  "group relative block w-fit rounded-control px-4 py-4 font-pearl text-menu text-brand-chocolate lg:px-3 lg:py-3 " +
   "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
 const dot =
   "pointer-events-none absolute inset-x-0 bottom-2 mx-auto size-0 rounded-card border-3 border-brand-clay transition-opacity duration-300 motion-reduce:transition-none";
@@ -51,8 +53,8 @@ function PearlNav({ activeId = "services" }: { activeId?: string }) {
           href="#top"
           className="flex w-fit flex-col gap-1 rounded-control focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
         >
-          <span className="font-pearl text-pearl-card-title text-brand-chocolate md:text-pearl-greeting">Наталія Рашевська</span>
-          <span className="font-pearl text-pearl-logo-caption text-brand-chocolate">UX/UI Designer</span>
+          <span className="font-pearl text-card-title text-brand-chocolate md:text-greeting">Наталія Рашевська</span>
+          <span className="font-pearl text-logo-caption text-brand-chocolate">UX/UI Designer</span>
         </a>
         <ul className="hidden items-center gap-2 lg:flex">
           {items.map((i) => (
@@ -118,12 +120,12 @@ function Hero() {
           <section id="hero" className="grid items-center gap-8 md:gap-columns lg:grid-cols-2 xl:gap-columns-xl">
             <div className="flex flex-col items-start gap-6 lg:gap-8">
               <div className="flex flex-col gap-4 lg:gap-subtitle-lg xl:gap-6">
-                <h1 className="font-pearl text-pearl-h1 md:text-pearl-h1-md lg:text-pearl-h1-lg xl:text-pearl-h1-xl">
+                <h1 className="font-pearl text-h1 md:text-h1-md lg:text-h1-lg xl:text-h1-xl">
                   Створюю зручні{" "}
                   <span className="box-decoration-clone bg-deep-luxury bg-clip-text text-transparent">цифрові продукти</span>{" "}
                   для людей і бізнесу
                 </h1>
-                <p className="max-w-3xl font-pearl text-pearl-lead text-brand-chestnut">
+                <p className="max-w-3xl font-pearl text-lead text-brand-chestnut">
                   Допомагаю малому бізнесу та стартапам створювати й удосконалювати сайти та застосунки,
                   щоб користувачам було простіше досягати своїх цілей, а бізнесу — ефективніше взаємодіяти з клієнтами
                 </p>
@@ -149,7 +151,7 @@ function Hero() {
       <SectionTransition shape="curve" tone="pearl" className="mt-8 md:mt-8" />
       <div className="bg-pearl-light px-4 pb-8 md:px-8 lg:px-10 xl:px-20">
         <div className="mx-auto max-w-page">
-          <h2 className="font-pearl text-pearl-h2 text-brand-chocolate md:text-pearl-h2-md lg:text-pearl-h2-lg xl:text-pearl-h2-xl">Послуги</h2>
+          <h2 className="font-pearl text-h2 text-brand-chocolate md:text-h2-md lg:text-h2-lg xl:text-h2-xl">Послуги</h2>
         </div>
       </div>
     </div>

@@ -40,8 +40,8 @@ const meta = {
     variant: "pearl",
     children: (
       <div className="flex max-w-text flex-col gap-2 font-pearl">
-        <h3 className="font-pearl text-pearl-h3 lg:text-pearl-h3-lg">Теплий перламутр</h3>
-        <p className="text-pearl-lead">Панель для вступного або «героїчного» блоку: один акцентний градієнт на екран.</p>
+        <h3 className="font-pearl text-h3 lg:text-h3-lg">Теплий перламутр</h3>
+        <p className="text-lead">Панель для вступного або «героїчного» блоку: один акцентний градієнт на екран.</p>
       </div>
     ),
   },
@@ -59,8 +59,8 @@ export const AllVariants: Story = {
       {(["pearl", "rose", "terracotta", "deep"] as const).map((variant) => (
         <PearlPanel key={variant} variant={variant}>
           <div className="flex flex-col gap-2 font-pearl">
-            <h3 className="font-pearl text-pearl-h3">{variant}</h3>
-            <p className="text-pearl-lead">Текст по всій поверхні панелі.</p>
+            <h3 className="font-pearl text-h3">{variant}</h3>
+            <p className="text-lead">Текст по всій поверхні панелі.</p>
           </div>
         </PearlPanel>
       ))}

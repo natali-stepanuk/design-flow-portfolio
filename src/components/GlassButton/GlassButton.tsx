@@ -30,7 +30,7 @@ export interface GlassButtonProps
 }
 
 const base =
-  "glass-btn inline-flex items-center justify-center border font-pearl text-pearl-button " +
+  "glass-btn inline-flex items-center justify-center border font-pearl text-button " +
   "cursor-pointer " +
   "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
 
@@ -107,7 +107,7 @@ export function GlassButton({
         {content}
       </button>
       {showReason ? (
-        <p id={reasonId} className="font-pearl text-pearl-card-caption text-ink-muted">
+        <p id={reasonId} className="font-pearl text-card-caption text-ink-muted">
           {disabledReason}
         </p>
       ) : null}

@@ -23,8 +23,8 @@ const base =
 export function GlassCard({ title, description, href, children, className = "" }: GlassCardProps) {
   const inner = (
     <>
-      <h3 className="font-pearl text-pearl-card-title">{title}</h3>
-      {description ? <p className="text-pearl-card-caption">{description}</p> : null}
+      <h3 className="font-pearl text-card-title">{title}</h3>
+      {description ? <p className="text-card-caption">{description}</p> : null}
       {children}
     </>
   );

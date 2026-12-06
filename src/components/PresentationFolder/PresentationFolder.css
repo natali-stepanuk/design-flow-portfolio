@@ -481,22 +481,22 @@
 .pfolder-count {
   display: none;
   margin: 0;
-  font-size: var(--text-pearl-card-caption);
-  line-height: var(--text-pearl-card-caption--line-height);
+  font-size: var(--text-card-caption);
+  line-height: var(--text-card-caption--line-height);
   font-weight: 600;
   color: var(--color-accent-text);
 }
 .pfolder-title {
   margin: 0;
-  font-size: var(--text-pearl-h2);
-  line-height: var(--text-pearl-h2--line-height);
+  font-size: var(--text-h2);
+  line-height: var(--text-h2--line-height);
   font-weight: 600;
   color: var(--color-brand-chocolate);
 }
 .pfolder-text {
   margin: 0;
-  font-size: var(--text-pearl-lead);
-  line-height: var(--text-pearl-lead--line-height);
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
   color: var(--color-brand-chestnut);
 }
 .pfolder-slide-caption {
@@ -506,8 +506,8 @@
   border: 1px solid var(--color-brand-champagne);
   border-radius: 12px;
   background: var(--color-glass-fill-strong);
-  font-size: var(--text-pearl-card-caption);
-  line-height: var(--text-pearl-card-caption--line-height);
+  font-size: var(--text-card-caption);
+  line-height: var(--text-card-caption--line-height);
   font-weight: 600;
   color: var(--color-brand-chocolate);
 }
@@ -538,10 +538,10 @@
   .pfolder-count { display: block; }
   .pfolder-carousel { height: clamp(360px, 66dvh, 560px); }
   .pfolder-info { padding: 40px 32px 8px 0; }
-  .pfolder-title { font-size: var(--text-pearl-h2-md); line-height: var(--text-pearl-h2-md--line-height); }
+  .pfolder-title { font-size: var(--text-h2-md); line-height: var(--text-h2-md--line-height); }
 }
 @media (min-width: 1024px) {
-  .pfolder-title { font-size: var(--text-pearl-h2-lg); line-height: var(--text-pearl-h2-lg--line-height); }
+  .pfolder-title { font-size: var(--text-h2-lg); line-height: var(--text-h2-lg--line-height); }
 }
 
 /* prefers-reduced-motion: без руху; стани змінюються миттєво */
