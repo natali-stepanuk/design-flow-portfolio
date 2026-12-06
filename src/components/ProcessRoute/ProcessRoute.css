@@ -1,0 +1,105 @@
+/* «Процес роботи · Маршрут польоту» (погоджено 2026-12-05): лише токени Warm Pearl Glass.
+   Нових кольорів, градієнтів і тіней немає; у globals.css нічого не додано. */
+
+/* ---------- Висота панелі на десктопі ---------- */
+/* Після вимірювання висоту задає data-kind (xl: контейнер ≥1200, lg: 900–1199); поле lg вужче, тому панель вища,
+   щоб плашки лягли між петлями. До вимірювання (SSR) місце резервують медіазапити з тими самими значеннями. */
+.fl-route[data-kind="xl"] {
+  height: clamp(1300px, 155vh, 1500px);
+}
+.fl-route[data-kind="lg"] {
+  height: clamp(2400px, 300vh, 2700px);
+}
+@media (min-width: 964px) {
+  .fl-route:not([data-mounted]) {
+    height: clamp(2400px, 300vh, 2700px);
+  }
+}
+@media (min-width: 1360px) {
+  .fl-route:not([data-mounted]) {
+    height: clamp(1300px, 155vh, 1500px);
+  }
+}
+
+/* SSR: сервер не знає ширини, тому розкладка й траєкторія з'являються після вимірювання; до того панель прихована
+   (місце вже зарезервоване). Без JS (scripting: none) усі тексти видно одразу, у вигляді простого списку. */
+@media (scripting: enabled) {
+  .fl-route {
+    transition: opacity 500ms var(--glass-ease);
+  }
+  .fl-route:not([data-mounted]) {
+    opacity: 0;
+  }
+}
+
+/* Планшет і мобільний: між плашками лишається місце під петлю */
+.fl-route[data-mode="flow"] > li {
+  margin-bottom: 10rem;
+}
+.fl-route[data-mode="flow"] > li:last-of-type {
+  margin-bottom: 3rem;
+}
+
+/* Скляна плашка: розмиття фону як у скляних кнопок і карток */
+.fl-plate {
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+}
+
+/* Літачок: нічого не анімується через CSS, положення й кут задає скрипт у такт прокручуванню */
+.fl-plane {
+  will-change: transform;
+}
+
+/* ---------- Маркер: перламутрове скло, активний стан світиться й переливається (без затемнення) ---------- */
+
+.fl-marker {
+  transition: scale 500ms var(--glass-ease);
+}
+.fl-halo,
+.fl-glow,
+.fl-ring,
+.fl-sheen {
+  opacity: 0;
+  transition: opacity 600ms var(--glass-ease);
+}
+.fl-halo,
+.fl-glow {
+  scale: 0.85;
+  transition:
+    opacity 600ms var(--glass-ease),
+    scale 600ms var(--glass-ease);
+}
+.fl-marker.is-lit {
+  scale: 1.06;
+}
+.fl-marker.is-lit .fl-glow {
+  opacity: 0.32;
+  scale: 1.1;
+}
+.fl-marker.is-lit .fl-ring,
+.fl-marker.is-lit .fl-sheen {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .fl-item:hover .fl-halo {
+    opacity: 0.6;
+    scale: 1.1;
+  }
+  .fl-item:hover .fl-marker {
+    scale: 1.05;
+  }
+  .fl-item:hover .fl-marker.is-lit {
+    scale: 1.1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fl-route,
+  .fl-marker,
+  .fl-halo,
+  .fl-glow,
+  .fl-ring,
+  .fl-sheen {
+    transition: none;
+  }
+}
