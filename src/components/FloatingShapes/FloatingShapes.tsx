@@ -22,6 +22,8 @@ export interface FloatingShape {
   mobile?: boolean;
   /** З якої ширини показувати: `md` (768, за замовчуванням) або `lg` (1024) — для країв секцій із вузьким текстом. */
   showFrom?: "md" | "lg";
+  /** Об'ємний вигляд: верхній відблиск `glass-gloss` і повільний перламутровий перелив (`pearl-sheen-*`) усередині форми. За замовчуванням вимкнено. */
+  gloss?: boolean;
 }
 
 export interface FloatingShapesProps {
@@ -76,7 +78,7 @@ const trianglePath = (() => {
   );
 })();
 
-function Triangle({ tone, className }: { tone: FloatingShapeTone; className: string }) {
+function Triangle({ tone, className, gloss }: { tone: FloatingShapeTone; className: string; gloss?: boolean }) {
   const id = useId();
   const stops = triangleStops[tone];
   return (
@@ -91,8 +93,13 @@ function Triangle({ tone, className }: { tone: FloatingShapeTone; className: str
             />
           ))}
         </linearGradient>
+        <linearGradient id={`${id}-gloss`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" style={{ stopColor: "var(--color-brand-milk)", stopOpacity: 0.7 }} />
+          <stop offset="60%" style={{ stopColor: "var(--color-brand-milk)", stopOpacity: 0 }} />
+        </linearGradient>
       </defs>
       <path d={trianglePath} fill={`url(#${id})`} stroke="var(--color-glass-edge)" strokeWidth="1.5" strokeLinejoin="round" />
+      {gloss ? <path d={trianglePath} fill={`url(#${id}-gloss)`} /> : null}
     </svg>
   );
 }
@@ -108,14 +115,24 @@ export function FloatingShapes({ shapes, className = "" }: FloatingShapesProps) 
   return (
     <div aria-hidden="true" className={`pointer-events-none absolute inset-0 -z-10 ${className}`.trim()}>
       {shapes.map((shape, index) => {
-        const { kind, tone = "rose", size = "md", opacity = "medium", float, className: position = "", mobile = false, showFrom = "md" } = shape;
+        const { kind, tone = "rose", size = "md", opacity = "medium", float, className: position = "", mobile = false, showFrom = "md", gloss = false } = shape;
         const floatClass = `glass-float glass-float-${float ?? ((index % 4) + 1)}`;
         const visibility = mobile ? "" : showFrom === "lg" ? "hidden lg:block" : "hidden md:block";
         const common = `${floatClass} ${sizes[kind][size]} ${opacities[opacity]} absolute ${visibility} ${position}`.trim();
         if (kind === "triangle") {
-          return <Triangle key={index} tone={tone} className={common} />;
+          return <Triangle key={index} tone={tone} className={common} gloss={gloss} />;
         }
-        return <div key={index} className={`glass-shape glass-shape-${tone} ${radius[kind]} ${common}`} />;
+        return (
+          <div key={index} className={`glass-shape glass-shape-${tone} ${radius[kind]} ${common}`}>
+            {gloss ? (
+              <span className={`pointer-events-none absolute inset-0 overflow-hidden ${radius[kind]}`}>
+                <span className="pearl-sheen-layer pearl-sheen-a" />
+                <span className="pearl-sheen-layer pearl-sheen-b" />
+                <span className="absolute inset-x-0 top-0 h-1/2 bg-glass-gloss" />
+              </span>
+            ) : null}
+          </div>
+        );
       })}
     </div>
   );

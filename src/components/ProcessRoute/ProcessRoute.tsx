@@ -116,78 +116,92 @@ const EDGE = 64;
 
 /**
  * Органічна розстановка етапів: маркер на траєкторії, плашка в тому кутку, де поруч немає лінії,
- * інших плашок і краю панелі; якщо місця нема, маркер зсувається вздовж лінії.
+ * інших плашок і краю панелі. Етапи йдуть зверху вниз (кожен нижче попереднього), висоти плашок реальні (виміряні).
+ * Якщо місця не знайшлося, повертає null: тоді панель стає вищою (петлі лишаються).
  */
-function placeStages(samples: Sample[], W: number, H: number, pw: number, ph: number): AbsItem[] {
-  for (const [pad, gap, top] of [[14, 160, 70], [6, 160, 70], [6, 90, 500]]) {
-    const found = placeWith(samples, W, H, pw, ph, pad, gap, top);
+function placeStages(samples: Sample[], W: number, H: number, pw: number, hs: number[]): AbsItem[] | null {
+  /* Спершу плашки не торкаються лінії (відступ pad) і йдуть зверху вниз; далі послаблення: порядок читання лише загалом,
+     потім плашка може перекрити невелику частину пунктиру (скло напівпрозоре). Накладань плашок одна на одну немає ніколи. */
+  const passes: number[][] = [
+    [14, 160, 70, 90, 0], [10, 120, 200, 70, 0], [8, 90, 500, 55, 0], [6, 160, 70, -1e6, 0], [6, 90, 500, -1e6, 0],
+    [6, 90, 500, -150, 6], [6, 90, 500, -600, 14], [6, 70, 800, -1e6, 30], [4, 60, 800, -1e6, 80], [4, 60, 800, -1e6, 8, 1], [4, 60, 800, -1e6, 14, 1], [4, 60, 1000, -1e6, 24, 1], [4, 40, 1000, -1e6, 1e9, 1],
+  ];
+  for (const [pad, gap, top, ystep, cross, free] of passes) {
+    const found = placeWith(samples, W, H, pw, hs, pad, gap, top, ystep, cross, free === 1);
     if (found) return found;
   }
-  return [0.07, 0.24, 0.4, 0.57, 0.74, 0.92].map((f) => {
-    const m = samples[Math.round(f * (samples.length - 1))];
-    return { x: m.x, y: m.y, dir: 1 as Dir, v: 1 as Vert };
-  });
+  return null;
 }
 
-function placeWith(samples: Sample[], W: number, H: number, pw: number, ph: number, pad: number, gap: number, top: number): AbsItem[] | null {
+function placeWith(samples: Sample[], W: number, H: number, pw: number, hs: number[], pad: number, gap: number, top: number, ystep: number, cross: number, free = false): AbsItem[] | null {
   type R = { l: number; t: number; r: number; b: number };
   const L = samples[samples.length - 1].s;
   const fr = [0.07, 0.24, 0.4, 0.57, 0.74, 0.92];
   const quads: [Dir, Vert][] = [[1, 1], [-1, 1], [1, -1], [-1, -1]];
   const inside = (x: number, y: number, r: R, p: number) => x > r.l - p && x < r.r + p && y > r.t - p && y < r.b + p;
 
-  interface Cand {
-    m: Sample;
-    opts: { dir: Dir; v: Vert; rect: R }[];
-  }
-  const cands: Cand[] = [];
-  for (let idx = 0; idx < samples.length; idx += 2) {
+  /* Кандидати: точки траєкторії не біля краю й не поруч з іншою частиною лінії */
+  const base: Sample[] = [];
+  for (let idx = 0; idx < samples.length; idx += 1) {
     const m = samples[idx];
     if (m.s < L * 0.02 || m.s > L * 0.98 || m.x < EDGE || m.x > W - EDGE || m.y < EDGE || m.y > H - EDGE) continue;
-    if (samples.some((q) => Math.abs(q.s - m.s) > 260 && Math.hypot(q.x - m.x, q.y - m.y) < pad + 50)) continue;
-    const opts: Cand["opts"] = [];
+    if (!free && samples.some((q) => Math.abs(q.s - m.s) > 260 && Math.hypot(q.x - m.x, q.y - m.y) < Math.max(pad, 8) + 36)) continue;
+    base.push(m);
+  }
+  /* Вільні кутки для плашки висотою h у точці m (кеш за точкою й висотою) */
+  const cache = new Map<string, { dir: Dir; v: Vert; rect: R }[]>();
+  const optsFor = (m: Sample, h: number) => {
+    const key = `${m.s}|${h}`;
+    const hit = cache.get(key);
+    if (hit) return hit;
+    const opts: { dir: Dir; v: Vert; rect: R }[] = [];
     for (const [dir, v] of quads) {
       const rect = {
         l: dir === 1 ? m.x : m.x - pw,
         r: dir === 1 ? m.x + pw : m.x,
-        t: v === 1 ? m.y : m.y - ph,
-        b: v === 1 ? m.y + ph : m.y,
+        t: v === 1 ? m.y : m.y - h,
+        b: v === 1 ? m.y + h : m.y,
       };
       if (rect.l < 10 || rect.r > W - 10 || rect.t < 10 || rect.b > H - 10) continue;
-      if (samples.some((q) => Math.hypot(q.x - m.x, q.y - m.y) > 38 && inside(q.x, q.y, rect, pad))) continue;
+      let hits = 0;
+      for (const q of samples) if (Math.hypot(q.x - m.x, q.y - m.y) > 38 && inside(q.x, q.y, rect, pad)) hits++;
+      if (hits > cross) continue;
       opts.push({ dir, v, rect });
     }
-    if (opts.length) cands.push({ m, opts });
-  }
+    cache.set(key, opts);
+    return opts;
+  };
 
-  /* Перебір із поверненням: етапи йдуть уздовж лінії, плашки не перекриваються */
+  /* Перебір із поверненням: етапи йдуть уздовж лінії й вниз, плашки не перекриваються */
   const items: AbsItem[] = [];
   const rects: R[] = [];
-  const dfs = (i: number, lastS: number): boolean => {
+  const dfs = (i: number, lastS: number, lastY: number): boolean => {
     if (i === fr.length) return true;
     const target = fr[i] * L;
-    const list = cands.filter((c) => c.m.s >= lastS + gap).sort((a, b) => Math.abs(a.m.s - target) - Math.abs(b.m.s - target)).slice(0, top);
-    for (const c of list) {
-      for (let k = 0; k < c.opts.length; k++) {
-        const o = c.opts[(k + i) % c.opts.length];
+    const list = base.filter((m) => m.s >= lastS + gap && m.y >= lastY + ystep && optsFor(m, hs[i]).length > 0).sort((a, b) => Math.abs(a.s - target) - Math.abs(b.s - target)).slice(0, top);
+    for (const m of list) {
+      const opts = optsFor(m, hs[i]);
+      for (let k = 0; k < opts.length; k++) {
+        const o = opts[(k + i) % opts.length];
         if (rects.some((q) => o.rect.l < q.r + pad && o.rect.r > q.l - pad && o.rect.t < q.b + pad && o.rect.b > q.t - pad)) continue;
-        if (items.some((q) => inside(q.x, q.y, o.rect, 40)) || rects.some((q) => inside(c.m.x, c.m.y, q, 40))) continue;
-        items.push({ x: c.m.x, y: c.m.y, dir: o.dir, v: o.v });
+        if (items.some((q) => inside(q.x, q.y, o.rect, 40)) || rects.some((q) => inside(m.x, m.y, q, 40))) continue;
+        items.push({ x: m.x, y: m.y, dir: o.dir, v: o.v });
         rects.push(o.rect);
-        if (dfs(i + 1, c.m.s)) return true;
+        if (dfs(i + 1, m.s, m.y)) return true;
         items.pop();
         rects.pop();
       }
     }
     return false;
   };
-  return dfs(0, -1e9) ? items : null;
+  return dfs(0, -1e9, -1e9) ? items : null;
 }
 
-/** Розкладка десктопа: положення маркерів і траєкторія в координатах контейнера. */
-function buildAbs(W: number, H: number, pw: number): { items: AbsItem[]; d: string } {
+/** Розкладка десктопа: положення маркерів і траєкторія в координатах контейнера (null, якщо етапи не вмістилися). */
+function buildAbs(W: number, H: number, pw: number, hs: number[]): { items: AbsItem[]; d: string } | null {
   const segs = routeSegs(W, H);
-  const items = placeStages(sampleSegs(segs), W, H, pw, pw >= 300 ? 215 : 225);
+  const items = placeStages(sampleSegs(segs), W, H, pw, hs);
+  if (!items) return null;
   const d = segs
     .map((g, i) => (i ? "" : `M${g[0].x.toFixed(1)},${g[0].y.toFixed(1)}`) + ` C${g[1].x.toFixed(1)},${g[1].y.toFixed(1)} ${g[2].x.toFixed(1)},${g[2].y.toFixed(1)} ${g[3].x.toFixed(1)},${g[3].y.toFixed(1)}`)
     .join("");
@@ -251,7 +265,7 @@ const SHAPES: { kind: FloatingShape["kind"]; tone: FloatingShape["tone"]; size: 
  * Три форми в найвільніших місцях панелі: подалі від лінії, плашок, маркерів і одна від одної.
  * Якщо для форми не знайшлося місця, пробуємо менший розмір, потім пропускаємо.
  */
-function pickSpots(path: SVGPathElement, route: HTMLElement, wide: boolean): Spot[] {
+function pickSpots(path: SVGPathElement, route: HTMLElement, wide: boolean, gloss: boolean): Spot[] {
   const box = route.getBoundingClientRect();
   const W = route.offsetWidth;
   const H = route.offsetHeight;
@@ -289,7 +303,7 @@ function pickSpots(path: SVGPathElement, route: HTMLElement, wide: boolean): Spo
         }
       }
       if (best) {
-        out.push({ x: best.x, y: best.y, r, base, shape: { kind: spec.kind, tone: spec.tone, size, opacity: "soft", float: spec.float, mobile: true, className: "inset-0" } });
+        out.push({ x: best.x, y: best.y, r, base, shape: { kind: spec.kind, tone: spec.tone, size, opacity: "soft", float: spec.float, mobile: true, gloss, className: "inset-0" } });
         break;
       }
     }
@@ -364,6 +378,7 @@ export function ProcessRoute({ steps }: ProcessRouteProps) {
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [flowD, setFlowD] = useState("");
   const [spots, setSpots] = useState<Spot[]>([]);
+  const [heights, setHeights] = useState<number[]>([]);
 
   /* SSR: сервер не знає ширини, тому до вимірювання (size.w === 0) розкладки й траєкторії немає, панель прихована
      й має зарезервовану висоту (ProcessRoute.css); тексти в розмітці є завжди. */
@@ -371,8 +386,9 @@ export function ProcessRoute({ steps }: ProcessRouteProps) {
   const kind = kindOf(size.w);
   const abs = kind === "xl" || kind === "lg";
   const pw = PLATE_W[kind];
-  const geo = useMemo(() => (mounted && abs ? buildAbs(size.w, size.h, pw) : null), [mounted, size.w, size.h, abs, pw]);
-  const d = geo ? geo.d : flowD;
+  const ready = mounted && abs && heights.length === steps.length;
+  const geo = useMemo(() => (ready ? buildAbs(size.w, size.h, pw, heights) : null), [ready, size.w, size.h, pw, heights]);
+  const d = abs ? (geo ? geo.d : "") : flowD;
 
   /* Розмір контейнера (він же полотно траєкторії) */
   useLayoutEffect(() => {
@@ -384,6 +400,22 @@ export function ProcessRoute({ steps }: ProcessRouteProps) {
     ro.observe(route);
     return () => ro.disconnect();
   }, []);
+
+  /* Реальні висоти плашок (залежать від ширини плашки й шрифту): за ними розставляються етапи без накладань */
+  useLayoutEffect(() => {
+    const route = routeRef.current;
+    if (!route || !abs) return;
+    const measure = () => {
+      const hs = Array.from(route.querySelectorAll<HTMLElement>("[data-plate]")).map((e) => Math.ceil(e.offsetHeight));
+      setHeights((prev) => (prev.length === hs.length && prev.every((h, i) => h === hs[i]) ? prev : hs));
+    };
+    measure();
+    let live = true;
+    document.fonts?.ready.then(() => live && measure());
+    return () => {
+      live = false;
+    };
+  }, [abs, pw, mounted]);
 
   /* Траєкторія для планшета й мобільного міряється по готовій розмітці */
   useLayoutEffect(() => {
@@ -397,8 +429,8 @@ export function ProcessRoute({ steps }: ProcessRouteProps) {
     const route = routeRef.current;
     const path = pathRef.current;
     if (!route || !path || !d) return;
-    setSpots(pickSpots(path, route, window.matchMedia("(min-width: 768px)").matches));
-  }, [d, size.w, size.h]);
+    setSpots(pickSpots(path, route, window.matchMedia("(min-width: 768px)").matches, abs));
+  }, [d, size.w, size.h, abs]);
 
   /* Польот: положення залежить лише від прокручування, без автоматичного руху */
   useEffect(() => {
@@ -508,7 +540,7 @@ export function ProcessRoute({ steps }: ProcessRouteProps) {
 
       {/* Скляні фігури FloatingShapes у вільних ділянках, під лінією й плашками; паріння незалежне від літачка */}
       {spots.map((s, i) => (
-        <div key={i} aria-hidden="true" className="pointer-events-none absolute opacity-80" style={{ left: s.x - s.base, top: s.y - s.base, width: s.base * 2, height: s.base * 2, scale: SHAPE_SCALE }}>
+        <div key={i} aria-hidden="true" className={`pointer-events-none absolute ${abs ? "" : "opacity-80"}`} style={{ left: s.x - s.base, top: s.y - s.base, width: s.base * 2, height: s.base * 2, scale: SHAPE_SCALE }}>
           <FloatingShapes shapes={[s.shape]} />
         </div>
       ))}
@@ -536,7 +568,7 @@ export function ProcessRoute({ steps }: ProcessRouteProps) {
             data-step
             data-side={side}
             style={style}
-            className={`fl-item group ${wrap} ${abs ? "" : "mb-12 first-of-type:mt-16 mx-4 md:mx-8"}`}
+            className={`fl-item group ${wrap} ${abs ? (geo ? "" : "invisible") : "mb-12 first-of-type:mt-16 mx-4 md:mx-8"}`}
           >
             <div className={`${outer} ${abs ? "absolute" : "relative"}`} style={plateStyle}>
               <div
