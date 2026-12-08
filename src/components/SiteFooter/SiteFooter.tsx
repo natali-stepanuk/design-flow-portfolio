@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { EMAIL, PHONE_DISPLAY, PHONE_HREF } from "@/components/sections/contactLinks";
+import { BrandMark } from "../BrandMark/BrandMark";
 import { SocialLinks } from "./SocialLinks";
 import "./SiteFooter.css";
 
@@ -28,6 +29,7 @@ const columnTitle = "font-pearl text-card-title text-brand-chocolate";
  * Спільний футер сайту в стилі Warm Pearl Glass: одна світла перламутрова панель з тонкою
  * кромкою `glass-edge`, теплою тінню й повільним переливом `.pearl-sheen-*` (як у шапці, але лише
  * світлі смуги, щоб не темнити поверхню під текстом). Без плаваючих геометричних форм.
+ * Ліворуч від імені фірмовий знак `BrandMark` (той самий розмір, що в шапці, декоративний).
  * Десктоп: три колонки; планшет: дві (контакти на всю ширину); мобільний: одна.
  * Контакти беруться з `contactLinks.ts` (єдине джерело, далі його використає /contact).
  */
@@ -46,14 +48,17 @@ export function SiteFooter({ year = 2026 }: { year?: number }) {
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-x-8 md:gap-y-6 lg:grid-cols-3">
           <div className="flex flex-col gap-2 md:col-span-2 lg:col-span-1">
-            <div className="flex flex-col gap-1">
-              <Link
-                href="/"
-                className={`w-fit rounded-control font-pearl text-greeting text-brand-chocolate hover:underline hover:underline-offset-4 ${focus}`}
-              >
-                Наталія Рашевська
-              </Link>
-              <p className="font-pearl text-card-caption text-brand-chocolate">UX/UI Designer</p>
+            <div className="flex items-center gap-2 md:gap-3">
+              <BrandMark />
+              <div className="flex flex-col gap-1">
+                <Link
+                  href="/"
+                  className={`w-fit rounded-control font-pearl text-greeting text-brand-chocolate hover:underline hover:underline-offset-4 ${focus}`}
+                >
+                  Наталія Рашевська
+                </Link>
+                <p className="font-pearl text-card-caption text-brand-chocolate">UX/UI Designer</p>
+              </div>
             </div>
             <p className="max-w-contact font-pearl text-menu font-normal md:max-w-none text-brand-chestnut">
               Створюю дизайн, що поєднує естетику, зручність та потреби бізнесу

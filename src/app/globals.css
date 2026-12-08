@@ -1486,7 +1486,7 @@
      chestnut-підпис ≥4,5:1 потребує ≈75 % milk, chocolate-меню ≈56 %. Між лінзами й на кромці
      скло лишається прозорим (40 %), кромку, фаску й блиск малюють внутрішні тіні поверх фону. */
   background-image:
-    radial-gradient(ellipse 240px 72px at 120px 50%,
+    radial-gradient(ellipse 240px 72px at 168px 50%,
       color-mix(in srgb, var(--color-brand-milk) var(--nav-lens-brand), transparent) 62%,
       transparent 100%),
     radial-gradient(ellipse 72px 60px at calc(100% - 48px) 50%,
@@ -1514,7 +1514,7 @@
 @media (min-width: 64rem) {
   .pearl-glass-nav {
     background-image:
-      radial-gradient(ellipse 240px 72px at 120px 50%,
+      radial-gradient(ellipse 240px 72px at 168px 50%,
         color-mix(in srgb, var(--color-brand-milk) var(--nav-lens-brand), transparent) 62%,
         transparent 100%),
       radial-gradient(ellipse 380px 72px at calc(100% - 240px) 50%,

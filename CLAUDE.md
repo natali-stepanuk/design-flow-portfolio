@@ -193,7 +193,8 @@
   Стани: default, hover, focus, заповнене, помилка, disabled.
 - **WorkCard**: картка роботи, уся є посиланням. Пропси `title`, `description`, `cover`, `coverAlt`, `href`.
   Без `cover` порожня підкладка `card-inner-1`. Стани: default, hover, focus.
-- **Logo**: ім'я «Наталія Рашевська» та підпис «UX/UI Designer»; проп `href` (за замовчуванням `#top`).
+- **Logo**: фірмовий знак `BrandMark` ліворуч, ім'я «Наталія Рашевська» та підпис «UX/UI Designer» праворуч (`gap-2 md:gap-3`); проп `href` (за замовчуванням `#top`).
+- **BrandMark** (затверджений логотип авторки, 2026-12-08; `docs/design-system.md`, 5.1): скляна літера N, `src/assets/brand/logo-mark.webp` (прозорий фон; майстер `logo-mark.png`, оригінал `logo-original.webp` не змінювати). Самостійний фірмовий акцент: кольори, скло й тіні оригіналу не підганяти під палітру, не перемальовувати, без фільтрів і анімації. Пропси `size` (`header` 44 / від 768 52 px, не збільшує шапку; `display` 128 px), `alt` (порожній поруч з ім'ям), `priority`. Лінза `--nav-lens-brand` центрована на 168 px. Розміщення в шапці погоджено 2026-12-08: кольори, розміри, прозорість і композицію не змінювати. Той самий знак (`size="header"`) у `SiteFooter` ліворуч від імені. Favicon: `src/app/favicon.ico` (16/32/48), `icon.png` (192), `apple-icon.png` (180, оригінал із фоном), історія `Foundations/Favicon`; на 16 px N майже не читається, спрощення лише за погодженням.
   Ім'я `ink`, підпис `accent-text`. Стани: default, hover, focus. Відступ 4 px між рядками (`gap-1`) — виняток із кроків відступів.
 - **Portrait**: пропси `src`, `alt`, `mirrored`, `priority`; нижній край розчиняється (`.portrait` у `globals.css`).
 - **Navigation**: пропси `brand`, `items` (`{ id, label, href }`), `activeId`, `label`, `openLabel`, `closeLabel`.
