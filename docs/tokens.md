@@ -349,7 +349,8 @@
 | H2 | `h2`, `h2-md`, `h2-lg`, `h2-xl` | 600 | 24/29, 28/34, 30/36, 32/38 |
 | H3 | `h3`, `h3-lg` | 600 | 20/24, 24/29 |
 | Основний текст | `lead` | 400 | 18/28 |
-| Допоміжний текст | `card-caption`, `logo-caption` | 400 | 14/20, 12/16 |
+| Допоміжний текст | `card-caption` | 400 | 14/20 |
+| Підпис логотипу (2026-12-08) | `logo-caption`, `logo-caption-md` (від 768) | 500 | 13/16, 14/20 |
 | Навігація | `menu` | 500 | 16/24 |
 | Кнопки | `button` | 600 | 16/24 |
 | Назва картки | `card-title` | 600 | 18/28 |
@@ -368,6 +369,7 @@
 | Основна кнопка, виразний відблиск | `GlassButton shape="pill" pearl`, `glass-sheen-pearl`, `shadow-glass-primary-pearl-hover`, `--glass-pearl-sheen-duration` | повністю закруглена (`rounded-pill`, 9999 px); при hover смуга світла (powder 18 % по краях, milk 12 % у ядрі) проходить 1,1 с, градієнт перетікає, сяйво powder; milk на кнопці ≥4,7:1 під відблиском |
 | Паріння скляних плашок | `.glass-float`, `.glass-float-1…4` | як у першій чернетці (`translateY` 0 → −8 px, 6 с, ease-in-out), але кожна плашка окремо: амплітуда 8 / 10 / 6 / 9 px, цикл 6 / 7,5 / 5,5 / 6,8 с, фаза (від'ємна затримка) −1 / −3,5 / −2,2 / −5 с, невеликий зсув по X ±2–3 px |
 | Перелив пілюлі | `.pearl-shimmer`, `pearl-shimmer-a`, `pearl-shimmer-b`, `--pearl-shimmer-duration` (16 с, основа), `--pearl-shimmer-duration-a` (9 с), `--pearl-shimmer-duration-b` (13 с), `--pearl-sheen-duration-a` (24 с), `--pearl-sheen-duration-b` (32 с), `shadow-pearl-nav` | два шари світла (смуга milk → champagne → powder → terracotta 14 % і м'який відблиск milk) рухаються з різною швидкістю, тому виходить гра світла, а не зсув одного градієнта; тінь м'якша за `shadow-pearl-panel`; chocolate на пілюлі ≥6,9:1, підпис «UX/UI Designer» тепер `brand-chocolate` (`chestnut` під шаром давав 3,88:1) |
+| Скло шапки (погоджено 2026-12-08, варіант B) | `.pearl-glass-nav`, змінні `--nav-fill`, `--nav-lens-brand`, `--nav-lens-menu`, `--nav-tint`, `--nav-blur`, `--nav-sat`, `--nav-rim`, `--nav-rim-w`, `--nav-gloss`, `--nav-streak`, `--nav-depth`, `--nav-shade`, `--nav-warm-edge`, `--nav-drop`; `shadow-pearl-nav-glass` | статичне товсте прозоре скло без анімації (референс авторки, кольори системи): заливка milk 40 %, лінзи читабельності milk 60 % під логотипом і 30 % під меню / бургером (м'який радіальний край), тон 12 %, розмиття 20 px / saturate 180 %, кромка 2 px / milk 95 %, фаска 50 %, затемнення chestnut 14 % (смуга 8 px біля нижньої кромки), тепле powder 26 %, блиск 45 %, відблиски 22 %, тінь chestnut 30 %. Тінь: 0 16 36 −18 і 0 4 12 −6 chestnut (`--nav-drop`, ×0,6), 0 2 10 −6 powder 40 %. Текст ≥4,5:1 навіть над чорним (розрахунок) і над найтемнішими фото сайту (замір). Відхилені варіанти A і C лишилися в історії через `data-header-glass`. Деталі: `docs/design-system.md`, розділ 5 |
 | Повільний перелив панелі (погоджено 2026-12-05) | `.pearl-sheen-layer`, `.pearl-sheen-a`, `.pearl-sheen-b` | окремий варіант переливу навігації для великої панелі: ті самі keyframes `pearl-sweep-a` і `pearl-sweep-b`, але смуги лише milk 40–45 % і champagne 25–30 % (без terracotta і powder), цикли 24 с і 32 с (у навігації 9 с і 13 с). Шари `aria-hidden`, `pointer-events: none`, лежать у панелі з `overflow-hidden rounded-card` під текстом; світлі смуги лише підвищують контраст chocolate і chestnut (≥7:1 лишається). Використано в `AboutCollaboration` |
 
 `prefers-reduced-motion`: паріння й перелив зупиняються (шар світла лишається нерухомим), відблиск і перелив кнопки при hover вимкнені. Для `.pearl-sheen-*` смуги нерухомі (`translateX` 110 % і 260 %).

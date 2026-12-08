@@ -25,8 +25,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-canvas font-body text-brand-chestnut">
         <div className="overflow-x-clip">
-          {/* Sticky-шапка: фон canvas на всю ширину, контент у тих самих межах, що й сторінка. */}
-          <div className={`sticky top-0 z-10 bg-canvas ${sidePadding}`}>
+          {/* Sticky-шапка без власного фону: контент прокручується під скляною пілюлею (.pearl-glass-nav,
+              розмиття фону); межі ті самі, що й у сторінки. */}
+          <div className={`sticky top-0 z-10 ${sidePadding}`}>
             <div className="mx-auto w-full max-w-page">
               <Header />
             </div>

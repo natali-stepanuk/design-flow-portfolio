@@ -37,10 +37,15 @@
   /* ---------- Текст: розмір + висота рядка, трекінг, жирність ---------- */
   --text-*: initial;
 
-  --text-logo-caption: 12px; /* підпис під іменем у логотипі */
+  --text-logo-caption: 13px; /* підпис під іменем у логотипі, до 768 */
   --text-logo-caption--line-height: 16px;
   --text-logo-caption--letter-spacing: 0em;
-  --text-logo-caption--font-weight: 400;
+  --text-logo-caption--font-weight: 500;
+
+  --text-logo-caption-md: 14px; /* підпис логотипу від 768 (2026-12-08) */
+  --text-logo-caption-md--line-height: 20px;
+  --text-logo-caption-md--letter-spacing: 0em;
+  --text-logo-caption-md--font-weight: 500;
 
   /* H1 адаптивний: телефон → планшет → десктоп. Шрифт Manrope: клас font-heading */
   --text-h1: 28px; /* 375, висота рядка 120% */
@@ -1277,6 +1282,11 @@
   --shadow-pearl-nav:
     0 8px 20px -14px color-mix(in srgb, var(--color-brand-chestnut) 28%, transparent),
     inset 0 1px 0 var(--color-glass-edge); /* м'якша за shadow-pearl-panel */
+  /* Об'ємна тінь скла шапки (2026-12-08): дальня тепла chestnut + ближча контактна; сила від --nav-drop у .pearl-glass-nav */
+  --shadow-pearl-nav-glass:
+    0 16px 36px -18px color-mix(in srgb, var(--color-brand-chestnut) var(--nav-drop, 30%), transparent),
+    0 4px 12px -6px color-mix(in srgb, var(--color-brand-chestnut) calc(var(--nav-drop, 30%) * 0.6), transparent),
+    0 2px 10px -6px color-mix(in srgb, var(--color-brand-powder) 40%, transparent);
 }
 
 /* ---------- GlassButton: pearl (світле перламутрове скло, текст chocolate) ----------
@@ -1441,6 +1451,148 @@
   .pearl-shimmer::after { animation: none; }
   .pearl-shimmer::before { transform: translateX(110%); }
   .pearl-shimmer::after { transform: translateX(260%); }
+}
+
+/* ---------- Об'ємне перламутрове скло шапки (2026-12-08, друга ітерація) ----------
+   Статичне (без анімації) товсте прозоре скло за референсом авторки, у кольорах Warm Pearl Glass:
+   майже прозоре тіло (тонка заливка milk, теплий тон champagne / powder по діагоналі) з розмиттям контенту;
+   товста яскрава кромка milk (внутрішнє кільце --nav-rim-w), світла фаска по всіх краях (товщина скла),
+   яскраві лінії зверху й знизу, легке затемнення chestnut усередині біля нижньої кромки (заломлення),
+   тепле powder знизу, нерухомий верхній блиск (::before) і діагональні відблиски (::after),
+   тонкий зовнішній ореол milk і м'яка об'ємна тінь shadow-pearl-nav-glass. Виразність задають змінні --nav-*:
+   за замовчуванням варіант B; A і C для порівняння через [data-header-glass] на предку
+   (історія Prototypes/Header Glass Variants). */
+.pearl-glass-nav {
+  --nav-fill: 40%; /* заливка milk (2026-12-08: 12 → 40 %, погоджено варіант B) */
+  --nav-lens-brand: 60%; /* шар читабельності під логотипом: разом із заливкою ≈76 % milk */
+  --nav-lens-menu: 30%; /* шар читабельності під меню: разом із заливкою ≈58 % milk */
+  --nav-tint: 12%; /* теплий тон champagne / powder по діагоналі */
+  --nav-blur: 20px;
+  --nav-sat: 180%;
+  --nav-rim: 95%; /* яскравість кромки */
+  --nav-rim-w: 2px; /* товщина кромки */
+  --nav-gloss: 45%; /* верхній блиск */
+  --nav-streak: 22%; /* діагональні відблиски */
+  --nav-depth: 50%; /* світла фаска по краях */
+  --nav-shade: 14%; /* затемнення біля нижньої кромки */
+  --nav-warm-edge: 26%; /* тепле powder знизу */
+  --nav-drop: 30%; /* об'ємна тінь */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: color-mix(in srgb, var(--color-brand-milk) var(--nav-fill), transparent);
+  /* Шари читабельності (нейтральні молочні «лінзи» з м'яким краєм) лише під текстом: під логотипом
+     і (від 1024) під пунктами меню. Розраховано на найгірший випадок — чорне фото під склом:
+     chestnut-підпис ≥4,5:1 потребує ≈75 % milk, chocolate-меню ≈56 %. Між лінзами й на кромці
+     скло лишається прозорим (40 %), кромку, фаску й блиск малюють внутрішні тіні поверх фону. */
+  background-image:
+    radial-gradient(ellipse 240px 72px at 120px 50%,
+      color-mix(in srgb, var(--color-brand-milk) var(--nav-lens-brand), transparent) 62%,
+      transparent 100%),
+    radial-gradient(ellipse 72px 60px at calc(100% - 48px) 50%,
+      color-mix(in srgb, var(--color-brand-milk) var(--nav-lens-menu), transparent) 60%,
+      transparent 100%),
+    linear-gradient(135deg,
+    color-mix(in srgb, var(--color-brand-milk) var(--nav-tint), transparent) 0%,
+    transparent 45%,
+    color-mix(in srgb, var(--color-brand-champagne) var(--nav-tint), transparent) 75%,
+    color-mix(in srgb, var(--color-brand-powder) var(--nav-tint), transparent) 100%);
+  border: 1px solid color-mix(in srgb, var(--color-brand-milk) var(--nav-rim), transparent);
+  box-shadow:
+    inset 0 0 0 var(--nav-rim-w) color-mix(in srgb, var(--color-brand-milk) calc(var(--nav-rim) * 0.55), transparent),
+    inset 0 2px 2px -1px var(--color-brand-milk),
+    inset 0 -2px 2px -1px color-mix(in srgb, var(--color-brand-milk) var(--nav-rim), transparent),
+    inset 0 0 8px 3px color-mix(in srgb, var(--color-brand-milk) var(--nav-depth), transparent),
+    inset 0 12px 16px -12px color-mix(in srgb, var(--color-brand-milk) var(--nav-depth), transparent),
+    inset 0 -8px 10px -8px color-mix(in srgb, var(--color-brand-chestnut) var(--nav-shade), transparent),
+    inset 0 -6px 12px -8px color-mix(in srgb, var(--color-brand-powder) var(--nav-warm-edge), transparent),
+    0 0 0 1px color-mix(in srgb, var(--color-brand-milk) 35%, transparent),
+    var(--shadow-pearl-nav-glass);
+  -webkit-backdrop-filter: blur(var(--nav-blur)) saturate(var(--nav-sat));
+  backdrop-filter: blur(var(--nav-blur)) saturate(var(--nav-sat));
+}
+@media (min-width: 64rem) {
+  .pearl-glass-nav {
+    background-image:
+      radial-gradient(ellipse 240px 72px at 120px 50%,
+        color-mix(in srgb, var(--color-brand-milk) var(--nav-lens-brand), transparent) 62%,
+        transparent 100%),
+      radial-gradient(ellipse 380px 72px at calc(100% - 240px) 50%,
+        color-mix(in srgb, var(--color-brand-milk) var(--nav-lens-menu), transparent) 64%,
+        transparent 100%),
+      linear-gradient(135deg,
+        color-mix(in srgb, var(--color-brand-milk) var(--nav-tint), transparent) 0%,
+        transparent 45%,
+        color-mix(in srgb, var(--color-brand-champagne) var(--nav-tint), transparent) 75%,
+        color-mix(in srgb, var(--color-brand-powder) var(--nav-tint), transparent) 100%);
+  }
+}
+.pearl-glass-nav::before,
+.pearl-glass-nav::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+/* верхній блиск: світла лінза під верхньою кромкою, нерухома */
+.pearl-glass-nav::before {
+  top: 3px;
+  left: 3%;
+  right: 3%;
+  height: 42%;
+  background-image: linear-gradient(180deg,
+    color-mix(in srgb, var(--color-brand-milk) var(--nav-gloss), transparent),
+    transparent);
+}
+/* два нерухомі діагональні відблиски: широкий ліворуч, вузький праворуч */
+.pearl-glass-nav::after {
+  inset: 0;
+  background-image: linear-gradient(105deg,
+    transparent 16%,
+    color-mix(in srgb, var(--color-brand-milk) var(--nav-streak), transparent) 23%,
+    transparent 31%,
+    transparent 64%,
+    color-mix(in srgb, var(--color-brand-milk) var(--nav-streak), transparent) 67%,
+    transparent 70%);
+}
+.pearl-glass-nav > * {
+  position: relative;
+  z-index: 1;
+}
+/* A — легке скло: щільніше, тонка кромка, м'які відблиски */
+[data-header-glass="a"] .pearl-glass-nav {
+  --nav-fill: 30%;
+  --nav-tint: 12%;
+  --nav-blur: 16px;
+  --nav-sat: 160%;
+  --nav-rim: 80%;
+  --nav-rim-w: 1px;
+  --nav-gloss: 40%;
+  --nav-streak: 16%;
+  --nav-depth: 30%;
+  --nav-shade: 8%;
+  --nav-warm-edge: 20%;
+  --nav-drop: 24%;
+}
+/* C — виразне скло: найпрозоріше, найтовща кромка й фаска, сильніше заломлення */
+[data-header-glass="c"] .pearl-glass-nav {
+  --nav-fill: 5%;
+  --nav-tint: 10%;
+  --nav-blur: 24px;
+  --nav-sat: 190%;
+  --nav-rim: 100%;
+  --nav-rim-w: 3px;
+  --nav-gloss: 55%;
+  --nav-streak: 30%;
+  --nav-depth: 65%;
+  --nav-shade: 20%;
+  --nav-warm-edge: 32%;
+  --nav-drop: 36%;
+}
+/* Без підтримки backdrop-filter скло щільніше, щоб текст лишався читабельним */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .pearl-glass-nav { background-color: var(--color-glass-fill-strong); }
 }
 
 /* ---------- Повільний перелив панелі (панель «Співпраця» на /about) ----------

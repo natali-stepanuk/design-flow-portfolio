@@ -12,16 +12,16 @@ const docs = `
 
 ## Стани
 
-- **default**: ім'я \`ink\`, підпис \`accent-text\`.
+- **default**: ім'я \`brand-chocolate\`, підпис \`brand-chestnut\` (#753C30).
 - **hover**: ім'я підкреслюється.
 - **focus** (з клавіатури, Tab): контур \`focus-ring\` завтовшки 3 px з відступом 2 px.
 - Вимкненого стану немає: це посилання на початок сторінки.
 
 ## Токени
 
-- Кольори: \`ink\`, \`accent-text\`, \`focus-ring\`.
+- Кольори: \`brand-chocolate\` (ім'я), \`brand-chestnut\` (підпис), \`focus-ring\`.
 - Ім'я: \`font-pearl\` (Golos Text), \`text-card-title\` (18), від 768 \`text-greeting\` (20), колір \`brand-chocolate\`.
-- Підпис: \`font-pearl\`, \`text-logo-caption\` (12), колір \`brand-chocolate\`.
+- Підпис (2026-12-08): \`font-pearl\` (Golos Text) Medium 500, \`text-logo-caption\` 13/16 до 768, від 768 \`text-logo-caption-md\` 14/20, колір \`brand-chestnut\` #753C30 (до змін: 12/16, 400, chocolate).
 - Між рядками 4 px (\`gap-1\`), радіус контуру \`rounded-control\`.
 
 ## Коли використовувати

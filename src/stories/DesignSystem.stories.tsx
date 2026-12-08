@@ -188,7 +188,7 @@ export const ControlsAndPanels: Story = {
           ]}
           activeId="about"
         />
-        <p className={cap}>Пілюля `.pearl-shimmer` рухається без наведення; активний пункт і hover мають крапку Clay. На вужчому за 1024 меню в бургері.</p>
+        <p className={cap}>Пілюля `.pearl-glass-nav` — статичне об'ємне прозоре скло (кромка, товщина країв, нерухомі відблиски, розмиття), без анімації; активний пункт і hover мають крапку Clay. На вужчому за 1024 меню в бургері.</p>
       </section>
       <section className="flex flex-col gap-4">
         <h2 className={h2}>Панелі й картки</h2>

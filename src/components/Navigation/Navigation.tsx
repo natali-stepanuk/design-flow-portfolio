@@ -118,7 +118,7 @@ export function Navigation({
     });
 
   /*
-    Пілюля (.pearl-shimmer) обрізає свій вміст, тому мобільна панель лежить поруч із нею,
+    Пілюля (.pearl-glass-nav) обрізає свій вміст, тому мобільна панель лежить поруч із нею,
     у спільній обгортці nav, а не всередині.
   */
   return (
@@ -131,7 +131,7 @@ export function Navigation({
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
       }}
     >
-      <div className="pearl-shimmer flex w-full items-center justify-between gap-4 rounded-pill border border-brand-champagne px-6 py-3 shadow-pearl-nav">
+      <div className="pearl-glass-nav flex w-full items-center justify-between gap-4 rounded-pill px-6 py-3">
         {brand}
         <ul className="hidden items-center gap-2 lg:flex">{renderItems()}</ul>
         <div ref={toggleRef} className="lg:hidden">

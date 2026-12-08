@@ -51,7 +51,7 @@
 
 - Шрифт (`src/app/fonts.ts`, `next/font`): Golos Text на всьому сайті; `font-body`, `font-heading` і `font-pearl` вказують на нього. Inter і Manrope прибрано.
 - Розміри (`--text-*`, разом із висотою рядка, трекінгом і жирністю; стандартні скинуті):
-  `text-logo-caption` (12/16), `text-h1` (28/34, 375), `text-h1-md` (32/38, 768),
+  `text-logo-caption` (13/16, 500; від 768 `md:text-logo-caption-md` 14/20, 500; колір Chestnut `text-brand-chestnut`), `text-h1` (28/34, 375), `text-h1-md` (32/38, 768),
   `text-h1-lg` (36/43, 1024), `text-h1-xl` (40/48, від 1280), `text-greeting` (20/28), `text-lead` (18/28),
   `text-menu` (16/24), `text-button` (16/24), `text-card-title` (18/28), `text-card-caption` (14/20).
 - H1 адаптивний: `font-heading text-h1 md:text-h1-md lg:text-h1-lg xl:text-h1-xl`.
@@ -176,7 +176,7 @@
 
 ## Секції сторінки
 
-- Шапка sticky: обгортка в `src/app/page.tsx` (`sticky top-0 bg-canvas`); `Header` виставляє `--header-height`, від нього `scroll-padding-top` у `globals.css`.
+- Шапка sticky: обгортка в `src/app/layout.tsx` (`sticky top-0`, без фону з 2026-12-08: контент іде під скляною пілюлею); `Header` виставляє `--header-height`, від нього `scroll-padding-top` у `globals.css`.
 
 - Кожна секція сторінки — окремий компонент у `src/components/sections/` (`<Назва>.tsx`).
 - Секції не потребують історій у Storybook.
@@ -199,7 +199,7 @@
 - **Navigation**: пропси `brand`, `items` (`{ id, label, href }`), `activeId`, `label`, `openLabel`, `closeLabel`.
   Стани пункту: default, hover, focus, активний (`aria-current`: `location` для якорів, інакше `page`). Підкреслення немає: під пунктом
   при hover і в активного теракотова крапка (`accent-text`). `focus-visible` — контур `focus-ring`. Уся навігація — одна горизонтальна перламутрова «пілюля»: ліворуч `brand` (`Logo`), праворуч меню
-  (від `lg` (1024) пункти в рядок). Пілюля: рамка `brand-champagne`, `rounded-pill`, `.pearl-shimmer` (рух без наведення: зсув основи й дві смуги світла), зупиняється при `prefers-reduced-motion`. Нижче згортається в кнопку з іконкою бургера;
+  (від `lg` (1024) пункти в рядок). Пілюля: `rounded-pill`, `.pearl-glass-nav` (погоджено 2026-12-08, варіант B: статичне товсте прозоре скло, заливка milk 40 %, кромка 2 px, фаска, нерухомі відблиски, розмиття 20 px, тінь `shadow-pearl-nav-glass`, лінзи читабельності під текстом `--nav-lens-brand` 60 % і `--nav-lens-menu` 30 %, текст ≥4,5:1 над темними фото; без анімації; `.pearl-shimmer` у шапці не використовується). Нижче згортається в кнопку з іконкою бургера;
   кнопка бургера без рамки й заливки (контур лише при фокусі з клавіатури);
   відкрите меню закривається Escape, кліком поза меню або вибором пункту.
   Поточну секцію визначає `Header` і передає в `activeId`.

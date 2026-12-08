@@ -11,7 +11,7 @@ export function Logo({ href = "#top" }: { href?: string }) {
       <span className="font-pearl text-card-title text-brand-chocolate group-hover:underline md:text-greeting">
         Наталія Рашевська
       </span>
-      <span className="font-pearl text-logo-caption text-brand-chocolate">
+      <span className="font-pearl text-logo-caption text-brand-chestnut md:text-logo-caption-md">
         UX/UI Designer
       </span>
     </a>
