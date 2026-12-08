@@ -465,9 +465,10 @@ export function ProcessRoute({ steps }: ProcessRouteProps) {
       const p = path.getPointAtLength(s);
       plane.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${((angle * 180) / Math.PI).toFixed(1)})`);
     };
+    /* Напрям кривої по ширшому відрізку (±12 px): кут не тремтить на петлях */
     const tangent = (s: number) => {
-      const a = path.getPointAtLength(clamp(s - 3, 0, L));
-      const b = path.getPointAtLength(clamp(s + 3, 0, L));
+      const a = path.getPointAtLength(clamp(s - 12, 0, L));
+      const b = path.getPointAtLength(clamp(s + 12, 0, L));
       return Math.atan2(b.y - a.y, b.x - a.x);
     };
 
@@ -483,7 +484,19 @@ export function ProcessRoute({ steps }: ProcessRouteProps) {
       const r = route.getBoundingClientRect();
       return clamp((window.innerHeight * 0.65 - r.top) / r.height, 0, 1) * L;
     };
+    /*
+      Плавна інтерполяція (2026-12-08): літачок не стрибає до цілі, а наздоганяє її як критично
+      згасаюча пружина (прискорення ω²·різниця − 2ω·швидкість): рушає й гальмує м'яко, без перельоту.
+      ω = 4,9 — наздоганяє прокручування приблизно за 0,9 с (сповільнено на 25 % від 6,5 за відгуком
+      авторки 2026-12-08); швидкість обмежена, тож різкий ривок
+      колеса не перетворюється на стрибок. Напрям (вперед/назад) змінюється лише за помітної швидкості,
+      а кут повороту згладжується окремо, тому розворот при зміні напряму плавний.
+    */
+    const OMEGA = 4.9;
+    const MAX_SPEED = 1050; /* px шляху за секунду (було 1400, −25 %) */
+    const TURN_RATE = 6; /* згладжування кута, 1/с */
     let cur = target();
+    let vel = 0;
     let dir: 1 | -1 = 1;
     let angle = tangent(cur);
     let raf = 0;
@@ -492,17 +505,24 @@ export function ProcessRoute({ steps }: ProcessRouteProps) {
     const light = () => markers.forEach((m, i) => m.classList.toggle("is-lit", cur >= stops[i] - 2));
 
     const frame = (t: number) => {
-      const dt = Math.min(0.05, (t - last) / 1000);
+      const dt = Math.min(1 / 30, Math.max(0, (t - last) / 1000));
       last = t;
       const diff = target() - cur;
-      if (Math.abs(diff) > 0.3) dir = diff > 0 ? 1 : -1;
-      cur += diff * (1 - Math.exp(-dt * 9));
+      vel += (OMEGA * OMEGA * diff - 2 * OMEGA * vel) * dt;
+      vel = clamp(vel, -MAX_SPEED, MAX_SPEED);
+      cur += vel * dt;
+      if (cur <= 0 || cur >= L) {
+        cur = clamp(cur, 0, L);
+        vel = 0;
+      }
+      if (Math.abs(vel) > 40) dir = vel > 0 ? 1 : -1;
       const want = tangent(cur) + (dir < 0 ? Math.PI : 0);
       const turn = wrapAngle(want - angle);
-      angle += turn * (1 - Math.exp(-dt * 10));
+      angle += turn * (1 - Math.exp(-dt * TURN_RATE));
       place(cur, angle);
       light();
-      raf = Math.abs(target() - cur) > 0.2 || Math.abs(turn) > 0.003 ? requestAnimationFrame(frame) : 0;
+      const settled = Math.abs(target() - cur) < 0.3 && Math.abs(vel) < 2 && Math.abs(turn) < 0.003;
+      raf = settled ? 0 : requestAnimationFrame(frame);
     };
     const wake = () => {
       if (!raf) {
