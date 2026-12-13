@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { SITE_NAME, SITE_URL } from "../seo";
 import { SiteShell } from "../SiteShell";
 import "../globals.css";
 
 export const metadata: Metadata = {
-  title: "Наталія Рашевська — UX/UI дизайнерка",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_NAME,
   description: "Портфоліо UX/UI дизайнерки Наталії Рашевської",
 };
 

@@ -52,6 +52,7 @@ export async function getPublishedWork(slug: string) {
   return {
     ...work,
     coverSize: await publicImageSize(work.cover ?? ""),
+    ogImage: entry.ogImage,
     projectType: entry.projectType,
     behanceUrl: entry.behanceUrl,
     liveUrl: entry.liveUrl,

@@ -52,6 +52,17 @@
 
 Якщо файли кейсів змінювалися поза адмінкою, перезавантажте вкладку перед редагуванням, щоб стара версія не перезаписала зміни. Автопереклад браузера для `localhost` краще вимкнути: він уже спричиняв Hydration Error в адмінці.
 
+## SEO і Open Graph
+
+Метадані сторінок сайту будує `pageMetadata` (`src/app/seo.ts`): title, description, canonical, Open Graph і Twitter card. Там же production-адреса для `metadataBase`; після зміни домену оновіть її.
+
+| Сторінка | title і description | OG-картинка |
+|---|---|---|
+| `/`, `/about`, `/contact`, `/work` | задані у файлі `page.tsx` сторінки (тексти погоджено 2026-12-13) | `src/assets/og-default.jpg`, 1200×630 |
+| `/work/<slug>` | `Title — Наталія Рашевська` і `Summary` кейсу | `OG image` кейсу |
+
+`og-default.jpg` — знімок першого екрана головної: після зміни Hero чи меню його варто перезняти.
+
 ## Перевірка
 
 `npm run check:content` (`scripts/check-content.mjs`), також перший крок `npm run build`. Повторює правила адмінки й ловить те, чого вона не бачить: однаковий `order` у двох кейсів, не-WebP чи відсутній Alt text у тексті, відсутні файли. Числа й шаблони правил: `src/keystatic/rules.mjs`.

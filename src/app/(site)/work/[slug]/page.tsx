@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CaseStudy } from "@/components/sections/CaseStudy";
 import { OtherWorks } from "@/components/sections/OtherWorks";
 import { getPublishedWork, getPublishedWorks } from "@/keystatic/reader";
+import { pageMetadata } from "../../../seo";
 
 // Шаблон чекає на дані кейсу перед показом (без заглушки).
 export const instant = false;
@@ -19,7 +20,13 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const work = await getPublishedWork((await params).slug);
-  return work ? { title: `${work.title} — Наталія Рашевська` } : {};
+  if (!work) return {};
+  return pageMetadata({
+    title: `${work.title} — Наталія Рашевська`,
+    description: work.summary,
+    path: `/work/${work.slug}`,
+    image: work.ogImage ? { url: work.ogImage, alt: work.coverAlt } : undefined,
+  });
 }
 
 export default async function CasePage({ params }: PageProps<"/work/[slug]">) {

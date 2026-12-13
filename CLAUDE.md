@@ -18,6 +18,7 @@
 - Адмінка: `keystatic.config.ts`, локальний режим, колекція `Work`; лише в `npm run dev` (у production 404). Поля, правила, шляхи: `docs/content.md`.
 - Сторінка `/work`: `sections/WorkList.tsx`, дані `src/keystatic/reader.ts` (лише опубліковані, за `order`).
 - Сторінка кейсу `/work/[slug]` (дизайн погоджено 2026-12-13): `sections/CaseStudy.tsx`, `CaseContent.tsx` (Markdoc), `OtherWorks.tsx`. Чернетки й невідомі адреси віддають 404 завдяки `rewrites` у `next.config.ts`; preview чернеток має обходити саме це правило.
+- SEO: `src/app/seo.ts` (`pageMetadata`, production-адреса для `metadataBase`, загальна OG-картинка `src/assets/og-default.jpg`). Кожна сторінка `(site)` задає метадані через `pageMetadata`; у кейсу — `title`, `summary` і `ogImage` з Keystatic.
 - Кейси авторка створює власноруч через адмінку: не імпортувати й не створювати записи за неї.
 - Правила контенту: `src/keystatic/rules.mjs`; перевірка `npm run check:content` входить у `npm run build`. Змінюючи поле, оновлювати конфіг, перевірку й `docs/content.md` разом.
 
