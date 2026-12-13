@@ -511,7 +511,7 @@
   font-weight: 600;
   color: var(--color-brand-chocolate);
 }
-.pfolder-behance-btn { margin-top: 8px; align-self: flex-start; }
+.pfolder-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; margin-top: 8px; }
 
 /* шар-«макет», що розгортається з папки в презентацію й назад (позиціонується з JS) */
 .pfolder-morph {

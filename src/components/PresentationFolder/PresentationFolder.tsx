@@ -33,6 +33,8 @@ export interface PresentationFolderProps {
   slides: PresentationSlide[];
   /** Посилання на кейс у Behance: окреме від відкривання презентації, у новій вкладці. Без нього посилань немає. */
   behanceUrl?: string;
+  /** Адреса сторінки повного кейсу на сайті: кнопка лише в презентації. Без неї кнопки немає (чернетка). */
+  caseHref?: string;
   /** Лише для документації: презентація відкрита одразу. */
   defaultOpen?: boolean;
 }
@@ -58,7 +60,7 @@ const finish = (a: Animation) => a.finished.catch(() => undefined);
  * стрілки, індикатор, свайп, клавіші ←/→, Escape, повернення фокуса на макет у папці.
  * `prefers-reduced-motion`: без руху, лише миттєва зміна стану.
  */
-export function PresentationFolder({ title, caption, description, slides, kind = "mobile", tone = "peach", behanceUrl, defaultOpen = false }: PresentationFolderProps) {
+export function PresentationFolder({ title, caption, description, slides, kind = "mobile", tone = "peach", behanceUrl, caseHref, defaultOpen = false }: PresentationFolderProps) {
   const [phase, setPhase] = useState<Phase>("closed");
   const [index, setIndex] = useState(0);
   const [dragX, setDragX] = useState(0);
@@ -409,11 +411,20 @@ export function PresentationFolder({ title, caption, description, slides, kind =
               {description}
             </p>
             <p className="pfolder-slide-caption" hidden={slides.length < 2}>{slides[index]?.caption}</p>
-            {behanceUrl ? (
-              <GlassButton variant="secondary" shape="pill" pearl href={behanceUrl} target="_blank" rel="noopener noreferrer" className="pfolder-behance-btn">
-                Дивитися кейс на Behance <span aria-hidden="true">↗</span>
-                <span className="sr-only"> (відкриється в новій вкладці)</span>
-              </GlassButton>
+            {caseHref || behanceUrl ? (
+              <div className="pfolder-actions">
+                {caseHref ? (
+                  <GlassButton shape="pill" pearl href={caseHref}>
+                    Переглянути повний кейс <span aria-hidden="true">→</span>
+                  </GlassButton>
+                ) : null}
+                {behanceUrl ? (
+                  <GlassButton variant="secondary" shape="pill" pearl href={behanceUrl} target="_blank" rel="noopener noreferrer" className="pfolder-behance-btn">
+                    Дивитися кейс на Behance <span aria-hidden="true">↗</span>
+                    <span className="sr-only"> (відкриється в новій вкладці)</span>
+                  </GlassButton>
+                ) : null}
+              </div>
             ) : null}
           </div>
         </div>

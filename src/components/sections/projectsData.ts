@@ -13,9 +13,14 @@ export const ALERIO_URL = "https://www.behance.net/gallery/252546013/Alerio-UXUI
 export const REAL_ESTATE_URL = "https://www.behance.net/gallery/236368861/Real-estate-site-Created-for-the-person-Moderator";
 
 /** Дані секції «Мої проєкти» (docs/homepage.md, розділ 2а). Справжні макети: Alerio (екрани застосунку), Real Estate (кейс на Behance, Figma), Prestige Time (знімки зібраного сайту). */
-export const featuredProjects: Record<"alerio" | "realEstate" | "prestige", PresentationFolderProps> = {
+export const featuredProjects: Record<
+  "alerio" | "realEstate" | "prestige",
+  // `caseSlug`: адреса кейсу `/work/<slug>`; кнопка з'являється лише для опублікованого (FeaturedProjects).
+  PresentationFolderProps & { caseSlug: string }
+> = {
   alerio: {
     title: "Alerio",
+    caseSlug: "alerio",
     caption: "UX/UI-дизайн мобільного застосунку",
     description: "Застосунок для людей з харчовими алергіями: сканує страву або штрих-код і одразу показує алергени.",
     kind: "mobile",
@@ -29,6 +34,7 @@ export const featuredProjects: Record<"alerio" | "realEstate" | "prestige", Pres
   },
   realEstate: {
     title: "Real Estate",
+    caseSlug: "real-estate",
     caption: "UX/UI-дизайн вебсайту",
     description: "Вебсайт нерухомості «My Home» для покупців, ріелторів і модераторів: пошук, кабінет модератора й профілі агентів.",
     kind: "browser",
@@ -54,6 +60,7 @@ export const featuredProjects: Record<"alerio" | "realEstate" | "prestige", Pres
   },
   prestige: {
     title: "Prestige Time",
+    caseSlug: "prestige-time",
     caption: "Дизайн інтернет-магазину",
     description: "Сайт бренду годинників з колекцією The Six Hours: від першого враження до запису на консультацію.",
     kind: "browser",

@@ -10,6 +10,8 @@
 | `real-estate` | MY HOME — Real Estate Platform | 2 | вимкнено |
 | `prestige-time` | Prestige Time | 3 | увімкнено (чернетка) |
 
+Статус `draft` також керує кнопкою «Переглянути повний кейс» у презентаціях папок на головній: для чернетки її немає, після публікації вона з’являється з наступним деплоєм (`docs/homepage.md`, 2а).
+
 ## Як відкрити
 
 `npm run dev` → http://localhost:3000/keystatic. У production-збірці `/keystatic` і `/api/keystatic` віддають 404, бо локальний режим не має входу.
