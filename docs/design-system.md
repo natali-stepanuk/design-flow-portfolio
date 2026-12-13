@@ -1,6 +1,6 @@
 # Дизайн-система Warm Pearl Glass
 
-Єдине зведення затвердженого вигляду сайту. Джерело істини: фактична реалізація (звірено 2026-12-06 з комітом `b2e05bf` і незакоміченим станом: `src/app/globals.css`, `src/components/`, `src/app/layout.tsx`). Якщо документ і код розходяться, права реалізація: виправте документ. Нових дизайнерських рішень тут немає; усе, що ще не погоджено авторкою, винесено в розділ 14.
+Єдине зведення затвердженого вигляду сайту. Джерело істини: фактична реалізація (звірено 2026-12-06 з комітом `b2e05bf` і незакоміченим станом: `src/app/globals.css`, `src/components/`, `src/app/SiteShell.tsx`). Якщо документ і код розходяться, права реалізація: виправте документ. Нових дизайнерських рішень тут немає; усе, що ще не погоджено авторкою, винесено в розділ 14.
 
 Деталі й розрахунки: `docs/tokens.md` (значення, контраст), `docs/design-decisions.md` (історія рішень), Storybook (`npm run storybook`, http://localhost:6006): `Foundations/Design System`, `Foundations/Warm Pearl Glass`, `Foundations/Tokens`.
 
@@ -52,7 +52,7 @@
 | Роль | Токен | Колір |
 |---|---|---|
 | H1, H2, H3, навігація, кнопки, підписи полів, логотип | `text-ink`, `text-brand-chocolate` | Chocolate |
-| Основний текст, описи, підказки | `text-ink-muted`, `text-brand-chestnut` (`body` у `layout.tsx`) | Chestnut |
+| Основний текст, описи, підказки | `text-ink-muted`, `text-brand-chestnut` (`body` у `SiteShell.tsx`) | Chestnut |
 | Акцентні слова у великих заголовках (Hero) | `text-brand-clay` | Clay, лише великий текст на `canvas`/`milk` (≥3:1; фактично 4,29 і 4,65) |
 | Текст на темних градієнтах | `text-brand-milk` | Milk, лише на Terracotta Glass із `glass-scrim` і на Deep Luxury |
 | Помилка, успіх | `text-danger`, `text-success` | без змін |
@@ -220,7 +220,7 @@
 
 ### 6.5 SiteFooter: спільний футер (погоджено 2026-12-06)
 
-`src/components/SiteFooter/` (`SiteFooter.tsx`, `SiteFooter.css`; історії `Components/Site Footer`, чотири ширини). Підключено в `src/app/layout.tsx`; зміст і посилання: `docs/layout.md`. Ліворуч від імені фірмовий знак `BrandMark` (5.1, 2026-12-08), як у шапці.
+`src/components/SiteFooter/` (`SiteFooter.tsx`, `SiteFooter.css`; історії `Components/Site Footer`, чотири ширини). Підключено в `src/app/SiteShell.tsx`; зміст і посилання: `docs/layout.md`. Ліворуч від імені фірмовий знак `BrandMark` (5.1, 2026-12-08), як у шапці.
 
 - **Панель:** одна світла перламутрова: `bg-glass-fill`, `rounded-card-lg`, `border-glass-edge`, `shadow-pearl-panel`; під текстом шар `bg-pearl-light` на 50 % (виразніший перелив, ближчий до шапки), верхній відблиск `bg-glass-gloss`, два м'які світлі кола milk і champagne та повільний перелив `.pearl-sheen-a/b`. Без плаваючих геометричних форм.
 - **Іконки:** Telegram, WhatsApp, LinkedIn, Behance (`infoIcons.tsx`, Simple Icons CC0, `currentColor`) у круглих скляних обрамленнях `.footer-social` 48 px: `glass-fill`, кромка `glass-edge`, вигнутий відблиск, hover/focus: підйом на 2 px, сяйво powder/terracotta, прохід світла. Підписи для скрінрідера приховані (`sr-only`), посилання `target="_blank" rel="noopener noreferrer"`.
@@ -336,7 +336,7 @@
 - Використовуються наявні `.glass-float` + `.glass-float-N` (як у `Hero`): `translate3d` 0 → (`--float-x`, −`--float-amp`), 6–10 px, `ease-in-out`, нескінченно. Незалежність забезпечують різні варіанти: коло `glass-float-2` (7,5 с, затримка −3,5 с), квадрат `glass-float-4` (6,8 с, −5 с), трикутник `glass-float-1` (6 с, −1 с). Нахил задано властивістю `rotate`, тому не конфліктує з анімацією `transform`.
 - `prefers-reduced-motion: reduce` вимикає паріння (правило `.glass-float` у `globals.css`); форми лишаються на місці.
 - Нових keyframes, тривалостей і амплітуд не додавати; hover і клік фігури не мають, інтерактивними не виглядають.
-- Перевірено на 375, 768, 1024, 1440: накладань на текст і фото немає, горизонтальної прокрутки немає (обрізання `overflow-x-clip` у `layout.tsx`).
+- Перевірено на 375, 768, 1024, 1440: накладань на текст і фото немає, горизонтальної прокрутки немає (обрізання `overflow-x-clip` у `SiteShell.tsx`).
 
 ### 8.3 Затверджена панель: «Відкрита до нових проєктів» на /about (перламутрова з переливом, без геометрії)
 
@@ -392,7 +392,7 @@
 
 - **Портрет на першому екрані:** фото з прозорим фоном лежить прямо на композиції фону: без картки, підкладки, рамки, тіні, заокруглення; не обрізати. Нижній край розчиняється (`.portrait`, маска від `--portrait-fade-from`, 65 %). Ширина `max-w-portrait` (480; на 1024 `lg:max-w-portrait-lg`, 440), орієнтир пропорції `aspect-portrait` (4/5), дзеркалення `mirrored` без зміни файлу, `priority` на першому екрані. Позаду арка й скляні форми (розділ 8).
 - **Обкладинки проєктів:** `aspect-cover` (2/1), `rounded-card`, підкладка `card-inner-*`.
-- **Картинки лежать у `src/assets`, імпортуються;** `alt` обов'язковий; декоративні форми поряд не читаються скрінрідером.
+- **Картинки лежать у `src/assets`, імпортуються** (виняток: зображення кейсів із Keystatic у `public/images/work/`, `docs/content.md`); `alt` обов'язковий; декоративні форми поряд не читаються скрінрідером.
 - Фото знайомства на `/about`: розділ 8.1 (скляна композиція B). Фото творчих робіт: панель і шари, розділ 8.2.
 
 ## 10. Відступи, закруглення, розкладка

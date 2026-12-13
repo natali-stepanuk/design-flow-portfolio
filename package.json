@@ -4,13 +4,17 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "storybook build -o public/storybook && next build",
+    "build": "npm run check:content && storybook build -o public/storybook && next build",
     "start": "next start",
     "lint": "eslint",
+    "check:content": "node scripts/check-content.mjs",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build -o public/storybook"
   },
   "dependencies": {
+    "@keystatic/core": "^0.6.10",
+    "@keystatic/next": "^5.0.5",
+    "@markdoc/markdoc": "^0.7.0",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
@@ -28,6 +32,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "eslint-plugin-storybook": "^10.6.8",
+    "js-yaml": "^4.3.3",
     "storybook": "^10.6.8",
     "tailwindcss": "4.3.3",
     "typescript": "^5",

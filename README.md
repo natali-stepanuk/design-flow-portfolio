@@ -14,6 +14,7 @@
 - Tailwind CSS 4 (токени в `@theme`, `src/app/globals.css`)
 - Storybook 10 (`@storybook/nextjs-vite`, addons `docs` і `a11y`)
 - Resend (надсилання заявок з форми через Server Action)
+- Keystatic (локальна адмінка кейсів, `/keystatic` лише в `npm run dev`)
 - Публікація: Vercel
 
 ## Сторінки
@@ -44,9 +45,10 @@ npm run dev
 | Команда | Що робить |
 |---|---|
 | `npm run dev` | Dev-сервер Next.js |
-| `npm run build` | Збірка Storybook у `public/storybook`, потім production-збірка Next.js |
+| `npm run build` | Перевірка кейсів, збірка Storybook у `public/storybook`, потім production-збірка Next.js |
 | `npm run start` | Запуск зібраного сайту |
 | `npm run lint` | ESLint |
+| `npm run check:content` | Перевірка кейсів (також перший крок `build`) |
 | `npm run storybook` | Storybook локально на http://localhost:6006 |
 | `npm run build-storybook` | Лише збірка Storybook |
 
@@ -57,6 +59,7 @@ npm run dev
 - Токени: [docs/tokens.md](docs/tokens.md)
 - Головна: [docs/homepage.md](docs/homepage.md); «Про мене»: [docs/about.md](docs/about.md); «Контакти»: [docs/contact.md](docs/contact.md)
 - Шапка й футер: [docs/layout.md](docs/layout.md)
+- Адмінка й кейси: [docs/content.md](docs/content.md)
 - Рішення щодо анімації, перламутру й доступності: [docs/design-decisions.md](docs/design-decisions.md)
 
 `ProjectFolder` (прототип папки проєкту) — локальний архівний прототип авторки, у репозиторій не входить.

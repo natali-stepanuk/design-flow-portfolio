@@ -9,7 +9,15 @@
 - Next.js 16 (App Router), React 19, TypeScript
 - Tailwind CSS 4: токени в блоці `@theme` у `src/app/globals.css`, значення й джерела в `docs/tokens.md`
 - Storybook 10 (`@storybook/nextjs-vite`, addons `docs` і `a11y`), конфіг у `.storybook/`
-- Команди: `npm run dev`, `npm run build`, `npm run lint`, `npm run storybook` (порт 6006), `npm run build-storybook`
+- Команди: `npm run dev`, `npm run build`, `npm run lint`, `npm run check:content`, `npm run storybook` (порт 6006), `npm run build-storybook`
+
+## Структура app і адмінка (Keystatic)
+
+- Два root layout, спільного `app/layout.tsx` немає: сайт `src/app/(site)/` (`/`, `/about`, `/contact`; розмітка в `src/app/SiteShell.tsx`) і адмінка `src/app/(keystatic)/` (`/keystatic`, без шапки, футера й `globals.css`). Нові сторінки сайту додавати лише в `(site)`.
+- 404: `src/app/global-not-found.tsx` (`experimental.globalNotFound`), повторює стандартну 404 Next.js у `SiteShell`; її кольори не є кольорами дизайн-системи.
+- Адмінка: `keystatic.config.ts`, локальний режим, колекція `Work`; лише в `npm run dev` (у production 404). Поля, правила, шляхи: `docs/content.md`.
+- Кейси авторка створює власноруч через адмінку: не імпортувати й не створювати записи за неї.
+- Правила контенту: `src/keystatic/rules.mjs`; перевірка `npm run check:content` входить у `npm run build`. Змінюючи поле, оновлювати конфіг, перевірку й `docs/content.md` разом.
 
 ## Робота з Git
 
@@ -88,7 +96,7 @@
 - Технічну реалізацію палітри, градієнтів і компонентів погоджено попередньо; остаточне візуальне погодження разом із типографікою. Новий напрям у кінці `src/app/globals.css` і в `docs/tokens.md`, розділ 10. Storybook: `Foundations/Design System`, `Foundations/Warm Pearl Glass`, `Components/GlassButton`, `PearlPanel`, `GlassCard`, `SectionTransition`.
 - Палітра (токени `brand-*`, HEX не змінювати): Milk `#FFFAF3`, Cream `#F5F1EC`, Champagne `#E7C9AE`, Powder `#DFA58E`, Terracotta `#E57D58`, Clay `#AD5B42`, Chestnut `#753C30`, Chocolate `#30221E`. Cream = `canvas`, Terracotta = `accent`; `envelope-*` і інші наявні токени не замінювати без погодження.
 - Градієнти 135°: `bg-pearl-light`, `bg-rose-champagne`, `bg-terracotta-glass`, `bg-deep-luxury`. Прозорість, відблиски, тіні: `glass-*`, `shadow-glass-*`, `shadow-pearl-panel`.
-- Типографіка: Golos Text (`font-pearl`, змінна `--font-golos`), розміри тексту — єдиний набір `text-*` (колишні `text-pearl-*` об'єднано 2026-12-06); підключено в `layout.tsx`. H1 700, H2/H3 600, текст 400, навігація 500, кнопки 600 (`docs/tokens.md`, 10.6).
+- Типографіка: Golos Text (`font-pearl`, змінна `--font-golos`), розміри тексту — єдиний набір `text-*` (колишні `text-pearl-*` об'єднано 2026-12-06); підключено в `src/app/SiteShell.tsx`. H1 700, H2/H3 600, текст 400, навігація 500, кнопки 600 (`docs/tokens.md`, 10.6).
 - Лише через токени; нових декоративних відтінків не додавати; функціональні `danger`, `success`, `focus-ring` лишаються.
 - Текст лише на поверхнях із контрастом ≥4,5:1 (таблиця в розділі 10.4): на Terracotta Glass тільки із `glass-scrim`; на Rose Champagne текст лише на внутрішній плашці.
 - `GlassButton` (pearl, pill) використано в `Hero`, у модальній презентації папок і як кнопку відправлення `ContactForm` (для `href` є `target`, `rel`); `PearlPanel`, `GlassCard`, `SectionTransition` на сторінках поки не використовувати. `Button` не замінювати (форми, `/contact`).
@@ -137,7 +145,7 @@
 
 ## SiteFooter: спільний футер (погоджено 2026-12-06; `docs/design-system.md`, 6.5; `docs/layout.md`)
 
-- `src/components/SiteFooter/` (історії `Components/Site Footer`): одна світла перламутрова панель (`bg-glass-fill` + `bg-pearl-light` 50 %, `rounded-card-lg`, `glass-edge`, `shadow-pearl-panel`, `.pearl-sheen-*`), три колонки на десктопі, на планшеті ім'я й опис на всю ширину та дві колонки нижче, на мобільному навігація у дві колонки. Круглі скляні іконки `.footer-social` у `SiteFooter.css`. Підключено лише в `src/app/layout.tsx`; `sections/Footer.tsx` прибрано.
+- `src/components/SiteFooter/` (історії `Components/Site Footer`): одна світла перламутрова панель (`bg-glass-fill` + `bg-pearl-light` 50 %, `rounded-card-lg`, `glass-edge`, `shadow-pearl-panel`, `.pearl-sheen-*`), три колонки на десктопі, на планшеті ім'я й опис на всю ширину та дві колонки нижче, на мобільному навігація у дві колонки. Круглі скляні іконки `.footer-social` у `SiteFooter.css`. Підключено лише в `src/app/SiteShell.tsx`; `sections/Footer.tsx` прибрано.
 - Телефон, email, соцмережі й посилання: єдине джерело `src/components/sections/contactLinks.ts` (його використовують футер і `/contact`); логотипи соцмереж у `infoIcons.tsx`. Іконки соцмереж: компонент `SocialLinks` (`src/components/SiteFooter/SocialLinks.tsx`, `.footer-social`), спільний для футера й контактного блоку `/contact` (погоджено 2026-12-06: телефон `tel:`, пошта з копіюванням, чотири іконки ліворуч від конверта); не дублювати стилі. Вигляд, розкладку, іконки й анімацію без погодження не змінювати; плаваючих форм у футері немає.
 
 ## Прототипи й аудит (2026-12-06; `docs/design-system.md`, розділи 14–15)
@@ -176,12 +184,12 @@
 
 ## Секції сторінки
 
-- Шапка sticky: обгортка в `src/app/layout.tsx` (`sticky top-0`, без фону з 2026-12-08: контент іде під скляною пілюлею); `Header` виставляє `--header-height`, від нього `scroll-padding-top` у `globals.css`.
+- Шапка sticky: обгортка в `src/app/SiteShell.tsx` (`sticky top-0`, без фону з 2026-12-08: контент іде під скляною пілюлею); `Header` виставляє `--header-height`, від нього `scroll-padding-top` у `globals.css`.
 
 - Кожна секція сторінки — окремий компонент у `src/components/sections/` (`<Назва>.tsx`).
 - Секції не потребують історій у Storybook.
 - Порядок, `id` і вміст секцій — за `docs/homepage.md`.
-- Ширину контенту й відстані між секціями задає сторінка (`src/app/page.tsx`), не самі секції.
+- Ширину контенту й відстані між секціями задає сторінка (`src/app/(site)/page.tsx`), не самі секції.
 
 ## Компоненти
 
@@ -216,9 +224,9 @@
 - Використовуй готові компоненти замість нових.
 - Кожен інтерактивний елемент має стани default, hover, focus, disabled; поле форми ще й помилку.
 - Вимкнена кнопка через `aria-disabled` (проп `disabled`) із поясненням (`disabledReason`).
-- Картинки лежать у `src/assets` і імпортуються.
+- Картинки лежать у `src/assets` і імпортуються. Виняток: зображення кейсів, які завантажує Keystatic, лежать у `public/images/work/<slug>/`.
 - Після змін у компоненті (крім секцій) оновлюй його історію й документацію в Storybook.
-- Шапка і футер (`SiteFooter`) — лише в `src/app/layout.tsx`, сторінки їх не повторюють.
+- Шапка і футер (`SiteFooter`) — лише в `src/app/SiteShell.tsx`, сторінки їх не повторюють.
 
 ## Посилання
 

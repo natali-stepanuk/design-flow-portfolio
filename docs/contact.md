@@ -1,8 +1,8 @@
 # Сторінка «Контакти»: опис по секціях
 
-Адреса: `/contact`. Шапка й футер спільні, лежать у `src/app/layout.tsx` і на сторінці не повторюються (`docs/layout.md`). Розміри в px. Спільні параметри (бічні відступи, відстані між секціями) беруться з `docs/homepage.md`; ширину контенту (до 1280) і відстані між секціями задає сторінка (`src/app/contact/page.tsx`), не самі секції.
+Адреса: `/contact`. Шапка й футер спільні, лежать у `src/app/SiteShell.tsx` і на сторінці не повторюються (`docs/layout.md`). Розміри в px. Спільні параметри (бічні відступи, відстані між секціями) беруться з `docs/homepage.md`; ширину контенту (до 1280) і відстані між секціями задає сторінка (`src/app/(site)/contact/page.tsx`), не самі секції.
 
-**Реалізовано** (`src/app/contact/page.tsx`, секції `ContactHero`, `ContactFormSection` у `src/components/sections/`; спільні контакти й клас посилань — `contactLinks.ts` там само). Погоджено з авторкою.
+**Реалізовано** (`src/app/(site)/contact/page.tsx`, секції `ContactHero`, `ContactFormSection` у `src/components/sections/`; спільні контакти й клас посилань — `contactLinks.ts` там само). Погоджено з авторкою.
 
 ## Мета
 

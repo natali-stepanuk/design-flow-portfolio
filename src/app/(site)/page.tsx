@@ -6,7 +6,7 @@ import { Services } from "@/components/sections/Services";
 
 /*
   Каркас головної за docs/homepage.md. Шапка, футер, бічні відступи й ширина
-  контенту — у layout.tsx (docs/layout.md); тут лише відстані між секціями.
+  контенту — у SiteShell.tsx (docs/layout.md); тут лише відстані між секціями.
 */
 const sectionGap =
   "flex flex-col gap-section md:gap-section-md lg:gap-section-lg xl:gap-section-xl";

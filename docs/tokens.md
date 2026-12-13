@@ -341,7 +341,7 @@
 
 ### 10.6 Типографіка Warm Pearl Glass (Golos Text, застосовано)
 
-Шрифт **Golos Text** (`next/font/google`, subsets `latin` і `cyrillic`, змінний 400–900), змінна `--font-golos`, токен `--font-pearl` (`font-pearl`). Підключений у `layout.tsx` і в Storybook; Inter і Manrope з проєкту прибрано. **Розміри й висоти рядка ті самі, що в наявних `--text-*`**; змінено лише шрифт і жирність. Наявні `--font-*` і `--text-*` не змінені.
+Шрифт **Golos Text** (`next/font/google`, subsets `latin` і `cyrillic`, змінний 400–900), змінна `--font-golos`, токен `--font-pearl` (`font-pearl`). Підключений у `SiteShell.tsx` і в Storybook; Inter і Manrope з проєкту прибрано. **Розміри й висоти рядка ті самі, що в наявних `--text-*`**; змінено лише шрифт і жирність. Наявні `--font-*` і `--text-*` не змінені.
 
 | Роль | Токени (класи `text-*`) | Жирність | Розмір / висота рядка |
 |---|---|---|---|

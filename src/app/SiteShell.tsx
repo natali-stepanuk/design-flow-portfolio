@@ -1,23 +1,18 @@
-import type { Metadata } from "next";
 import { SiteFooter } from "@/components/SiteFooter/SiteFooter";
 import { Header } from "@/components/sections/Header";
 import { golos } from "./fonts";
-import "./globals.css";
-
-export const metadata: Metadata = {
-  title: "Наталія Рашевська — UX/UI дизайнерка",
-  description: "Портфоліо UX/UI дизайнерки Наталії Рашевської",
-};
 
 /*
-  Спільне для всіх сторінок (docs/layout.md): шапка, футер і обгортка.
+  Спільне для всіх сторінок сайту (docs/layout.md): <html>, шапка, футер і обгортка.
   Бічні відступи, ширину контенту й відстані між секціями задає лише цей файл.
+  Його використовують root layout сайту `(site)/layout.tsx` і `global-not-found.tsx`.
+  Адмінка `/keystatic` має власний root layout і цього файлу не бачить.
 */
 const sectionGap =
   "flex flex-col gap-section md:gap-section-md lg:gap-section-lg xl:gap-section-xl";
 const sidePadding = "px-4 md:px-8 lg:px-10 xl:px-20";
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="uk"
