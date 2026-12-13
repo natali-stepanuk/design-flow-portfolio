@@ -12,6 +12,7 @@ export interface SiteFooterNavItem {
 /** Навігація футера (docs/design-system.md): головна та розділи сайту. */
 export const footerNav: SiteFooterNavItem[] = [
   { label: "Головна", href: "/" },
+  { label: "Роботи", href: "/work" },
   { label: "Послуги", href: "/#services" },
   { label: "Процес роботи", href: "/#process" },
   { label: "Про мене", href: "/about" },

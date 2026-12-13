@@ -21,9 +21,11 @@ export function InfoTag({ children, icon, iconNode, className = "" }: InfoTagPro
     <li
       className={`inline-flex h-9 cursor-default items-center gap-2 rounded-pill border border-brand-champagne bg-glass-fill px-3 text-card-caption text-brand-chocolate ${className}`}
     >
-      <span aria-hidden="true" className="flex size-4 shrink-0 items-center justify-center text-brand-chestnut">
-        {iconNode ?? (icon ? <Icon name={icon} className="size-4" /> : null)}
-      </span>
+      {iconNode || icon ? (
+        <span aria-hidden="true" className="flex size-4 shrink-0 items-center justify-center text-brand-chestnut">
+          {iconNode ?? (icon ? <Icon name={icon} className="size-4" /> : null)}
+        </span>
+      ) : null}
       <span>{children}</span>
     </li>
   );

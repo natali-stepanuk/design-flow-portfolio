@@ -6,6 +6,7 @@ import { Logo } from "../Logo/Logo";
 import { Navigation } from "../Navigation/Navigation";
 
 const menu = [
+  { id: "work", label: "Роботи", href: "/work" },
   { id: "services", label: "Послуги", href: "/#services" },
   { id: "process", label: "Процес роботи", href: "/#process" },
   { id: "about", label: "Про мене", href: "/about" },

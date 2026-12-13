@@ -13,9 +13,10 @@
 
 ## Структура app і адмінка (Keystatic)
 
-- Два root layout, спільного `app/layout.tsx` немає: сайт `src/app/(site)/` (`/`, `/about`, `/contact`; розмітка в `src/app/SiteShell.tsx`) і адмінка `src/app/(keystatic)/` (`/keystatic`, без шапки, футера й `globals.css`). Нові сторінки сайту додавати лише в `(site)`.
+- Два root layout, спільного `app/layout.tsx` немає: сайт `src/app/(site)/` (`/`, `/work`, `/about`, `/contact`; розмітка в `src/app/SiteShell.tsx`) і адмінка `src/app/(keystatic)/` (`/keystatic`, без шапки, футера й `globals.css`). Нові сторінки сайту додавати лише в `(site)`.
 - 404: `src/app/global-not-found.tsx` (`experimental.globalNotFound`), повторює стандартну 404 Next.js у `SiteShell`; її кольори не є кольорами дизайн-системи.
 - Адмінка: `keystatic.config.ts`, локальний режим, колекція `Work`; лише в `npm run dev` (у production 404). Поля, правила, шляхи: `docs/content.md`.
+- Сторінка `/work`: `sections/WorkList.tsx`, дані `src/keystatic/reader.ts` (лише опубліковані, за `order`).
 - Кейси авторка створює власноруч через адмінку: не імпортувати й не створювати записи за неї.
 - Правила контенту: `src/keystatic/rules.mjs`; перевірка `npm run check:content` входить у `npm run build`. Змінюючи поле, оновлювати конфіг, перевірку й `docs/content.md` разом.
 
@@ -199,8 +200,8 @@
   з `href` стає `<a>` з тим самим виглядом. Стани: default, hover, focus, disabled.
 - **FormField**: поле з підписом над ним; `multiline` робить його `<textarea>`. Пропси `label`, `error`, `hint` (підказка під полем; за помилки замість неї текст помилки), `multiline`, `id`, `disabled`, `defaultValue` + пропси `<input>` або `<textarea>` (зокрема `autoComplete`). Перед текстом помилки прихований префікс «Помилка:», тому в `error` це слово не пишеться.
   Стани: default, hover, focus, заповнене, помилка, disabled.
-- **WorkCard**: картка роботи, уся є посиланням. Пропси `title`, `description`, `cover`, `coverAlt`, `href`.
-  Без `cover` порожня підкладка `card-inner-1`. Стани: default, hover, focus.
+- **WorkCard** (вигляд Warm Pearl Glass на `/work`, погоджено 2026-12-13; композицію, пропорції й підзаголовок без погодження не змінювати): картка роботи, уся є посиланням. Пропси `title`, `description`, `cover` (імпорт або шлях із `public`), `coverAlt`, `href`, `role`, `year`, `tags`, `headingLevel`, `priority`.
+  Скло `.glass-card`, обкладинка 3:2 без обрізання, теги `InfoTag` без іконок. Без `cover` порожня підкладка `card-inner-1`. Стани: default, hover, focus.
 - **Logo**: фірмовий знак `BrandMark` ліворуч, ім'я «Наталія Рашевська» та підпис «UX/UI Designer» праворуч (`gap-2 md:gap-3`); проп `href` (за замовчуванням `#top`).
 - **BrandMark** (затверджений логотип авторки, 2026-12-08; `docs/design-system.md`, 5.1): скляна літера N, `src/assets/brand/logo-mark.webp` (прозорий фон; майстер `logo-mark.png`, оригінал `logo-original.webp` не змінювати). Самостійний фірмовий акцент: кольори, скло й тіні оригіналу не підганяти під палітру, не перемальовувати, без фільтрів і анімації. Пропси `size` (`header` 44 / від 768 52 px, не збільшує шапку; `display` 128 px), `alt` (порожній поруч з ім'ям), `priority`. Лінза `--nav-lens-brand` центрована на 168 px. Розміщення в шапці погоджено 2026-12-08: кольори, розміри, прозорість і композицію не змінювати. Той самий знак (`size="header"`) у `SiteFooter` ліворуч від імені. Favicon: `src/app/favicon.ico` (16/32/48), `icon.png` (192), `apple-icon.png` (180, оригінал із фоном), історія `Foundations/Favicon`; на 16 px N майже не читається, спрощення лише за погодженням.
   Ім'я `ink`, підпис `accent-text`. Стани: default, hover, focus. Відступ 4 px між рядками (`gap-1`) — виняток із кроків відступів.
