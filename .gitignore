@@ -54,3 +54,6 @@ public/storybook
 
 # Vercel recovery codes
 vercel-recovery-codes-*.txt
+
+# Підготовчі матеріали кейсів (не для репозиторію)
+/Portfolio Cases*/
