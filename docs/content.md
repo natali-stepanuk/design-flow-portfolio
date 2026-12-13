@@ -1,8 +1,8 @@
 # Контент кейсів: Keystatic
 
-Кейси портфоліо редагуються в адмінці Keystatic. Зараз вона працює лише локально (`storage: local`): зберігає файли прямо в проєкт, далі їх треба закомітити. Конфігурація: `keystatic.config.ts` у корені.
+Кейси портфоліо редагуються в адмінці Keystatic у режимі GitHub (`storage: github`): вхід через GitHub App, а **Save** створює коміт у репозиторії `natali-stepanuk/design-flow-portfolio`. Конфігурація: `keystatic.config.ts` у корені.
 
-**Стан (2026-12-13):** є адмінка, колекція `Work` і три кейси. Сторінка `/work` показує опубліковані кейси; кожен із них має сторінку `/work/<slug>`. GitHub-режиму й Preview ще немає. Кейси авторка створює сама через адмінку.
+**Стан (2026-12-13):** є адмінка, колекція `Work` і три кейси. Сторінка `/work` показує опубліковані кейси; кожен із них має сторінку `/work/<slug>`. Preview ще немає. Кейси авторка створює сама через адмінку.
 
 | Slug | Кейс | Order | Draft |
 |---|---|---|---|
@@ -14,7 +14,23 @@
 
 ## Як відкрити
 
-`npm run dev` → http://localhost:3000/keystatic. У production-збірці `/keystatic` і `/api/keystatic` віддають 404, бо локальний режим не має входу.
+- Production: https://design-flow-portfolio-two.vercel.app/keystatic
+- Локально: `npm run dev` → http://127.0.0.1:3000/keystatic (не `localhost`: вхід через GitHub повертає на `127.0.0.1`).
+
+Коміт у `main` публікує сайт, тому збереження в гілці `main` одразу йде в production. Після редагування в адмінці локально виконайте `git pull`.
+
+## GitHub App і змінні середовища
+
+GitHub App створюється один раз із локальної адмінки (майстер на `/keystatic/setup`; у полі **Deployed App URL** — production-адреса, щоб додався її Redirect URI). Доступ застосунку: лише репозиторій портфоліо. Майстер записує ключі в `.env` (у git не потрапляє).
+
+| Змінна | Vercel |
+|---|---|
+| `KEYSTATIC_GITHUB_CLIENT_ID` | Secret |
+| `KEYSTATIC_GITHUB_CLIENT_SECRET` | Secret |
+| `KEYSTATIC_SECRET` | Secret |
+| `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` | звичайна: значення й так потрапляє в код сторінки |
+
+Після зміни змінних на Vercel потрібен новий деплой. Без ключів `/api/keystatic` віддає 404.
 
 ## Колекція Work
 

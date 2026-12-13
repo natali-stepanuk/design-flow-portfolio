@@ -11,7 +11,8 @@ import {
 } from "./src/keystatic/rules.mjs";
 
 /*
-  Keystatic у локальному режимі: адмінка http://localhost:3000/keystatic пише файли прямо в проєкт.
+  Keystatic у режимі GitHub: вхід через GitHub App, збереження в адмінці — це коміт у репозиторій.
+  Ключі (KEYSTATIC_*) лежать у `.env` локально і в змінних середовища Vercel (docs/content.md).
   Підписи й підказки англійською. Правила, яких адмінка перевірити не може (унікальний order,
   зображення в тексті), перевіряє scripts/check-content.mjs під час збірки.
 */
@@ -24,7 +25,7 @@ const webp = {
 };
 
 export default config({
-  storage: { kind: "local" },
+  storage: { kind: "github", repo: "natali-stepanuk/design-flow-portfolio" },
   collections: {
     work: collection({
       label: "Work",

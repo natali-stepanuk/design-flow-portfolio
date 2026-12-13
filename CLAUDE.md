@@ -15,7 +15,7 @@
 
 - Два root layout, спільного `app/layout.tsx` немає: сайт `src/app/(site)/` (`/`, `/work`, `/about`, `/contact`; розмітка в `src/app/SiteShell.tsx`) і адмінка `src/app/(keystatic)/` (`/keystatic`, без шапки, футера й `globals.css`). Нові сторінки сайту додавати лише в `(site)`.
 - 404: `src/app/global-not-found.tsx` (`experimental.globalNotFound`), повторює стандартну 404 Next.js у `SiteShell`; її кольори не є кольорами дизайн-системи.
-- Адмінка: `keystatic.config.ts`, локальний режим, колекція `Work`; лише в `npm run dev` (у production 404). Поля, правила, шляхи: `docs/content.md`.
+- Адмінка: `keystatic.config.ts`, режим GitHub (репозиторій `natali-stepanuk/design-flow-portfolio`), колекція `Work`; локально й у production, вхід через GitHub App. Збереження в адмінці — це коміт у GitHub (у `main` публікує сайт). Ключі `KEYSTATIC_*`: локально `.env`, на Vercel змінні середовища. Поля, правила, шляхи, налаштування: `docs/content.md`.
 - Сторінка `/work`: `sections/WorkList.tsx`, дані `src/keystatic/reader.ts` (лише опубліковані, за `order`).
 - Сторінка кейсу `/work/[slug]` (дизайн погоджено 2026-12-13): `sections/CaseStudy.tsx`, `CaseContent.tsx` (Markdoc), `OtherWorks.tsx`. Чернетки й невідомі адреси віддають 404 завдяки `rewrites` у `next.config.ts`; preview чернеток має обходити саме це правило.
 - SEO: `src/app/seo.ts` (`pageMetadata`, production-адреса для `metadataBase`, загальна OG-картинка `src/assets/og-default.jpg`). Кожна сторінка `(site)` задає метадані через `pageMetadata`; у кейсу — `title`, `summary` і `ogImage` з Keystatic.

@@ -14,7 +14,7 @@
 - Tailwind CSS 4 (токени в `@theme`, `src/app/globals.css`)
 - Storybook 10 (`@storybook/nextjs-vite`, addons `docs` і `a11y`)
 - Resend (надсилання заявок з форми через Server Action)
-- Keystatic (локальна адмінка кейсів, `/keystatic` лише в `npm run dev`)
+- Keystatic (адмінка кейсів `/keystatic`, режим GitHub: вхід через GitHub App, збереження комітить у репозиторій)
 - Публікація: Vercel
 
 ## Сторінки

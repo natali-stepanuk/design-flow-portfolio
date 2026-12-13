@@ -1,15 +1,21 @@
 import { makeRouteHandler } from "@keystatic/next/route-handler";
 import config from "../../../../../keystatic.config";
 
-const handler = makeRouteHandler({ config });
+/*
+  Вхід в адмінку через GitHub App. Без ключів Keystatic у production кидає помилку вже під час
+  збірки, тому там, де їх не задано, API відповідає 404. У `npm run dev` без ключів
+  працює майстер створення GitHub App.
+*/
+const configured = Boolean(
+  process.env.KEYSTATIC_GITHUB_CLIENT_ID &&
+    process.env.KEYSTATIC_GITHUB_CLIENT_SECRET &&
+    process.env.KEYSTATIC_SECRET,
+);
 
-// Локальний режим без входу: поза `npm run dev` API адмінки відповідає 404.
-function localOnly(handle: (request: Request) => Promise<Response>) {
-  return async (request: Request) =>
-    process.env.NODE_ENV === "production"
-      ? new Response("Not Found", { status: 404 })
-      : handle(request);
-}
+const handler =
+  configured || process.env.NODE_ENV === "development" ? makeRouteHandler({ config }) : null;
 
-export const GET = localOnly(handler.GET);
-export const POST = localOnly(handler.POST);
+const notFound = async () => new Response("Not Found", { status: 404 });
+
+export const GET = handler?.GET ?? notFound;
+export const POST = handler?.POST ?? notFound;

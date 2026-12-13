@@ -19,6 +19,8 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // GitHub App повертає на 127.0.0.1, тому локальну адмінку відкривають саме за цією адресою.
+  allowedDevOrigins: ["127.0.0.1"],
   // Два root layout (сайт і адмінка), тому 404 — окремий app/global-not-found.tsx.
   experimental: {
     globalNotFound: true,
