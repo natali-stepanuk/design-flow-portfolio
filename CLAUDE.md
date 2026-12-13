@@ -17,6 +17,7 @@
 - 404: `src/app/global-not-found.tsx` (`experimental.globalNotFound`), повторює стандартну 404 Next.js у `SiteShell`; її кольори не є кольорами дизайн-системи.
 - Адмінка: `keystatic.config.ts`, локальний режим, колекція `Work`; лише в `npm run dev` (у production 404). Поля, правила, шляхи: `docs/content.md`.
 - Сторінка `/work`: `sections/WorkList.tsx`, дані `src/keystatic/reader.ts` (лише опубліковані, за `order`).
+- Сторінка кейсу `/work/[slug]` (дизайн погоджено 2026-12-13): `sections/CaseStudy.tsx`, `CaseContent.tsx` (Markdoc), `OtherWorks.tsx`. Чернетки й невідомі адреси віддають 404 завдяки `rewrites` у `next.config.ts`; preview чернеток має обходити саме це правило.
 - Кейси авторка створює власноруч через адмінку: не імпортувати й не створювати записи за неї.
 - Правила контенту: `src/keystatic/rules.mjs`; перевірка `npm run check:content` входить у `npm run build`. Змінюючи поле, оновлювати конфіг, перевірку й `docs/content.md` разом.
 
@@ -196,6 +197,7 @@
 
 Кожен (крім секцій) у `src/components/<Назва>/`, поруч `<Назва>.stories.tsx` (одна історія з Controls і docs).
 
+- **Lightbox** (погоджено 2026-12-13; зображення кейсу): мініатюра-кнопка, нативний `<dialog>` на весь екран, вміщений вигляд і повний розмір із прокруткою; закриття хрестиком, Escape, натисканням поза зображенням; фокус повертається. Пропси `src`, `alt`, `width`, `height`, `sizes`, `className`, `eager`.
 - **Button**: варіанти `primary`, `secondary`; розміри `md`, `lg`; `disabled` + `disabledReason`;
   з `href` стає `<a>` з тим самим виглядом. Стани: default, hover, focus, disabled.
 - **FormField**: поле з підписом над ним; `multiline` робить його `<textarea>`. Пропси `label`, `error`, `hint` (підказка під полем; за помилки замість неї текст помилки), `multiline`, `id`, `disabled`, `defaultValue` + пропси `<input>` або `<textarea>` (зокрема `autoComplete`). Перед текстом помилки прихований префікс «Помилка:», тому в `error` це слово не пишеться.

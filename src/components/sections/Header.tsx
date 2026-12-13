@@ -59,7 +59,7 @@ export function Header() {
   const sectionId = useCurrentSection(headerRef, isHome);
   const currentId = isHome
     ? sectionId
-    : menu.find((item) => item.href === pathname)?.id;
+    : menu.find((item) => pathname === item.href || pathname.startsWith(`${item.href}/`))?.id;
 
   /* Висота sticky-шапки для scroll-padding-top у globals.css. */
   useEffect(() => {

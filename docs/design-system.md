@@ -160,6 +160,7 @@
 | `GlassCard` | заголовок, опис, `href` | `glass-fill` + blur, рамка champagne, `shadow-glass-card`, при hover підйом −2 px і прохід світла, текст chocolate (≥7,9:1); класти на градієнт |
 | `SectionTransition` | `curve`, `fade`; `pearl`, `rose`, `deep` | декоративна смуга `aria-hidden` висотою 32 (від 768 48) px, без тексту |
 | Плашки `/contact` | `bg-contact-panel` (верхня, насиченіша), `bg-contact-form` (нижня, спокійніша) | `rounded-card`, рамка `glass-edge`, спільне оформлення; відступи 24 (від 768 32) |
+| `Lightbox` (кейс, погоджено 2026-12-13) | зображення на весь екран | затемнення `.glass-dialog::backdrop`, круглі кнопки 44 px `glass-fill-strong`, без анімації вікна; повний розмір файлу з прокруткою |
 | `WorkCard` (`/work`, погоджено 2026-12-13) | уся картка посилання | `.glass-card`, `rounded-card`, рамка champagne; обкладинка `aspect-3/2` без обрізання (поля `card-inner-1`); назва, роль · рік, `InfoTag` без іконок, опис |
 | `ContactModal` | `children` (тригер-посилання), `title`, `defaultOpen` | форма заявки в модальному вікні, див. 6.1 |
 | `FormField` | `label`, `error`, `hint`, `multiline`, `disabled` | поле `rounded-control`, фон `canvas`, рамка `ink-muted` (hover `ink`), `px-4 py-3`, підпис chocolate над полем; помилка: межа `danger`, іконка, текст `danger` із прихованим префіксом «Помилка:»; disabled: `surface`, межа `line` |

@@ -1,4 +1,19 @@
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import type { NextConfig } from "next";
+
+/*
+  Адреси опублікованих кейсів (draft вимкнено) на момент збірки.
+*/
+function publishedSlugs() {
+  const dir = "src/content/work";
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).filter((slug) => {
+    const file = `${dir}/${slug}/index.mdoc`;
+    if (!existsSync(file)) return false;
+    const frontmatter = readFileSync(file, "utf8").split(/^---\s*$/m)[1] ?? "";
+    return !/^draft:\s*true\s*$/m.test(frontmatter);
+  });
+}
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -18,6 +33,22 @@ const nextConfig: NextConfig = {
         permanent: false,
       },
     ];
+  },
+  /*
+    Чернетки й невідомі адреси /work/… мають віддавати статус 404. З cacheComponents
+    notFound() на сторінці лишає статус 200, тому такі адреси ведуться на неіснуючу
+    ще до рендеру. У dev правило вимкнене: нові кейси з адмінки видно без перезапуску.
+  */
+  async rewrites() {
+    if (process.env.NODE_ENV === "development") return [];
+    const published = publishedSlugs().join("|") || "__none__";
+    return {
+      beforeFiles: [
+        { source: `/work/:slug((?!(?:${published})$)[^/]+)`, destination: "/work-not-found" },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
   },
   turbopack: {
     rules: {
