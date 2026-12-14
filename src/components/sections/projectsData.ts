@@ -11,6 +11,7 @@ import prestigeProduct from "@/assets/projects/prestige-time-product.webp";
 
 export const ALERIO_URL = "https://www.behance.net/gallery/252546013/Alerio-UXUI-Design-for-a-Food-Allergy-Management-App";
 export const REAL_ESTATE_URL = "https://www.behance.net/gallery/236368861/Real-estate-site-Created-for-the-person-Moderator";
+export const PRESTIGE_TIME_URL = "https://www.behance.net/gallery/259947747/Prestige-Time-Luxury-Watch-Website-UXUI";
 
 /** Дані секції «Мої проєкти» (docs/homepage.md, розділ 2а). Справжні макети: Alerio (екрани застосунку), Real Estate (кейс на Behance, Figma), Prestige Time (знімки зібраного сайту). */
 export const featuredProjects: Record<
@@ -65,6 +66,7 @@ export const featuredProjects: Record<
     description: "Сайт бренду годинників з колекцією The Six Hours: від першого враження до запису на консультацію.",
     kind: "browser",
     tone: "gold",
+    behanceUrl: PRESTIGE_TIME_URL,
     slides: [
       {
         src: prestigeHome,

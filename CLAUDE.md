@@ -123,7 +123,7 @@
 - Компонент `src/components/PresentationFolder/` (історії `Components/PresentationFolder`, `Sections/Featured Projects`): інтерактивна папка (оригінал чернетки `14f6310`, перламутровий перелив) і модальна презентація (нативний `<dialog>`, FLIP на Web Animations API, без бібліотек анімації). Behance на папці працює окремо; у вікні `GlassButton` secondary pill pearl.
 - У вікні також «Переглянути повний кейс» (погоджено 2026-12-13; `GlassButton` pill pearl → `/work/<slug>`), лише для опублікованих у Keystatic: `FeaturedProjects` читає `getPublishedWorks()`, відповідність задає `caseSlug` у `projectsData.ts`. Вручну кнопку не вмикати.
 - Три відтінки папок (#EBC9BB, #D6DED2, #E7D9C3) експериментальні й лежать лише в `PresentationFolder.css`; у `@theme` не додавати без погодження. Вигляд, кольори й анімацію не змінювати без погодження.
-- Нові проєкти додавати лише в `projectsData.ts` зі справжніми макетами (нічого не вигадувати). Для Prestige Time посилання на Behance ще немає.
+- Нові проєкти додавати лише в `projectsData.ts` зі справжніми макетами (нічого не вигадувати).
 
 ## ServiceCard і «Послуги» (погоджено 2026-12-05; `docs/design-system.md`, 6.3; `docs/homepage.md`, розділ 3)
 
