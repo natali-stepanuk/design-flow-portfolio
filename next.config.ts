@@ -46,7 +46,12 @@ const nextConfig: NextConfig = {
     const published = publishedSlugs().join("|") || "__none__";
     return {
       beforeFiles: [
-        { source: `/work/:slug((?!(?:${published})$)[^/]+)`, destination: "/work-not-found" },
+        {
+          source: `/work/:slug((?!(?:${published})$)[^/]+)`,
+          // З cookie Draft Mode запит доходить до сторінки: чернетку вона віддає лише автору.
+          missing: [{ type: "cookie" as const, key: "__prerender_bypass" }],
+          destination: "/work-not-found",
+        },
       ],
       afterFiles: [],
       fallback: [],

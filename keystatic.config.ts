@@ -33,6 +33,8 @@ export default config({
       path: "src/content/work/*/",
       format: { contentField: "content" },
       columns: ["title", "order", "draft"],
+      // Кнопка Preview в адмінці (src/app/preview/start/route.ts).
+      previewUrl: "/preview/start?slug={slug}",
       schema: {
         title: fields.slug({
           name: {

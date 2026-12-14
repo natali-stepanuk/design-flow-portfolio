@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_NAME, SITE_URL } from "../seo";
+import { PreviewBanner } from "@/components/sections/PreviewBanner";
 import { SiteShell } from "../SiteShell";
 import "../globals.css";
 
@@ -11,5 +12,10 @@ export const metadata: Metadata = {
 
 // Root layout публічного сайту. Розмітка — у SiteShell.
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <SiteShell>{children}</SiteShell>;
+  return (
+    <SiteShell>
+      {children}
+      <PreviewBanner />
+    </SiteShell>
+  );
 }
