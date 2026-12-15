@@ -50,6 +50,11 @@ export function createGhost(
       return { x: center.x + dx, y: center.y + dy, width };
     },
     async flyTo(target, ms) {
+      // prefers-reduced-motion: марка не летить, копія зникає одразу (стан від цього не залежить).
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        el.remove();
+        return;
+      }
       const animation = el.animate(
         [
           { translate: `${dx}px ${dy}px`, scale: 1.12, opacity: 1 },

@@ -194,6 +194,12 @@
 - Меню, логотип, `Button` і `GlassButton` — звичайні `<a>` (повне завантаження), тому для них працює CSS `@view-transition { navigation: auto }` (Chrome 126+, Safari 18.2+; без підтримки звичайна навігація). Для `next/link` (футер, `WorkCard`) працює `PageTransition`. Шапка й футер однакові на всіх сторінках, тож crossfade їх не рухає.
 - `prefers-reduced-motion`: правило `@view-transition` не вмикається, тривалості псевдоелементів 0. Адмінка Keystatic і Storybook переходів не мають (окремий layout, `page-transition.css` там не завантажується). Не називати елементи `view-transition-name` (скляна шапка з `backdrop-filter` у знімку виглядає інакше).
 
+## prefers-reduced-motion (перевірено 2026-12-15, ДЗ7)
+
+- Правило: при `reduce` декоративний рух вимкнено (нескінченні перелив, паріння, спінер статичний), переходи й польоти миттєві, контент видимий одразу (`data-reveal` → `opacity: 1`, без зсуву), уся функціональність лишається (папки, конверт, лист, марки, форми, навігація). Кольорові зміни без руху (hover `color`/`box-shadow` у `footer-social`) дозволені. Звичайний режим не змінювати.
+- Нова анімація без охоронця `@media (prefers-reduced-motion: reduce)` (CSS), `motion-reduce:`/`motion-safe:` (Tailwind) або перевірки `matchMedia("(prefers-reduced-motion: reduce)")` (JS: Web Animations, rAF, польоти марок) не приймається. Для `el.animate()` і `requestAnimationFrame` перевіряти `matchMedia` у момент дії.
+- Перевірка в браузері без зміни налаштувань ОС: підмінити `window.matchMedia` і переписати `(prefers-reduced-motion: reduce)` на `all` у стилях; тоді `document.getAnimations()` не має нескінченних анімацій (було 53 → 0), а `getComputedStyle(...).transitionDuration` лишається ненульовим лише там, де це свідомо дозволено.
+
 ## Ширини курсу
 
 | Ширина | Префікс Tailwind |

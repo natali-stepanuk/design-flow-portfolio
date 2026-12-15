@@ -26,7 +26,7 @@ export function SoundToggle({ label = "Звук конверта" }: { label?: s
       aria-label={label}
       title={enabled ? "Вимкнути звук" : "Увімкнути звук"}
       onClick={() => setSoundEnabled(!enabled)}
-      className="inline-flex size-11 items-center justify-center rounded-pill border border-border-interactive text-ink-muted transition-colors hover:bg-surface hover:text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+      className="inline-flex size-11 items-center justify-center rounded-pill border border-border-interactive text-ink-muted transition-colors motion-reduce:transition-none hover:bg-surface hover:text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
     >
       <svg
         aria-hidden="true"
