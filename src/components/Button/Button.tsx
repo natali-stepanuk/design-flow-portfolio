@@ -20,17 +20,20 @@ export interface ButtonProps
 
 const base =
   "inline-flex items-center justify-center rounded-control border font-body text-button " +
-  "cursor-pointer transition-colors " +
+  "cursor-pointer transition-[color,background-color,border-color,scale] duration-200 ease-out motion-reduce:transition-none " +
+  "motion-safe:not-aria-disabled:active:scale-98 " +
   "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring " +
   "aria-disabled:cursor-not-allowed aria-disabled:border-line aria-disabled:bg-surface aria-disabled:text-ink-muted";
 
 const variants: Record<ButtonVariant, string> = {
   primary:
     "border-accent-text bg-accent text-on-accent " +
-    "not-aria-disabled:hover:bg-accent/80 not-aria-disabled:hover:underline",
+    "not-aria-disabled:hover:bg-accent/80 not-aria-disabled:hover:underline " +
+    "not-aria-disabled:active:bg-accent/60",
   secondary:
     "border-border-interactive bg-transparent text-ink " +
-    "not-aria-disabled:hover:bg-surface not-aria-disabled:hover:underline",
+    "not-aria-disabled:hover:bg-surface not-aria-disabled:hover:underline " +
+    "not-aria-disabled:active:border-ink not-aria-disabled:active:bg-surface",
 };
 
 const sizes: Record<ButtonSize, string> = {
@@ -40,6 +43,8 @@ const sizes: Record<ButtonSize, string> = {
 
 /**
  * Кнопка дизайн-системи. Два варіанти (`primary`, `secondary`), два розміри (`md`, `lg`).
+ * Стани: default, hover, focus-visible, active (натиснуто), disabled. Переходи 200 мс; натискання
+ * стискає кнопку до 98 % (при `prefers-reduced-motion` без руху, колір змінюється одразу).
  * Вимкнена кнопка робиться через `aria-disabled`, тож її можна досягти клавіатурою,
  * а пояснення (`disabledReason`) читає скрінрідер.
  */

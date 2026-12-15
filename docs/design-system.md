@@ -121,11 +121,11 @@
 | default | Terracotta Glass + `glass-scrim`, текст milk, кромка `glass-edge-dark`, `shadow-glass-primary` | Pearl Light, рамка Clay, текст chocolate, `shadow-glass-secondary` | градієнт milk → champagne → terracotta (170 %), кромка milk, внутрішнє сяйво, текст chocolate | `accent`, текст `on-accent` / прозора, текст `ink` |
 | hover | підйом −1 px, `-hover`, прохід світла 900 мс | те саме | градієнт перетікає, сяйво powder, прохід 1100 мс | `accent/80`, підкреслення / `surface`, підкреслення |
 | focus-visible | контур `focus-ring` 3 px, зсув 2 px | так само | так само | так само |
-| active | `scale(0.98)`, `-pressed` | `-secondary-pressed` | вдавлена внутрішня тінь | — |
+| active | `scale(0.98)`, `-pressed` | `-secondary-pressed` | вдавлена внутрішня тінь | primary `accent/60`, secondary межа `ink` + `surface`; обидва `scale(0.98)` (2026-12-15) |
 | disabled (`aria-disabled`) | пласка: `surface`, межа `line`, текст `ink-muted`, без відблиску; лишається у фокусі, на клік не діє; пояснення під кнопкою | так само | так само | так само |
 | loading | спінер, `aria-busy`, клік заблоковано | так само | — | — |
 
-Підйом, прохід світла й спінер вимикаються з `prefers-reduced-motion` (спінер статичний). Відступи: `md` — `px-6 py-3`, `lg` — `px-8 py-4`.
+Підйом, прохід світла й спінер вимикаються з `prefers-reduced-motion` (спінер статичний). `Button`: переходи 200 мс (`color`, `background-color`, `border-color`, `scale`), стискання active без руху при reduced-motion; `FormField` і `WorkCard` (посилання) мають лише видимий `focus-visible` без дублювання руху hover; переходи полів 200 мс. Відступи: `md` — `px-6 py-3`, `lg` — `px-8 py-4`.
 
 ## 5. Навігація: статичне перламутрове скло
 

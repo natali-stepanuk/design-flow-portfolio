@@ -33,6 +33,8 @@ const docs = `
 - **default**: спокій.
 - **hover**: primary світлішає (\`accent\` з прозорістю) і підкреслюється; secondary отримує заливку \`surface\` і підкреслення.
 - **focus** (з клавіатури, Tab): контур \`focus-ring\` завтовшки 3 px з відступом 2 px, контраст з фоном не менше 3:1.
+- **active** (натиснуто, 2026-12-15): primary ще світлішає (\`accent/60\`; темнішого токена в системі немає, темний текст лишається контрастним); secondary отримує межу \`ink\` і заливку \`surface\`. В обох кнопка стискається до 98 % (\`scale-98\`, як у \`GlassButton\`). Діє для \`<button>\` і \`href\`; у вимкненої не діє.
+- **Переходи**: 200 мс, \`ease-out\`, лише \`color\`, \`background-color\`, \`border-color\`, \`scale\` (без GSAP). При \`prefers-reduced-motion\` переходів і стискання немає, колір змінюється одразу.
 - **disabled**: заливка \`surface\`, текст \`ink-muted\`, межа \`line\`, курсор «заборонено». Кнопка не спрацьовує на клік, але лишається у фокусі. Пояснення під нею з'єднане з кнопкою через \`aria-describedby\`.
 
 ## Токени
@@ -90,3 +92,25 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+
+/** Усі варіанти у спокої й вимкнені. Hover, Tab (focus-visible) і натискання перевіряються на живих кнопках. */
+export const States: Story = {
+  render: () => (
+    <div className="flex flex-col gap-6">
+      {(["primary", "secondary"] as const).map((variant) => (
+        <div key={variant} className="flex flex-wrap items-start gap-4">
+          <Button variant={variant}>Default: {variant}</Button>
+          <Button variant={variant} href="#states">
+            Посилання
+          </Button>
+          <Button variant={variant} disabled disabledReason="Заповніть форму, щоб надіслати.">
+            Disabled
+          </Button>
+        </div>
+      ))}
+      <p className="font-body text-card-caption text-ink-muted">
+        Наведіть курсор (hover), натисніть Tab (focus-visible), затисніть кнопку (active).
+      </p>
+    </div>
+  ),
+};

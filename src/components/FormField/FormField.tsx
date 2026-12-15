@@ -30,7 +30,7 @@ export type FormFieldProps = InputFieldProps | TextareaFieldProps;
 
 const control =
   "w-full rounded-control border bg-canvas px-4 py-3 font-body text-menu text-ink " +
-  "transition-colors placeholder:text-ink-muted " +
+  "transition-colors duration-200 ease-out motion-reduce:transition-none placeholder:text-ink-muted " +
   "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring " +
   "disabled:cursor-not-allowed disabled:border-line disabled:bg-surface disabled:text-ink-muted " +
   "aria-invalid:border-danger " +
