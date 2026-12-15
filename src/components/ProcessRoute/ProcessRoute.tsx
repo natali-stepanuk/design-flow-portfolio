@@ -24,6 +24,28 @@ interface Pt {
 type Dir = 1 | -1;
 type Vert = 1 | -1;
 
+/*
+  Швидкодія (2026-12-15): getPointAtLength у Chromium коштує ≈0,7 мс на кривій цього маршруту (довжини сегментів
+  перераховуються щоразу), а розкладка форм і пошук зупинок викликають його тисячі разів (4490 викликів ≈ 2,8 с
+  на 412 px при монтуванні). Тому результати для однакових (шлях, довжина) кешуються: ті самі числа, траєкторія й
+  розкладка не змінюються. Кешуються лише дискретні кроки (форми й зупинки), не безперервний політ.
+*/
+const pointCache = new WeakMap<SVGPathElement, { d: string; points: Map<number, DOMPoint> }>();
+function pointAt(path: SVGPathElement, s: number): DOMPoint {
+  const d = path.getAttribute("d") ?? "";
+  let entry = pointCache.get(path);
+  if (!entry || entry.d !== d) {
+    entry = { d, points: new Map() };
+    pointCache.set(path, entry);
+  }
+  let p = entry.points.get(s);
+  if (!p) {
+    p = path.getPointAtLength(s);
+    entry.points.set(s, p);
+  }
+  return p;
+}
+
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 const tau = Math.PI * 2;
 const wrapAngle = (a: number) => ((((a + Math.PI) % tau) + tau) % tau) - Math.PI;
@@ -270,8 +292,14 @@ function pickSpots(path: SVGPathElement, route: HTMLElement, wide: boolean, glos
   const W = route.offsetWidth;
   const H = route.offsetHeight;
   const L = path.getTotalLength();
-  const pts: Pt[] = [];
-  for (let s = 0; s <= L; s += 10) pts.push(path.getPointAtLength(s));
+  const px: number[] = [];
+  const py: number[] = [];
+  for (let s = 0; s <= L; s += 10) {
+    const p = pointAt(path, s);
+    px.push(p.x);
+    py.push(p.y);
+  }
+  const n = px.length;
   const rects = Array.from(route.querySelectorAll<HTMLElement>("[data-plate]")).map((e) => {
     const r = e.getBoundingClientRect();
     return { l: r.left - box.left, t: r.top - box.top, r: r.right - box.left, b: r.bottom - box.top };
@@ -289,8 +317,10 @@ function pickSpots(path: SVGPathElement, route: HTMLElement, wide: boolean, glos
       let best: { x: number; y: number; c: number } | null = null;
       for (let x = r + 20; x <= (spec.left ? W * (wide ? 0.5 : 0.62) - r : W - r - 20); x += 20) {
         for (let y = r + 20; y <= H - r - 20; y += 20) {
+          /* Кандидат виграє лише коли найменша відстань мінус r більша за t. Дешеві перевірки (плашки,
+             маркери, готові форми) першими: клітинки, що вже не пройдуть, відсіюються без обходу лінії. */
+          const t = best ? Math.max(14, best.c) : 14;
           let c = Infinity;
-          for (const p of pts) c = Math.min(c, Math.hypot(p.x - x, p.y - y) - 12);
           for (const q of rects) {
             const dx = Math.max(q.l - x, 0, x - q.r);
             const dy = Math.max(q.t - y, 0, y - q.b);
@@ -298,6 +328,32 @@ function pickSpots(path: SVGPathElement, route: HTMLElement, wide: boolean, glos
           }
           for (const m of marks) c = Math.min(c, Math.hypot(m.x - x, m.y - y) - 44);
           for (const o of out) c = Math.min(c, Math.hypot(o.x - x, o.y - y) - o.r - 24);
+          if (c - r <= t) continue;
+          /* Відстань до лінії: спершу квадрати з відсіюванням, точний hypot лише для найближчих точок
+             (результат ідентичний повному обходу з Math.hypot). */
+          const lim = t + r + 12;
+          const lim2 = (lim - 1e-6) * (lim - 1e-6);
+          let m2 = Infinity;
+          let dead = false;
+          for (let i = 0; i < n; i++) {
+            const dx = px[i] - x;
+            const dy = py[i] - y;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < m2) {
+              m2 = d2;
+              if (m2 < lim2) {
+                dead = true;
+                break;
+              }
+            }
+          }
+          if (dead) continue;
+          const tol = m2 * (1 + 1e-9) + 1e-9;
+          for (let i = 0; i < n; i++) {
+            const dx = px[i] - x;
+            const dy = py[i] - y;
+            if (dx * dx + dy * dy <= tol) c = Math.min(c, Math.hypot(dx, dy) - 12);
+          }
           c -= r;
           if (c > 14 && (!best || c > best.c)) best = { x, y, c };
         }
@@ -450,13 +506,17 @@ export function ProcessRoute({ steps }: ProcessRouteProps) {
       const cy = b.top + b.height / 2 - mBox.top;
       let best = 0;
       let bestD = Infinity;
-      for (let s = 0; s <= L; s += 4) {
-        const p = path.getPointAtLength(s);
+      for (let s = 0; s <= L; ) {
+        const p = pointAt(path, s);
         const dist = (p.x - cx) ** 2 + (p.y - cy) ** 2;
         if (dist < bestD) {
           bestD = dist;
           best = s;
         }
+        /* Крок 4 зміщує точку не більше ніж на ≈4,5 px, тож точки, що не можуть бути ближчими за найкращу,
+           пропускаються без обчислення: результат той самий, викликів у рази менше. */
+        const gap = Math.sqrt(dist) - Math.sqrt(bestD);
+        s += 4 * (gap > 0 ? Math.floor(gap / 4.5) + 1 : 1);
       }
       return best;
     });

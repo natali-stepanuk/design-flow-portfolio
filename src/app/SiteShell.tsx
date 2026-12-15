@@ -1,4 +1,5 @@
 import { PageTransition } from "@/components/PageTransition/PageTransition";
+import { PauseOffscreenAnimations } from "@/components/PauseOffscreenAnimations/PauseOffscreenAnimations";
 import { SiteFooter } from "@/components/SiteFooter/SiteFooter";
 import { Header } from "@/components/sections/Header";
 import { golos } from "./fonts";
@@ -20,6 +21,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       className={`${golos.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-canvas font-body text-brand-chestnut">
+        <PauseOffscreenAnimations />
         <div className="overflow-x-clip">
           {/* Sticky-шапка без власного фону: контент прокручується під скляною пілюлею (.pearl-glass-nav,
               розмиття фону); межі ті самі, що й у сторінки. */}
