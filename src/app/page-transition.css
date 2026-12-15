@@ -1,0 +1,48 @@
+/*
+  Перехід між сторінками сайту: делікатний crossfade 200 мс (компонент PageTransition,
+  React ViewTransition + View Transitions API). Лише прозорість: без зсувів, масштабування й розмиття.
+  Підключено в (site)/layout.tsx; адмінка Keystatic цього файлу не завантажує.
+  Браузер без View Transitions виконує звичайну навігацію без анімації.
+*/
+
+/*
+  Меню, логотип, Button і GlassButton зроблені звичайними <a> (повне завантаження сторінки), тому для них
+  перехід вмикає CSS-правило міждокументних переходів (Chrome 126+, Safari 18.2+; інші браузери переходять
+  як раніше). Для посилань next/link (футер, картки робіт) працює компонент PageTransition. Обидва шляхи
+  дають той самий crossfade 200 мс. При prefers-reduced-motion правило не вмикається.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+/* Вміст сторінки: старий зникає, новий з'являється одночасно (UA змішує їх без провалу яскравості). */
+::view-transition-group(.page-fade),
+::view-transition-old(.page-fade),
+::view-transition-new(.page-fade) {
+  animation-duration: 200ms;
+  animation-timing-function: ease-out;
+}
+
+/* Решта сторінки (шапка, футер, фон) однакова на всіх сторінках: той самий час, тож стоїть непомітно. */
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: ease-out;
+}
+
+/* Клік під час переходу доходить до живої сторінки. */
+::view-transition {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

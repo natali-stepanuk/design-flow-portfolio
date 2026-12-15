@@ -3,6 +3,7 @@ import { SITE_NAME, SITE_URL } from "../seo";
 import { PreviewBanner } from "@/components/sections/PreviewBanner";
 import { SiteShell } from "../SiteShell";
 import "../globals.css";
+import "../page-transition.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

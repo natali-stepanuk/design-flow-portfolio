@@ -188,6 +188,12 @@
 - Тривалості й easing брати з наявних токенів (`--glass-duration`, `--glass-ease`, `--envelope-*`); нових довільних значень не вигадувати.
 - Платні плагіни не потрібні: уся бібліотека з пакета `gsap` безкоштовна; не підключати CDN і окремі копії.
 
+## Перехід між сторінками (ДЗ7, 2026-12-15)
+
+- Лише crossfade 200 мс (`opacity`), без зсувів, масштабу й появи елементів. Правила: `src/app/page-transition.css` (підключено в `(site)/layout.tsx`, не в `globals.css`), компонент `src/components/PageTransition/` (React `ViewTransition`, ключ за `pathname`) у `SiteShell` навколо `{children}`. Стабільні можливості (React 19.3, Next 16 без `experimental`).
+- Меню, логотип, `Button` і `GlassButton` — звичайні `<a>` (повне завантаження), тому для них працює CSS `@view-transition { navigation: auto }` (Chrome 126+, Safari 18.2+; без підтримки звичайна навігація). Для `next/link` (футер, `WorkCard`) працює `PageTransition`. Шапка й футер однакові на всіх сторінках, тож crossfade їх не рухає.
+- `prefers-reduced-motion`: правило `@view-transition` не вмикається, тривалості псевдоелементів 0. Адмінка Keystatic і Storybook переходів не мають (окремий layout, `page-transition.css` там не завантажується). Не називати елементи `view-transition-name` (скляна шапка з `backdrop-filter` у знімку виглядає інакше).
+
 ## Ширини курсу
 
 | Ширина | Префікс Tailwind |

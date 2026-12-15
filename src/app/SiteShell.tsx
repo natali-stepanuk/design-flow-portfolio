@@ -1,3 +1,4 @@
+import { PageTransition } from "@/components/PageTransition/PageTransition";
 import { SiteFooter } from "@/components/SiteFooter/SiteFooter";
 import { Header } from "@/components/sections/Header";
 import { golos } from "./fonts";
@@ -31,7 +32,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             {/* До Hero від нижнього краю пілюлі: 24/32/40/48 (16 дає відступ самої шапки). */}
             <div className="mx-auto w-full max-w-page pt-2 pb-section md:pt-4 md:pb-section-md lg:pt-6 lg:pb-section-lg xl:pt-8 xl:pb-section-xl">
               <div className={sectionGap}>
-                {children}
+                <PageTransition>{children}</PageTransition>
                 <SiteFooter />
               </div>
             </div>

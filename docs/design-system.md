@@ -127,6 +127,10 @@
 
 Підйом, прохід світла й спінер вимикаються з `prefers-reduced-motion` (спінер статичний). `Button`: переходи 200 мс (`color`, `background-color`, `border-color`, `scale`), стискання active без руху при reduced-motion; `FormField` і `WorkCard` (посилання) мають лише видимий `focus-visible` без дублювання руху hover; переходи полів 200 мс. Відступи: `md` — `px-6 py-3`, `lg` — `px-8 py-4`.
 
+### Перехід між сторінками (2026-12-15)
+
+Crossfade 200 мс (лише `opacity`): CSS `@view-transition` для звичайних `<a>` і React `ViewTransition` (`PageTransition`) для `next/link`; шапка й футер не рухаються. Вимкнено при `prefers-reduced-motion`; без підтримки браузером навігація звичайна. Деталі: `CLAUDE.md`, розділ «Перехід між сторінками».
+
 ## 5. Навігація: статичне перламутрове скло
 
 Компонент `Navigation` (+ `Logo`), `Header` виставляє `--header-height` і передає `activeId`.
