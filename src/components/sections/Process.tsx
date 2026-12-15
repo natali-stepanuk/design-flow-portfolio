@@ -8,7 +8,7 @@ import { PROCESS_LEAD, PROCESS_TITLE, processSteps } from "./processData";
 export function Process() {
   return (
     <section id="process" aria-labelledby="process-title" className="flex flex-col gap-8 md:gap-12">
-      <header className="flex flex-col gap-4 lg:gap-5 xl:gap-6">
+      <header data-fade="scroll" className="flex flex-col gap-4 lg:gap-5 xl:gap-6">
         <h2 id="process-title" className="font-heading text-h2 text-ink md:text-h2-md lg:text-h2-lg xl:text-h2-xl">
           {PROCESS_TITLE}
         </h2>

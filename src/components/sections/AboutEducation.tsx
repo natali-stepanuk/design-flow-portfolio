@@ -29,7 +29,7 @@ function GrowthSteps() {
 export function AboutEducation() {
   return (
     <section id="about-education" aria-labelledby="about-education-title" className={sectionBase}>
-      <h2 id="about-education-title" className={h2}>
+      <h2 id="about-education-title" data-fade="scroll" className={h2}>
         Навчання як частина професійного шляху
       </h2>
       <div className="flex flex-col gap-2 md:gap-4 lg:grid lg:grid-cols-5 lg:items-center lg:gap-columns xl:gap-columns-xl">

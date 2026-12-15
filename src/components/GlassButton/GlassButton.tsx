@@ -27,6 +27,8 @@ export interface GlassButtonProps
   target?: string;
   /** Лише з `href`: `rel` посилання (для `_blank` додайте `noopener noreferrer`). */
   rel?: string;
+  /** Поява (GSAP, `ScrollFade`): `intro` — з першим екраном. Лише для `href`-кнопки; без значення кнопка видима завжди. */
+  fade?: "intro" | "scroll";
 }
 
 const base =
@@ -59,6 +61,7 @@ export function GlassButton({
   href,
   target,
   rel,
+  fade,
   type = "button",
   className = "",
   onClick,
@@ -79,7 +82,7 @@ export function GlassButton({
 
   if (href) {
     return (
-      <a href={href} target={target} rel={rel} className={classes}>
+      <a href={href} target={target} rel={rel} data-fade={fade} className={classes}>
         {content}
       </a>
     );

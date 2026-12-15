@@ -1,0 +1,16 @@
+/*
+  Початковий стан появи першого екрана (ScrollFade, `data-fade="intro"`; скіл warm-pearl-glass-motion).
+  Ховаємо лише з увімкненим JS і без prefers-reduced-motion; без JS, при reduced motion і в друку контент видимий.
+  Запобіжник: якщо скрипт не відпрацював за 3 с, елемент усе одно з'являється (ScrollFade прибирає цю анімацію перед появою).
+  `data-fade="scroll"` у CSS не ховається: це робить скрипт лише для елементів нижче екрана.
+  Підключено в (site)/layout.tsx, а не в globals.css: Keystatic і Storybook ефекту не мають.
+*/
+@keyframes fade-failsafe {
+  to { opacity: 1; }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-fade="intro"] {
+    opacity: 0;
+    animation: fade-failsafe 1ms linear 3s forwards;
+  }
+}

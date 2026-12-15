@@ -39,14 +39,14 @@ export function Hero() {
             </span>{" "}
             для людей і бізнесу
           </h1>
-          <p className="max-w-3xl font-pearl text-lead text-brand-chestnut">
+          <p data-fade="intro" className="max-w-3xl font-pearl text-lead text-brand-chestnut">
             Допомагаю малому бізнесу та стартапам створювати й удосконалювати
             сайти та застосунки, щоб користувачам було простіше досягати своїх
             цілей, а бізнесу — ефективніше взаємодіяти з клієнтами
           </p>
         </div>
         <ContactModal>
-          <GlassButton href="/contact" shape="pill" pearl className="w-full md:w-auto">
+          <GlassButton href="/contact" shape="pill" pearl fade="intro" className="w-full md:w-auto">
             Обговорити проєкт
           </GlassButton>
         </ContactModal>

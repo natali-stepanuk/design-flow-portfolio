@@ -13,7 +13,7 @@ export function Contacts() {
       aria-labelledby="contacts-title"
       className="flex max-w-contact flex-col gap-6 md:max-w-none md:gap-8 lg:grid lg:grid-cols-5 lg:items-start lg:gap-columns xl:gap-columns-xl"
     >
-      <div className="flex flex-col gap-4 lg:col-span-2">
+      <div data-fade="scroll" className="flex flex-col gap-4 lg:col-span-2">
         <h2 id="contacts-title" className="text-greeting text-ink">
           Обговорімо ваш проєкт
         </h2>

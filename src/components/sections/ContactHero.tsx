@@ -34,14 +34,14 @@ export function ContactHero() {
           >
             Контакти
           </h1>
-          <p className="text-lead text-brand-chestnut">
+          <p data-fade="intro" className="text-lead text-brand-chestnut">
             Маєте ідею для сайту чи застосунку або хочете оновити наявний дизайн?
             Розкажіть мені про свій проєкт, і ми обговоримо можливості співпраці
           </p>
         </div>
 
         <div
-          id="contact-channels"
+          id="contact-channels" data-fade="intro"
           role="group"
           aria-labelledby="contact-channels-title"
           className="flex flex-col gap-2"

@@ -21,7 +21,7 @@ export function AboutIntro() {
         >
           Давайте познайомимося ближче
         </h1>
-        <div className="flex flex-col gap-4">
+        <div data-fade="intro" className="flex flex-col gap-4">
           <p className="text-lead text-brand-chestnut">
             Мене звати Наталія, я UX/UI дизайнерка. Люблю поєднувати творчість,
             естетику та логіку, створюючи зручні й зрозумілі цифрові продукти.

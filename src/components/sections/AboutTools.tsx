@@ -31,7 +31,7 @@ const languages = [
 export function AboutTools() {
   return (
     <section id="about-tools" aria-labelledby="about-tools-title" className={sectionBase}>
-      <h2 id="about-tools-title" className={h2}>
+      <h2 id="about-tools-title" data-fade="scroll" className={h2}>
         Чим можу бути корисною
       </h2>
 

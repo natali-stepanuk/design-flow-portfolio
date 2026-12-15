@@ -11,7 +11,7 @@ import { SERVICES_CTA_TEXT, SERVICES_LEAD, SERVICES_TITLE, services } from "./se
 export function Services() {
   return (
     <section id="services" aria-labelledby="services-title" className="flex flex-col gap-8 md:gap-12">
-      <header className="flex flex-col gap-4 lg:gap-5 xl:gap-6">
+      <header data-fade="scroll" className="flex flex-col gap-4 lg:gap-5 xl:gap-6">
         <h2 id="services-title" className="font-heading text-h2 text-ink md:text-h2-md lg:text-h2-lg xl:text-h2-xl">
           {SERVICES_TITLE}
         </h2>

@@ -16,7 +16,7 @@ export async function WorkList() {
         >
           Роботи
         </h1>
-        <p className="text-lead text-brand-chestnut">
+        <p data-fade="intro" className="text-lead text-brand-chestnut">
           Кейси з дизайну мобільних застосунків і вебсайтів
         </p>
       </div>
@@ -33,6 +33,7 @@ export async function WorkList() {
               coverAlt={work.coverAlt}
               href={`/work/${work.slug}`}
               headingLevel="h2"
+              fade="scroll"
               priority={index < 2}
             />
           </li>

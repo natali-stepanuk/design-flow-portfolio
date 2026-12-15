@@ -8,7 +8,7 @@ import { GlassPiece, h2, lead, sectionBase } from "./aboutParts";
 export function AboutExperience() {
   return (
     <section id="about-experience" aria-labelledby="about-experience-title" className={sectionBase}>
-      <h2 id="about-experience-title" className={h2}>
+      <h2 id="about-experience-title" data-fade="scroll" className={h2}>
         Новий напрям, цінний досвід
       </h2>
 

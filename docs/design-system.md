@@ -427,6 +427,7 @@ Crossfade 200 мс (лише `opacity`): CSS `@view-transition` для звич�
 
 | Що | Параметри |
 |---|---|
+| Поява елементів (`ScrollFade`, `data-fade`, GSAP; вимога ментора ДЗ7) | лише `opacity`, 400 мс, `power1.out`, stagger 60 мс, один раз; без зсуву, масштабу, паралаксу; перший екран `intro`, решта `scroll` (CLAUDE.md, «Поява елементів») |
 | Підйом, тіні кнопки | `--glass-duration` 240 мс, `--glass-ease` `cubic-bezier(0.22, 1, 0.36, 1)` |
 | Прохід світла | `--glass-sheen-duration` 900 мс; pearl: `--glass-pearl-sheen-duration` 1100 мс |
 | Спінер | `--glass-spin-duration` 800 мс |

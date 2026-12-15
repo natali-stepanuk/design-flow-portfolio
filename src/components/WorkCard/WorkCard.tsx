@@ -24,6 +24,8 @@ export interface WorkCardProps {
   headingLevel?: "h2" | "h3";
   /** Завантажити обкладинку одразу (картки на першому екрані). */
   priority?: boolean;
+  /** Поява (GSAP, `ScrollFade`): `scroll` — при прокручуванні, один раз; без значення картка видима завжди. */
+  fade?: "intro" | "scroll";
 }
 
 /**
@@ -41,12 +43,14 @@ export function WorkCard({
   tags = [],
   headingLevel: Heading = "h3",
   priority = false,
+  fade,
 }: WorkCardProps) {
   const meta = [role, year].filter(Boolean).join(" · ");
 
   return (
     <Link
       href={href}
+      data-fade={fade}
       className={
         "group glass-card flex w-full flex-col overflow-hidden rounded-card border border-brand-champagne font-pearl text-brand-chocolate " +
         "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"

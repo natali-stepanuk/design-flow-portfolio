@@ -26,6 +26,7 @@ export async function OtherWorks({ currentSlug }: { currentSlug: string }) {
               cover={work.cover ?? undefined}
               coverAlt={work.coverAlt}
               href={`/work/${work.slug}`}
+              fade="scroll"
             />
           </li>
         ))}

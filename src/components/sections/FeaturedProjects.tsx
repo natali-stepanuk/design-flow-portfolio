@@ -17,7 +17,7 @@ export async function FeaturedProjects() {
 
   return (
     <section id="projects" aria-labelledby="projects-title" className="flex flex-col gap-6 md:gap-8 lg:gap-10">
-      <div className="flex flex-col gap-4 lg:gap-5 xl:gap-6">
+      <div data-fade="scroll" className="flex flex-col gap-4 lg:gap-5 xl:gap-6">
         <h2 id="projects-title" className="font-heading text-h2 text-ink md:text-h2-md lg:text-h2-lg xl:text-h2-xl">
           Мої проєкти
         </h2>
