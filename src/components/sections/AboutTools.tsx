@@ -1,3 +1,4 @@
+import { getDictionary, type Locale } from "@/i18n";
 import { Icon, Logo, type IconName, type LogoName } from "@/components/InfoTag/infoIcons";
 import { IconBadge, h2, lead, sectionBase } from "./aboutParts";
 
@@ -5,44 +6,39 @@ import { IconBadge, h2, lead, sectionBase } from "./aboutParts";
   «Чим можу бути корисною» (docs/about.md, #about-tools; docs/design-system.md, 8.4): картки можливостей,
   панель «Мої робочі інструменти» (плитки з монохромними логотипами) і «Мови».
 */
-const capabilities: { icon: IconName; text: string }[] = [
-  { icon: "monitor", text: "Розробити дизайн сайту для презентації вашого бізнесу, товарів або послуг." },
-  { icon: "page", text: "Створити дизайн сторінки для реклами окремого продукту чи послуги." },
-  { icon: "phone", text: "Розробити зручний і зрозумілий інтерфейс мобільного застосунку." },
-  { icon: "refresh", text: "Оновити дизайн наявного сайту, зробити його сучаснішим і зручнішим." },
-  { icon: "devices", text: "Адаптувати дизайн для телефонів, планшетів і комп'ютерів." },
-  { icon: "megaphone", text: "Створити рекламні банери та візуальні матеріали." },
-];
+/** Іконки карток; тексти в тому самому порядку — `about.tools.can` у словнику. */
+const capabilityIcons: IconName[] = ["monitor", "page", "phone", "refresh", "devices", "megaphone"];
 
 /** Логотипи (монохромні, currentColor) або лінійна іконка; span — розкладка по колонках сітки (див. нижче). */
-const tools: { logo?: LogoName; icon?: IconName; label: string; span: string }[] = [
+const tools: { logo?: LogoName; icon?: IconName; label?: string; span: string }[] = [
   { logo: "figma", label: "Figma", span: "md:col-span-2 lg:col-span-1 xl:col-span-2" },
   { logo: "photoshop", label: "Photoshop Elements", span: "md:col-span-2 lg:col-span-1 xl:col-span-2" },
   { logo: "canva", label: "Canva", span: "md:col-span-2 lg:col-span-1 xl:col-span-2" },
   { logo: "claudeCode", label: "Claude Code", span: "md:col-span-3 lg:col-span-1 xl:col-span-3" },
-  { icon: "sparkle", label: "Інструменти штучного інтелекту", span: "md:col-span-3 lg:col-span-2 xl:col-span-3" },
+  { icon: "sparkle", span: "md:col-span-3 lg:col-span-2 xl:col-span-3" },
 ];
 
-const languages = [
-  { code: "UA", name: "Українська", level: "вільно" },
-  { code: "EN", name: "Англійська", level: "початковий рівень, продовжую навчання" },
-];
 
-export function AboutTools() {
+export function AboutTools({ locale = "uk" }: { locale?: Locale }) {
+  const t = getDictionary(locale).about.tools;
+  const languages = [
+    { code: "UA", name: t.ukName, level: t.ukLevel },
+    { code: "EN", name: t.enName, level: t.enLevel },
+  ];
   return (
     <section id="about-tools" aria-labelledby="about-tools-title" className={sectionBase}>
-      <h2 id="about-tools-title" data-fade="scroll" className={h2}>
-        Чим можу бути корисною
+      <h2 id="about-tools-title" data-fade="scroll" suppressHydrationWarning className={h2}>
+        {t.title}
       </h2>
 
       <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {capabilities.map(({ icon, text }) => (
+        {capabilityIcons.map((icon, index) => (
           <li
-            key={text}
+            key={icon}
             className="flex items-start gap-3 rounded-card border border-brand-champagne bg-glass-fill p-4 shadow-glass-card"
           >
             <IconBadge name={icon} />
-            <span className={lead}>{text}</span>
+            <span className={lead}>{t.can[index]}</span>
           </li>
         ))}
       </ul>
@@ -53,9 +49,9 @@ export function AboutTools() {
           <div className="absolute -right-10 -top-10 size-48 rounded-full bg-brand-milk opacity-80 blur-3xl" />
         </div>
         <div className="flex flex-col gap-4 lg:col-span-3">
-          <h3 className="font-heading text-h3 text-ink lg:text-h3-lg">Мої робочі інструменти</h3>
+          <h3 className="font-heading text-h3 text-ink lg:text-h3-lg">{t.toolsTitle}</h3>
           <ul className="grid grid-cols-1 gap-3 md:grid-cols-6 lg:grid-cols-2 xl:grid-cols-6">
-            {tools.map(({ logo, icon, label, span }) => (
+            {tools.map(({ logo, icon, label = t.ai, span }) => (
               <li
                 key={label}
                 className={`flex items-center gap-3 rounded-card border border-glass-edge bg-glass-fill-strong p-3 ${span}`}
@@ -72,7 +68,7 @@ export function AboutTools() {
           </ul>
         </div>
         <div className="flex flex-col gap-4 border-t border-glass-edge pt-6 lg:col-span-2 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-          <h3 className="font-heading text-h3 text-ink lg:text-h3-lg">Мови</h3>
+          <h3 className="font-heading text-h3 text-ink lg:text-h3-lg">{t.languagesTitle}</h3>
           <ul className="flex flex-col gap-3">
             {languages.map(({ code, name, level }) => (
               <li key={code} className="flex items-center gap-3 rounded-card border border-glass-edge bg-glass-fill-strong p-3">

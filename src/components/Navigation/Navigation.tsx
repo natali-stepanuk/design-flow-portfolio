@@ -25,6 +25,10 @@ export interface NavigationProps {
   openLabel?: string;
   /** Назва кнопки для скрінрідера, коли меню відкрите. */
   closeLabel?: string;
+  /** Праворуч від меню, перед бургером (перемикач мови); ховається нижче `md`. */
+  aside?: ReactNode;
+  /** Останній рядок відкритого меню нижче `md`. */
+  menuFooter?: ReactNode;
 }
 
 const itemBase =
@@ -67,6 +71,8 @@ export function Navigation({
   label = "Головне меню",
   openLabel = "Меню",
   closeLabel = "Закрити",
+  aside,
+  menuFooter,
 }: NavigationProps) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLElement>(null);
@@ -133,18 +139,21 @@ export function Navigation({
     >
       <div className="pearl-glass-nav flex w-full items-center justify-between gap-4 rounded-pill px-6 py-3">
         {brand}
-        <ul className="hidden items-center gap-2 lg:flex">{renderItems()}</ul>
-        <div ref={toggleRef} className="lg:hidden">
-          <button
-            type="button"
-            aria-label={open ? closeLabel : openLabel}
-            aria-expanded={open}
-            aria-controls={open ? listId : undefined}
-            onClick={() => setOpen((value) => !value)}
-            className="cursor-pointer rounded-control p-3 text-brand-chocolate focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
-          >
-            <MenuIcon open={open} />
-          </button>
+        <div className="flex items-center gap-2">
+          <ul className="hidden items-center gap-2 lg:flex">{renderItems()}</ul>
+          {aside ? <div className="hidden md:block lg:border-l lg:border-brand-champagne lg:pl-2">{aside}</div> : null}
+          <div ref={toggleRef} className="lg:hidden">
+            <button
+              type="button"
+              aria-label={open ? closeLabel : openLabel}
+              aria-expanded={open}
+              aria-controls={open ? listId : undefined}
+              onClick={() => setOpen((value) => !value)}
+              className="cursor-pointer rounded-control p-3 text-brand-chocolate focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+            >
+              <MenuIcon open={open} />
+            </button>
+          </div>
         </div>
       </div>
       {open ? (
@@ -153,6 +162,7 @@ export function Navigation({
           className="absolute inset-x-0 top-full z-10 mt-2 flex flex-col rounded-card border border-brand-champagne bg-pearl-light p-2 shadow-pearl-panel lg:hidden"
         >
           {renderItems("w-full")}
+          {menuFooter ? <li className="border-t border-brand-champagne pt-1 md:hidden">{menuFooter}</li> : null}
         </ul>
       ) : null}
     </nav>

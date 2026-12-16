@@ -1,3 +1,4 @@
+import { getDictionary, type Locale } from "@/i18n";
 import { Logo } from "@/components/InfoTag/infoIcons";
 import { socialLinks } from "@/components/sections/contactLinks";
 import "./SiteFooter.css";
@@ -10,9 +11,10 @@ const focus =
  * спільні для футера й сторінки /contact, щоб вигляд, розмір і анімація не дублювались.
  * Дані: `socialLinks` з `contactLinks.ts`.
  */
-export function SocialLinks({ className = "" }: { className?: string }) {
+export function SocialLinks({ className = "", locale = "uk" }: { className?: string; locale?: Locale }) {
+  const t = getDictionary(locale).social;
   return (
-    <ul className={`flex flex-wrap gap-3 ${className}`.trim()} aria-label="Соціальні мережі">
+    <ul className={`flex flex-wrap gap-3 ${className}`.trim()} aria-label={t.list}>
       {socialLinks.map((item) => (
         <li key={item.id}>
           <a
@@ -22,7 +24,7 @@ export function SocialLinks({ className = "" }: { className?: string }) {
             className={`footer-social ${focus}`}
           >
             <Logo name={item.id} className="size-5" />
-            <span className="sr-only">{item.label} (відкриється в новій вкладці)</span>
+            <span className="sr-only">{item.label} {t.newTab}</span>
           </a>
         </li>
       ))}

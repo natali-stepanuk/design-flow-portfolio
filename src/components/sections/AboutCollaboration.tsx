@@ -1,3 +1,4 @@
+import { getDictionary, localePath, type Locale } from "@/i18n";
 import { ContactModal } from "../ContactModal/ContactModal";
 import { GlassButton } from "../GlassButton/GlassButton";
 
@@ -5,7 +6,9 @@ import { GlassButton } from "../GlassButton/GlassButton";
   Співпраця (docs/about.md, #about-collaboration). Перламутрова панель з повільним переливом
   (docs/design-system.md, 8.3). Кнопка відкриває форму заявки в модальному вікні (ContactModal); без JS посилання веде на /contact.
 */
-export function AboutCollaboration() {
+export function AboutCollaboration({ locale = "uk" }: { locale?: Locale }) {
+  const dictionary = getDictionary(locale);
+  const t = dictionary.about.collab;
   return (
     <section
       id="about-collaboration"
@@ -27,27 +30,24 @@ export function AboutCollaboration() {
         id="about-collaboration-title"
         className="relative font-heading text-h2 text-ink md:text-h2-md lg:text-h2-lg xl:text-h2-xl"
       >
-        Відкрита до нових проєктів
+        {t.title}
       </h2>
       <div className="relative flex w-full flex-col gap-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-columns xl:gap-columns-xl">
         <p className="text-lead text-brand-chestnut">
-          Буду рада співпраці з малим бізнесом, стартапами, досвідченими
-          дизайнерами та невеликими командами.
+          {t.p1}
         </p>
         <p className="text-lead text-brand-chestnut">
-          Віддаю перевагу дистанційній проєктній роботі, відкритому спілкуванню
-          та спільному пошуку рішень. Ціную взаємну повагу, відповідальність і
-          можливість створювати щось корисне разом.
+          {t.p2}
         </p>
       </div>
       <ContactModal>
         <GlassButton
-          href="/contact"
+          href={localePath(locale, "/contact")}
           shape="pill"
           pearl
           className="relative w-full md:w-auto"
         >
-          Обговорити проєкт
+          {dictionary.modal.title}
         </GlassButton>
       </ContactModal>
     </section>

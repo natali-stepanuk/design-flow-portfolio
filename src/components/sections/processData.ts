@@ -1,19 +1,14 @@
+import { getDictionary } from "@/i18n";
 /* Тексти секції «Процес роботи» (docs/homepage.md, розділ 4): затверджені, не змінювати без погодження. */
-
-export const PROCESS_TITLE = "Як відбувається наша співпраця";
-export const PROCESS_LEAD =
-  "Від першої розмови до готового дизайну — зрозумілий процес, у якому ви залучені до кожного важливого рішення";
 
 export interface ProcessStep {
   title: string;
   text: string;
 }
 
-export const processSteps: ProcessStep[] = [
-  { title: "Знайомство та обговорення", text: "Обговорюємо вашу ідею, цілі, побажання та завдання проєкту." },
-  { title: "Аналіз та планування", text: "Досліджую аудиторію, конкурентів і визначаю структуру майбутнього продукту." },
-  { title: "Прототипування", text: "Створюю структуру екранів та продумую сценарії взаємодії користувачів." },
-  { title: "UI-дизайн", text: "Розробляю візуальний стиль, кольори, типографіку та дизайн інтерфейсу." },
-  { title: "Погодження та доопрацювання", text: "Презентую дизайн, обговорюємо результат і вносимо погоджені зміни." },
-  { title: "Передача проєкту", text: "Передаю готові макети та матеріали для подальшої реалізації." },
-];
+const process = getDictionary("uk").home.process;
+
+/* Українські значення для Storybook; сторінки беруть тексти зі словників `src/i18n`. */
+export const PROCESS_TITLE = process.title;
+export const PROCESS_LEAD = process.lead;
+export const processSteps: ProcessStep[] = process.steps;

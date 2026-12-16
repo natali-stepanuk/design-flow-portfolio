@@ -1,5 +1,7 @@
 "use client";
 
+import { useDictionary } from "@/i18n/LocaleProvider";
+import { fill } from "@/i18n";
 import Image from "next/image";
 import type { StaticImageData } from "next/image";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
@@ -61,6 +63,8 @@ const finish = (a: Animation) => a.finished.catch(() => undefined);
  * `prefers-reduced-motion`: без руху, лише миттєва зміна стану.
  */
 export function PresentationFolder({ title, caption, description, slides, kind = "mobile", tone = "peach", behanceUrl, caseHref, defaultOpen = false }: PresentationFolderProps) {
+  const dictionary = useDictionary();
+  const t = dictionary.folder;
   const [phase, setPhase] = useState<Phase>("closed");
   const [index, setIndex] = useState(0);
   const [dragX, setDragX] = useState(0);
@@ -279,7 +283,7 @@ export function PresentationFolder({ title, caption, description, slides, kind =
         className="pfolder-trigger"
         aria-haspopup="dialog"
         aria-expanded={phase === "open" || phase === "closing"}
-        aria-label={`${title}: відкрити презентацію проєкту`}
+        aria-label={fill(t.open, { name: title })}
         onClick={() => void openPresentation()}
       />
 
@@ -292,7 +296,7 @@ export function PresentationFolder({ title, caption, description, slides, kind =
             target="_blank"
             rel="noopener noreferrer"
             className="pfolder-behance"
-            aria-label={`${title} на Behance (відкриється в новій вкладці)`}
+            aria-label={fill(t.behanceLabel, { name: title })}
           >
             Behance <i aria-hidden="true">↗</i>
           </a>
@@ -316,7 +320,7 @@ export function PresentationFolder({ title, caption, description, slides, kind =
       >
         <div ref={panelRef} className="pfolder-panel" data-kind={kind}>
           <div aria-hidden="true" className="pfolder-panel-glow" />
-        <button ref={closeRef} type="button" className="pfolder-close" aria-label="Закрити презентацію" onClick={() => void closePresentation()}>
+        <button ref={closeRef} type="button" className="pfolder-close" aria-label={t.close} onClick={() => void closePresentation()}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
             <path d="M6 6l12 12M18 6L6 18" />
           </svg>
@@ -326,8 +330,8 @@ export function PresentationFolder({ title, caption, description, slides, kind =
             <div
               className="pfolder-carousel"
               role="region"
-              aria-roledescription="карусель"
-              aria-label={`Екрани проєкту ${title}`}
+              aria-roledescription={t.carousel}
+              aria-label={fill(t.carouselLabel, { name: title })}
               onPointerDown={onPointerDown}
               onPointerMove={onPointerMove}
               onPointerUp={endDrag}
@@ -342,8 +346,8 @@ export function PresentationFolder({ title, caption, description, slides, kind =
                   <div
                     key={i}
                     role="group"
-                    aria-roledescription="слайд"
-                    aria-label={`${i + 1} з ${slides.length}`}
+                    aria-roledescription={t.slideRole}
+                    aria-label={fill(t.position, { n: i + 1, total: slides.length })}
                     aria-hidden={i !== index || undefined}
                     inert={i !== index || undefined}
                     className="pfolder-slide"
@@ -360,7 +364,7 @@ export function PresentationFolder({ title, caption, description, slides, kind =
               <button
                 type="button"
                 className="pfolder-arrow"
-                aria-label="Попередній слайд"
+                aria-label={t.prev}
                 aria-disabled={index === 0}
                 onClick={() => go(index - 1)}
               >
@@ -374,7 +378,7 @@ export function PresentationFolder({ title, caption, description, slides, kind =
                     <button
                       type="button"
                       className="pfolder-dot"
-                      aria-label={`Слайд ${i + 1} з ${slides.length}: ${slide.caption}`}
+                      aria-label={fill(t.dot, { n: i + 1, total: slides.length, caption: slide.caption })}
                       aria-current={i === index ? "true" : undefined}
                       onClick={() => go(i)}
                     >
@@ -386,7 +390,7 @@ export function PresentationFolder({ title, caption, description, slides, kind =
               <button
                 type="button"
                 className="pfolder-arrow"
-                aria-label="Наступний слайд"
+                aria-label={t.next}
                 aria-disabled={index === last}
                 onClick={() => go(index + 1)}
               >
@@ -396,7 +400,7 @@ export function PresentationFolder({ title, caption, description, slides, kind =
               </button>
             </div>
             <p className="sr-only" aria-live="polite">
-              Слайд {index + 1} з {slides.length}: {slides[index]?.caption}
+              {fill(t.slideStatus, { n: index + 1, total: slides.length, caption: slides[index]?.caption ?? "" })}
             </p>
           </div>
 
@@ -415,13 +419,13 @@ export function PresentationFolder({ title, caption, description, slides, kind =
               <div className="pfolder-actions">
                 {caseHref ? (
                   <GlassButton shape="pill" pearl href={caseHref}>
-                    Переглянути повний кейс <span aria-hidden="true">→</span>
+                    {t.fullCase} <span aria-hidden="true">→</span>
                   </GlassButton>
                 ) : null}
                 {behanceUrl ? (
                   <GlassButton variant="secondary" shape="pill" pearl href={behanceUrl} target="_blank" rel="noopener noreferrer" className="pfolder-behance-btn">
-                    Дивитися кейс на Behance <span aria-hidden="true">↗</span>
-                    <span className="sr-only"> (відкриється в новій вкладці)</span>
+                    {t.behanceButton} <span aria-hidden="true">↗</span>
+                    <span className="sr-only"> {dictionary.social.newTab}</span>
                   </GlassButton>
                 ) : null}
               </div>

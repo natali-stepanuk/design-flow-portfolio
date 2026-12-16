@@ -17,7 +17,7 @@ const defaultStyles = `body{color:#000;background:#fff;margin:0}.next-error-h1{b
 
 export default function GlobalNotFound() {
   return (
-    <SiteShell>
+    <SiteShell notFound>
       <div
         style={{
           fontFamily:

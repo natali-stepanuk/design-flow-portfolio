@@ -1,3 +1,4 @@
+import { getDictionary, type Locale } from "@/i18n";
 import Image from "next/image";
 import intro from "@/assets/about-intro.webp";
 
@@ -7,7 +8,9 @@ import intro from "@/assets/about-intro.webp";
   Фото 3:4 без обрізання, ширини 240 / 260 / 280 / 340 (токени photo-*).
   Декор: погоджений варіант B «багатошарова скляна композиція» (docs/design-system.md, розділ 8.1).
 */
-export function AboutIntro() {
+export function AboutIntro({ locale = "uk" }: { locale?: Locale }) {
+  const dictionary = getDictionary(locale);
+  const t = dictionary.about.intro;
   return (
     <section
       id="about-intro"
@@ -19,17 +22,14 @@ export function AboutIntro() {
           id="about-intro-title"
           className="font-heading text-h1 text-ink md:text-h1-md lg:text-h1-lg xl:text-h1-xl"
         >
-          Давайте познайомимося ближче
+          {t.title}
         </h1>
-        <div data-fade="intro" className="flex flex-col gap-4">
+        <div data-fade="intro" suppressHydrationWarning className="flex flex-col gap-4">
           <p className="text-lead text-brand-chestnut">
-            Мене звати Наталія, я UX/UI дизайнерка. Люблю поєднувати творчість,
-            естетику та логіку, створюючи зручні й зрозумілі цифрові продукти.
+            {t.p1}
           </p>
           <p className="text-lead text-brand-chestnut">
-            Мені важливо не просто зробити красиво, а зрозуміти потреби людей і
-            завдання бізнесу. Вірю, що хороший дизайн починається з уміння
-            слухати, спостерігати та ставити правильні запитання.
+            {t.p2}
           </p>
         </div>
       </div>
@@ -45,7 +45,7 @@ export function AboutIntro() {
         <div className="relative aspect-3/4 overflow-hidden rounded-card">
           <Image
             src={intro}
-            alt="Наталія в білій вишиванці з вишивкою на осінній лісовій алеї, усміхається й тримає жовтий кленовий лист"
+            alt={dictionary.aboutPhotoAlt}
             fill
             priority
             sizes="(min-width: 1280px) 340px, (min-width: 1024px) 280px, (min-width: 768px) 260px, 240px"

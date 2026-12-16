@@ -1,3 +1,4 @@
+import { getDictionary, localePath, type Locale } from "@/i18n";
 import Image from "next/image";
 import intro from "@/assets/about-intro.webp";
 import { FloatingShapes } from "../FloatingShapes/FloatingShapes";
@@ -11,7 +12,9 @@ import { GlassButton } from "../GlassButton/GlassButton";
 */
 const deco = "pointer-events-none absolute inset-0";
 
-export function About() {
+export function About({ locale = "uk" }: { locale?: Locale }) {
+  const dictionary = getDictionary(locale);
+  const t = dictionary.home.about;
   return (
     <section
       id="about"
@@ -29,7 +32,7 @@ export function About() {
         <div className="relative aspect-3/4 overflow-hidden rounded-card shadow-glass-card">
           <Image
             src={intro}
-            alt="Наталія в білій вишиванці з вишивкою на осінній лісовій алеї, усміхається й тримає жовтий кленовий лист"
+            alt={dictionary.aboutPhotoAlt}
             fill
             sizes="(min-width: 1280px) 340px, (min-width: 1024px) 280px, (min-width: 768px) 260px, 240px"
             className="object-cover"
@@ -47,23 +50,16 @@ export function About() {
             id="about-title"
             className="font-heading text-h2 text-ink md:text-h2-md lg:text-h2-lg xl:text-h2-xl"
           >
-            Давайте познайомимося
+            {t.title}
           </h2>
           <div className="flex flex-col gap-3 text-lead text-brand-chestnut">
-            <p>
-              Я Наталія Рашевська — UX/UI дизайнерка, яка поєднує аналітичне
-              мислення, творчість та увагу до деталей.
-            </p>
-            <p>
-              Мій управлінський досвід допомагає розуміти потреби бізнесу, а
-              захоплення мистецтвом — створювати естетичні та продумані цифрові
-              продукти.
-            </p>
-            <p>Вірю, що хороший дизайн починається з розуміння людей.</p>
+            <p>{t.p1}</p>
+            <p>{t.p2}</p>
+            <p>{t.p3}</p>
           </div>
         </div>
-        <GlassButton href="/about" shape="pill" pearl className="w-full md:w-auto">
-          Більше про мене
+        <GlassButton href={localePath(locale, "/about")} shape="pill" pearl className="w-full md:w-auto">
+          {t.button}
         </GlassButton>
       </div>
     </section>

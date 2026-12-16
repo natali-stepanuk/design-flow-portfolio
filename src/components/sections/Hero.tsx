@@ -1,3 +1,4 @@
+import { getDictionary, localePath, type Locale } from "@/i18n";
 import portrait from "@/assets/portrait.png";
 import { ContactModal } from "../ContactModal/ContactModal";
 import { GlassButton } from "../GlassButton/GlassButton";
@@ -20,7 +21,9 @@ function Backdrop() {
   );
 }
 
-export function Hero() {
+export function Hero({ locale = "uk" }: { locale?: Locale }) {
+  const dictionary = getDictionary(locale);
+  const t = dictionary.home.hero;
   return (
     <section
       id="hero"
@@ -33,21 +36,17 @@ export function Hero() {
       <div className="relative flex flex-col items-start gap-6 lg:gap-8">
         <div className="flex flex-col gap-4 lg:gap-subtitle-lg xl:gap-6">
           <h1 className="font-pearl text-h1 md:text-h1-md lg:text-h1-lg xl:text-h1-xl">
-            Створюю зручні{" "}
-            <span className="text-brand-clay">
-              цифрові продукти
-            </span>{" "}
-            для людей і бізнесу
+            {t.titleBefore}{" "}
+            <span className="text-brand-clay">{t.titleAccent}</span>{" "}
+            {t.titleAfter}
           </h1>
-          <p data-fade="intro" className="max-w-3xl font-pearl text-lead text-brand-chestnut">
-            Допомагаю малому бізнесу та стартапам створювати й удосконалювати
-            сайти та застосунки, щоб користувачам було простіше досягати своїх
-            цілей, а бізнесу — ефективніше взаємодіяти з клієнтами
+          <p data-fade="intro" suppressHydrationWarning className="max-w-3xl font-pearl text-lead text-brand-chestnut">
+            {t.lead}
           </p>
         </div>
         <ContactModal>
-          <GlassButton href="/contact" shape="pill" pearl fade="intro" className="w-full md:w-auto">
-            Обговорити проєкт
+          <GlassButton href={localePath(locale, "/contact")} shape="pill" pearl fade="intro" className="w-full md:w-auto">
+            {dictionary.modal.title}
           </GlassButton>
         </ContactModal>
       </div>
@@ -57,7 +56,7 @@ export function Hero() {
         <div className="relative">
           <Portrait
             src={portrait}
-            alt="Наталія Рашевська з ноутбуком"
+            alt={t.photoAlt}
             mirrored
             priority
           />

@@ -1,5 +1,7 @@
 "use client";
 
+import { useDictionary } from "@/i18n/LocaleProvider";
+import { useLocale } from "@/i18n/LocaleProvider";
 import { useActionState, useEffect, useRef } from "react";
 import type { FormEvent } from "react";
 import { submitContact } from "@/app/contact-action";
@@ -28,6 +30,8 @@ export function ContactForm({
   variant = "default",
   onSuccess,
 }: ContactFormProps = {}) {
+  const locale = useLocale();
+  const t = useDictionary().form;
   const fieldId = (field: ContactField) => `${idPrefix}-${field}`;
   const letter = variant === "letter";
   const [state, formAction, pending] = useActionState(submitContact, initialState);
@@ -78,8 +82,8 @@ export function ContactForm({
           role="alert"
           className="rounded-card border border-danger p-4 text-card-caption text-danger focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
         >
-          <span className="sr-only">Помилка: </span>
-          Не вдалося надіслати заявку. Спробуйте ще раз або напишіть мені на електронну пошту
+          <span className="sr-only">{t.errorPrefix} </span>
+          {t.failed}
         </div>
       ) : null}
 
@@ -92,7 +96,7 @@ export function ContactForm({
           className="rounded-card border border-danger p-4 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
         >
           <h3 id={`${idPrefix}-summary-title`} className="text-card-title text-ink">
-            Перевірте форму
+            {t.checkTitle}
           </h3>
           <ul>
             {invalid.map((field) => (
@@ -116,12 +120,14 @@ export function ContactForm({
           noValidate
           className="flex flex-col gap-4"
         >
+          {/* Мова сторінки: серверна дія повертає помилки нею ж. */}
+          <input type="hidden" name="locale" value={locale} />
           {/* Honeypot: прихований від очей, Tab і скрінрідера. */}
           <div className="sr-only" aria-hidden="true">
             <FormField
               id={`${idPrefix}-extra`}
               name="extra"
-              label="Не заповнюйте це поле"
+              label={t.honeypot}
               autoComplete="off"
               tabIndex={-1}
             />
@@ -129,7 +135,7 @@ export function ContactForm({
           <FormField
             id={fieldId("name")}
             name="name"
-            label="Ім’я"
+            label={t.name}
             autoComplete="name"
             defaultValue={values.name}
             error={errors.name}
@@ -138,7 +144,7 @@ export function ContactForm({
             id={fieldId("email")}
             name="email"
             type="email"
-            label="Ваша пошта"
+            label={t.email}
             autoComplete="email"
             defaultValue={values.email}
             error={errors.email}
@@ -148,18 +154,18 @@ export function ContactForm({
             rows={6}
             id={fieldId("message")}
             name="message"
-            label="Повідомлення"
-            hint="До 1000 символів"
+            label={t.message}
+            hint={t.hint}
             defaultValue={values.message}
             error={errors.message}
           />
           <div className="flex flex-col gap-2 lg:items-start">
             <GlassButton type="submit" shape="pill" pearl loading={pending} className="w-full lg:w-auto">
               {pending ? (
-                "Надсилаю…"
+                t.sending
               ) : letter ? (
                 <>
-                  Надіслати лист
+                  {t.submitLetter}
                   <svg
                     width="20"
                     height="20"
@@ -176,11 +182,11 @@ export function ContactForm({
                   </svg>
                 </>
               ) : (
-                "Надіслати заявку"
+                t.submit
               )}
             </GlassButton>
             <p className="text-card-caption text-ink-muted">
-              Відповідаю протягом одного робочого дня
+              {t.replyTime}
             </p>
           </div>
         </form>
@@ -189,7 +195,7 @@ export function ContactForm({
       {/* Область є на сторінці завжди, щоб скрінрідер оголосив появу тексту. */}
       <p role="status" className="text-lead text-brand-chestnut">
         {state.status === "success" && !letter
-          ? "Дякую, заявку отримала! Відповім на вашу пошту протягом одного робочого дня."
+          ? t.success
           : null}
       </p>
     </div>

@@ -1,7 +1,9 @@
 import { createGitHubReader } from "@keystatic/core/reader/github";
 import { cookies, draftMode } from "next/headers";
+import type { Locale } from "@/i18n";
 import keystaticConfig from "../../keystatic.config";
 import { publicImageSize, renderableContent } from "./caseContent";
+import { localizedEntry } from "./localize";
 import { SLUG_PATTERN } from "./rules.mjs";
 
 /*
@@ -28,7 +30,7 @@ export async function getEditorToken() {
   Кейс для Preview (зокрема чернетка): остання збережена в main версія з GitHub, без кешу.
   Поза Preview чи без прав → null.
 */
-export async function getPreviewWork(slug: string) {
+export async function getPreviewWork(slug: string, locale: Locale = "uk") {
   if (!(await draftMode()).isEnabled) return null;
   if (!SLUG_PATTERN.test(slug)) return null;
   const token = await getEditorToken();
@@ -37,20 +39,17 @@ export async function getPreviewWork(slug: string) {
   const reader = createGitHubReader(keystaticConfig, { repo: REPO, ref: "main", token });
   const entry = await reader.collections.work.read(slug);
   if (!entry) return null;
-  const { node } = await entry.content();
+  // У Preview англійська показується навіть неповною: порожні поля беруться з української.
+  const text = localizedEntry(entry, locale, { partial: true })!;
+  const { node } = await (locale === "en" ? entry.contentEn() : entry.content());
 
   return {
     slug,
-    title: entry.title,
-    role: entry.role,
+    ...text,
     year: entry.year,
-    tags: [...entry.tags],
-    summary: entry.summary,
     cover: entry.cover,
-    coverAlt: entry.coverAlt,
     coverSize: await publicImageSize(entry.cover ?? ""),
     ogImage: entry.ogImage,
-    projectType: entry.projectType,
     behanceUrl: entry.behanceUrl,
     liveUrl: entry.liveUrl,
     content: await renderableContent(node as unknown as Parameters<typeof renderableContent>[0]),

@@ -76,6 +76,26 @@ for (const slug of slugs) {
     if (!node.attributes.alt?.trim()) fail(`зображення ${node.attributes.src}: немає Alt text`);
   }
 
+  // Англійський переклад необов'язковий: неповний лише не показується на /en, збірку не зупиняє.
+  const enFile = path.join(contentDir, slug, "contentEn.mdoc");
+  const enText = existsSync(enFile) ? readFileSync(enFile, "utf8") : "";
+  const en = {
+    titleEn: data.titleEn,
+    summaryEn: data.summaryEn,
+    coverAltEn: data.coverAltEn,
+    ...(data.projectType ? { projectTypeEn: data.projectTypeEn } : {}),
+    contentEn: enText.trim(),
+  };
+  const missing = Object.keys(en).filter((key) => !en[key]);
+  if (missing.length > 0 && missing.length < Object.keys(en).length) {
+    console.warn(`${slug}: англійський переклад неповний, немає ${missing.join(", ")}`);
+  }
+  for (const node of Markdoc.parse(enText).walk()) {
+    if (node.type !== "image") continue;
+    checkImage(node.attributes.src, ["webp"], "зображення в англійському тексті");
+    if (!node.attributes.alt?.trim()) fail(`зображення ${node.attributes.src}: немає англійського Alt text`);
+  }
+
   function checkImage(url, extensions, field) {
     if (!url) {
       fail(`${field}: немає файлу`);

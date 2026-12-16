@@ -1,3 +1,4 @@
+import { type Locale } from "@/i18n";
 import { FloatingShapes } from "../FloatingShapes/FloatingShapes";
 import { About } from "./About";
 import { Contacts } from "./Contacts";
@@ -7,7 +8,7 @@ import { Contacts } from "./Contacts";
   docs/design-system.md, 8.1). Великі напівпрозорі форми з gloss і незалежним парінням лежать позаду
   обох секцій у вільних полях; квадрат заходить через межу секцій. Відстані між секціями ті самі, що на сторінці.
 */
-export function AboutContacts() {
+export function AboutContacts({ locale = "uk" }: { locale?: Locale }) {
   return (
     <div className="relative isolate flex flex-col gap-section md:gap-section-md lg:gap-section-lg xl:gap-section-xl">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
@@ -22,8 +23,8 @@ export function AboutContacts() {
           { kind: "triangle", tone: "milk", size: "lg", opacity: "full", gloss: true, float: 3, showFrom: "lg", className: "left-1/6 top-9/10 rotate-12 xl:left-1/4 xl:top-4/5 xl:scale-110" },
         ]}
       />
-      <About />
-      <Contacts />
+      <About locale={locale} />
+      <Contacts locale={locale} />
     </div>
   );
 }

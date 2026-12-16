@@ -1,3 +1,4 @@
+import { getDictionary, localePath, type Locale } from "@/i18n";
 import Link from "next/link";
 import { ContactForm } from "./ContactForm";
 
@@ -6,19 +7,20 @@ import { ContactForm } from "./ContactForm";
   перламутровій панелі (rounded-card-lg, кромка glass-edge, shadow-pearl-panel, перелив pearl-sheen-*),
   під нею посилання на /contact. Фонові скляні форми спільні з «Про мене» (AboutContacts.tsx).
 */
-export function Contacts() {
+export function Contacts({ locale = "uk" }: { locale?: Locale }) {
+  const t = getDictionary(locale).home.contacts;
   return (
     <section
       id="contacts"
       aria-labelledby="contacts-title"
       className="flex max-w-contact flex-col gap-6 md:max-w-none md:gap-8 lg:grid lg:grid-cols-5 lg:items-start lg:gap-columns xl:gap-columns-xl"
     >
-      <div data-fade="scroll" className="flex flex-col gap-4 lg:col-span-2">
+      <div data-fade="scroll" suppressHydrationWarning className="flex flex-col gap-4 lg:col-span-2">
         <h2 id="contacts-title" className="text-greeting text-ink">
-          Обговорімо ваш проєкт
+          {t.title}
         </h2>
         <p className="text-lead text-brand-chestnut">
-          Розкажіть про ваш проєкт або ідею, і разом знайдемо рішення для вашого бізнесу
+          {t.lead}
         </p>
       </div>
       <div className="flex w-full flex-col items-start gap-4 lg:col-span-3 xl:max-w-form">
@@ -33,10 +35,10 @@ export function Contacts() {
           <ContactForm />
         </div>
         <Link
-          href="/contact"
+          href={localePath(locale, "/contact")}
           className="inline-flex py-3 text-button text-ink-muted underline underline-offset-4 hover:text-ink hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
         >
-          Інші способи зв’язку
+          {t.more}
         </Link>
       </div>
     </section>

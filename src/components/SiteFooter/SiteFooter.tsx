@@ -1,3 +1,4 @@
+import { getDictionary, localePath, type Locale } from "@/i18n";
 import Link from "next/link";
 import { EMAIL, PHONE_DISPLAY, PHONE_HREF } from "@/components/sections/contactLinks";
 import { BrandMark } from "../BrandMark/BrandMark";
@@ -10,14 +11,19 @@ export interface SiteFooterNavItem {
 }
 
 /** Навігація футера (docs/design-system.md): головна та розділи сайту. */
-export const footerNav: SiteFooterNavItem[] = [
-  { label: "Головна", href: "/" },
-  { label: "Роботи", href: "/work" },
-  { label: "Послуги", href: "/#services" },
-  { label: "Процес роботи", href: "/#process" },
-  { label: "Про мене", href: "/about" },
-  { label: "Контакти", href: "/contact" },
-];
+const buildNav = (locale: Locale): SiteFooterNavItem[] => {
+  const { nav, footer } = getDictionary(locale);
+  return [
+    { label: footer.home, href: "/" },
+    { label: nav.work, href: "/work" },
+    { label: nav.services, href: "/#services" },
+    { label: nav.process, href: "/#process" },
+    { label: nav.about, href: "/about" },
+    { label: nav.contacts, href: "/contact" },
+  ].map((item) => ({ ...item, href: localePath(locale, item.href) }));
+};
+
+export const footerNav = buildNav("uk");
 
 const focus =
   "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
@@ -34,7 +40,9 @@ const columnTitle = "font-pearl text-card-title text-brand-chocolate";
  * Десктоп: три колонки; планшет: дві (контакти на всю ширину); мобільний: одна.
  * Контакти беруться з `contactLinks.ts` (єдине джерело, далі його використає /contact).
  */
-export function SiteFooter({ year = 2026 }: { year?: number }) {
+export function SiteFooter({ year = 2026, locale = "uk" }: { year?: number; locale?: Locale }) {
+  const dictionary = getDictionary(locale);
+  const t = dictionary.footer;
   return (
     <footer>
       <div className="relative isolate overflow-hidden rounded-card-lg border border-glass-edge bg-glass-fill p-6 shadow-pearl-panel md:p-8">
@@ -53,25 +61,25 @@ export function SiteFooter({ year = 2026 }: { year?: number }) {
               <BrandMark />
               <div className="flex flex-col gap-1">
                 <Link
-                  href="/"
+                  href={localePath(locale, "/")}
                   className={`w-fit rounded-control font-pearl text-greeting text-brand-chocolate hover:underline hover:underline-offset-4 ${focus}`}
                 >
-                  Наталія Рашевська
+                  {dictionary.person}
                 </Link>
                 <p className="font-pearl text-card-caption text-brand-chocolate">UX/UI Designer</p>
               </div>
             </div>
             <p className="max-w-contact font-pearl text-menu font-normal md:max-w-none text-brand-chestnut">
-              Створюю дизайн, що поєднує естетику, зручність та потреби бізнесу
+              {t.tagline}
             </p>
           </div>
 
           <nav aria-labelledby="footer-nav-title" className="flex flex-col gap-2">
             <h2 id="footer-nav-title" className={columnTitle}>
-              Навігація
+              {t.navTitle}
             </h2>
             <ul className="grid grid-cols-2 gap-x-4 md:grid-cols-1">
-              {footerNav.map((item) => (
+              {buildNav(locale).map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className={textLink}>
                     {item.label}
@@ -83,11 +91,11 @@ export function SiteFooter({ year = 2026 }: { year?: number }) {
 
           <section aria-labelledby="footer-contacts-title" className="flex flex-col gap-2">
             <h2 id="footer-contacts-title" className={columnTitle}>
-              Контакти
+              {t.contactsTitle}
             </h2>
             <ul className="flex flex-col">
               <li className="flex flex-col">
-                <span className="font-pearl text-card-caption text-brand-chestnut">Телефон</span>
+                <span className="font-pearl text-card-caption text-brand-chestnut">{t.phone}</span>
                 <a href={PHONE_HREF} className={textLink}>
                   {PHONE_DISPLAY}
                 </a>
@@ -99,13 +107,13 @@ export function SiteFooter({ year = 2026 }: { year?: number }) {
                 </a>
               </li>
             </ul>
-            <SocialLinks />
+            <SocialLinks locale={locale} />
           </section>
         </div>
 
         <div className="mt-4 border-t border-brand-champagne pt-3 md:mt-6">
           <p className="font-pearl text-card-caption text-brand-chestnut">
-            © {year} Наталія Рашевська. Усі права захищено
+            © {year} {dictionary.person}. {t.rights}
           </p>
         </div>
       </div>

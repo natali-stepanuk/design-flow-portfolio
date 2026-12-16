@@ -1,3 +1,4 @@
+import { getDictionary, type Locale } from "@/i18n";
 import { useId } from "react";
 import Image from "next/image";
 import icon from "@/assets/about-icon.webp";
@@ -10,17 +11,9 @@ import embroidery from "@/assets/about-embroidery.webp";
   Фото робіт 3:4 (кадри вертикальні; 4:3 обрізало б процес).
 */
 const works = [
-  {
-    caption: "Іконопис",
-    src: icon,
-    alt: "Процес написання ікони: рука з пензлем працює над образом на золотому тлі, на авторці вишиванка",
-  },
-  {
-    caption: "Вишивання",
-    src: embroidery,
-    alt: "Процес вишивання хрестиком картини з конями на рамці, поруч схема, авторка в окулярах",
-  },
-];
+  { id: "icon", src: icon },
+  { id: "embroidery", src: embroidery },
+] as const;
 
 type Tone = "rose" | "terracotta" | "milk";
 
@@ -87,7 +80,8 @@ function PanelLight() {
   );
 }
 
-export function AboutCreativity() {
+export function AboutCreativity({ locale = "uk" }: { locale?: Locale }) {
+  const t = getDictionary(locale).about.creativity;
   return (
     /* Нижній відступ дає місце формам під панеллю; -mb-2 повертає частину назад, щоб відстань до наступної секції не зросла надмірно */
     <div className="relative isolate -mb-2 pb-10 md:pb-16 xl:pb-28">
@@ -102,36 +96,32 @@ export function AboutCreativity() {
           id="about-creativity-title"
           className="relative font-heading text-h2 text-ink md:text-h2-md lg:text-h2-lg xl:text-h2-xl"
         >
-          Творчість — частина мого життя
+          {t.title}
         </h2>
         <div className="relative flex flex-col gap-6 md:gap-8 lg:grid lg:grid-cols-5 lg:items-start lg:gap-columns xl:gap-columns-xl">
           <div className="flex flex-col gap-4 lg:col-span-2">
             <p className="text-lead text-brand-chestnut">
-              Моя любов до творчості почалася задовго до знайомства з
-              UX/UI-дизайном. Захоплююся іконописом, вишивкою, українською
-              культурою та історією.
+              {t.p1}
             </p>
             <p className="text-lead text-brand-chestnut">
-              Мені подобається спостерігати, як із кольорів, ліній і маленьких
-              деталей народжується щось цілісне й красиве. Творчість навчила мене
-              терпіння, уважності та вміння бачити красу в деталях.
+              {t.p2}
             </p>
             <p className="text-lead text-brand-chestnut">
-              Сьогодні я відкриваю для себе нові можливості цифрового дизайну, у
-              якому можу поєднувати естетику, логіку та користь для людей.
+              {t.p3}
             </p>
           </div>
           <div className="grid grid-cols-1 justify-items-center gap-4 md:grid-cols-2 md:justify-items-stretch md:gap-5 lg:col-span-3 lg:gap-6">
-            {works.map(({ caption, src, alt }) => (
+            {works.map(({ id, src }) => (
+              // Підпис і alt беруться зі словника за id роботи.
               <figure
-                key={caption}
+                key={id}
                 className="flex w-full max-w-work flex-col gap-2 md:max-w-none"
               >
                 <div className="rounded-card shadow-pearl-panel ring-1 ring-glass-edge">
                   <div className="relative aspect-3/4 w-full overflow-hidden rounded-card">
                     <Image
                       src={src}
-                      alt={alt}
+                      alt={t[`${id}Alt`]}
                       fill
                       sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 280px"
                       className="object-cover object-center"
@@ -139,7 +129,7 @@ export function AboutCreativity() {
                   </div>
                 </div>
                 <figcaption className="text-card-caption text-brand-chocolate">
-                  {caption}
+                  {t[`${id}Caption`]}
                 </figcaption>
               </figure>
             ))}

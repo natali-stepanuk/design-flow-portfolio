@@ -1,3 +1,4 @@
+import { useDictionary } from "@/i18n/LocaleProvider";
 import { useId } from "react";
 import type { InputHTMLAttributes, TextareaHTMLAttributes } from "react";
 
@@ -60,6 +61,7 @@ function ErrorIcon() {
  * Помилка зв'язана з полем через aria-describedby.
  */
 export function FormField(props: FormFieldProps) {
+  const t = useDictionary().form;
   const generatedId = useId();
   const id = props.id || generatedId;
   const errorId = `${id}-error`;
@@ -105,7 +107,7 @@ export function FormField(props: FormFieldProps) {
         >
           <ErrorIcon />
           <span>
-            <span className="sr-only">Помилка: </span>
+            <span className="sr-only">{t.errorPrefix} </span>
             {props.error}
           </span>
         </p>

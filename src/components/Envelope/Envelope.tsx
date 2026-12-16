@@ -1,5 +1,7 @@
 "use client";
 
+import { useDictionary } from "@/i18n/LocaleProvider";
+import { fill } from "@/i18n";
 import Image from "next/image";
 import type { StaticImageData } from "next/image";
 import { useEffect, useId, useImperativeHandle, useRef, useState } from "react";
@@ -179,6 +181,7 @@ interface StampCtx {
 
 /** Марка на конверті: анімація наклеювання при появі, перетягування (перенос чи зняття), клавіатура. */
 function PlacedStamp({ stamp, ctx }: { stamp: EnvelopeStamp; ctx: StampCtx }) {
+  const t = useDictionary().stamps;
   const ref = useRef<HTMLButtonElement>(null);
   const drag = useRef<{
     id: number;
@@ -320,7 +323,7 @@ function PlacedStamp({ stamp, ctx }: { stamp: EnvelopeStamp; ctx: StampCtx }) {
       }}
       tabIndex={ctx.tabbable ? 0 : -1}
       aria-pressed={ctx.grabbed}
-      aria-label={`Марка «${stamp.title}» на ${stamp.face === "front" ? "лицьовому" : "зворотному"} боці. Enter — підняти, Delete — зняти`}
+      aria-label={fill(stamp.face === "front" ? t.placedFront : t.placedBack, { name: stamp.title })}
       onPointerDown={handleDown}
       onPointerMove={handleMove}
       onPointerUp={(event) => finish(event.currentTarget, event, false)}
@@ -353,9 +356,9 @@ const PROBES = [
  * торкання відкриває клапан (або наклеює обрану марку в режимі `placing`).
  */
 export function Envelope({
-  message = "Почнімо з вашої ідеї",
-  openLabel = "Відкрити конверт",
-  closeLabel = "Закрити конверт",
+  message: messageProp,
+  openLabel: openLabelProp,
+  closeLabel: closeLabelProp,
   className = "",
   onLetterClick,
   letterHidden = false,
@@ -378,6 +381,11 @@ export function Envelope({
   apiRef,
   cardRef,
 }: EnvelopeProps) {
+  const dictionary = useDictionary();
+  const { announce, stamps: stampTexts } = dictionary;
+  const message = messageProp ?? dictionary.envelope.message;
+  const openLabel = openLabelProp ?? dictionary.envelope.open;
+  const closeLabel = closeLabelProp ?? dictionary.envelope.close;
   const [hovered, setHovered] = useState(false);
   const [pinned, setPinned] = useState(false);
   const [facing, setFacing] = useState<EnvelopeFace>("front");
@@ -622,20 +630,20 @@ export function Envelope({
         const nx = clamp(stamp.x + mx * (stamp.face === "back" ? -1 : 1));
         const ny = clamp(stamp.y + my);
         onStampNudge?.(stamp.uid, nx, ny);
-        setAnnouncement(`Зліва ${Math.round(nx * 100)} %, зверху ${Math.round(ny * 100)} %`);
+        setAnnouncement(fill(announce.position, { x: Math.round(nx * 100), y: Math.round(ny * 100) }));
       } else if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
         refocus.current = stamp.uid;
         setGrabbed(null);
         onStampMove?.(stamp.uid, stamp.face, stamp.x, stamp.y);
-        setAnnouncement("Марку приклеєно");
+        setAnnouncement(announce.glued);
       } else if (event.key === "Escape") {
         event.preventDefault();
         event.stopPropagation();
         const origin = grabOrigin.current;
         if (origin) onStampNudge?.(stamp.uid, origin.x, origin.y);
         setGrabbed(null);
-        setAnnouncement("Переміщення скасовано");
+        setAnnouncement(announce.moveCancelled);
       }
       return;
     }
@@ -643,9 +651,7 @@ export function Envelope({
       event.preventDefault();
       grabOrigin.current = { x: stamp.x, y: stamp.y };
       setGrabbed(stamp.uid);
-      setAnnouncement(
-        "Марку піднято. Стрілки переміщують (Shift — більший крок), Enter приклеює, Escape скасовує",
-      );
+      setAnnouncement(announce.lifted);
     } else if (event.key === "Delete" || event.key === "Backspace") {
       event.preventDefault();
       const el = event.currentTarget;
@@ -662,7 +668,7 @@ export function Envelope({
         void ghost.flyTo(home, 650);
       }
       onStampPeel?.(stamp.uid);
-      setAnnouncement(`Марку «${stamp.title}» знято й повернуто до колекції`);
+      setAnnouncement(fill(announce.removedNamed, { name: stamp.title }));
       if (next) focusStamp(next.uid);
       else ref.current?.querySelector<HTMLElement>(".envelope-toggle")?.focus();
     } else if (event.key === "ArrowRight" || event.key === "ArrowDown") {
@@ -697,7 +703,7 @@ export function Envelope({
       <span
         className="envelope-stamps"
         role="group"
-        aria-label={`Марки на ${face === "front" ? "лицьовому" : "зворотному"} боці конверта`}
+        aria-label={face === "front" ? stampTexts.groupFront : stampTexts.groupBack}
       >
         {list.map((stamp) => (
           <PlacedStamp

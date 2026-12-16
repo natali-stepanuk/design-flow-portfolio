@@ -1,5 +1,6 @@
 "use client";
 
+import { useDictionary } from "@/i18n/LocaleProvider";
 import { useEffect, useRef, useState } from "react";
 
 export interface CopyButtonProps {
@@ -21,10 +22,14 @@ type Result = "idle" | "copied" | "failed";
  */
 export function CopyButton({
   value,
-  label = "Скопіювати пошту",
-  copiedText = "Скопійовано",
-  errorText = "Не вдалося скопіювати пошту. Скопіюйте адресу вручну",
+  label: labelProp,
+  copiedText: copiedProp,
+  errorText: errorProp,
 }: CopyButtonProps) {
+  const t = useDictionary().copy;
+  const label = labelProp ?? t.button;
+  const copiedText = copiedProp ?? t.done;
+  const errorText = errorProp ?? t.failed;
   const [result, setResult] = useState<Result>("idle");
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 

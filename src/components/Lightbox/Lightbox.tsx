@@ -1,5 +1,6 @@
 "use client";
 
+import { useDictionary } from "@/i18n/LocaleProvider";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
@@ -42,6 +43,7 @@ function Icon({ path }: { path: string }) {
  * Фон не прокручується, фокус повертається на зображення, яке відкрили.
  */
 export function Lightbox({ src, alt, width, height, sizes, className, eager = false }: LightboxProps) {
+  const t = useDictionary().lightbox;
   const [open, setOpen] = useState(false);
   const [zoomed, setZoomed] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -97,7 +99,7 @@ export function Lightbox({ src, alt, width, height, sizes, className, eager = fa
           fetchPriority={eager ? "high" : "auto"}
           className={className}
         />
-        <span className="sr-only">Збільшити зображення</span>
+        <span className="sr-only">{t.open}</span>
       </button>
 
       {open
@@ -117,12 +119,12 @@ export function Lightbox({ src, alt, width, height, sizes, className, eager = fa
                   type="button"
                   onClick={() => setZoomed((value) => !value)}
                   aria-pressed={zoomed}
-                  aria-label="Повний розмір"
+                  aria-label={t.fullSize}
                   className={control}
                 >
                   <Icon path={zoomed ? "M4 11a7 7 0 1014 0 7 7 0 00-14 0zM21 21l-5-5M8 11h6" : "M4 11a7 7 0 1014 0 7 7 0 00-14 0zM21 21l-5-5M8 11h6M11 8v6"} />
                 </button>
-                <button type="button" onClick={close} aria-label="Закрити" ref={closeRef} className={control}>
+                <button type="button" onClick={close} aria-label={t.close} ref={closeRef} className={control}>
                   <Icon path="M6 6l12 12M18 6L6 18" />
                 </button>
               </div>

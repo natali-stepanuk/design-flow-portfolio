@@ -1,3 +1,4 @@
+import { getDictionary, type Locale } from "@/i18n";
 import { ContactForm } from "./ContactForm";
 
 /*
@@ -5,7 +6,8 @@ import { ContactForm } from "./ContactForm";
   ContactForm, що в секції «Контакти» головної; розкладка така сама. Оформлена окремою спокійною
   плашкою тієї ж ширини, радіуса й відступів, що й верхня (ContactHero).
 */
-export function ContactFormSection() {
+export function ContactFormSection({ locale = "uk" }: { locale?: Locale }) {
+  const t = getDictionary(locale).contact;
   return (
     <section
       id="contact-form"
@@ -17,10 +19,10 @@ export function ContactFormSection() {
           id="contact-form-title"
           className="font-heading text-h2 text-ink md:text-h2-md lg:text-h2-lg xl:text-h2-xl"
         >
-          Або залиште заявку
+          {t.formTitle}
         </h2>
         <p className="text-lead text-brand-chestnut">
-          Достатньо коротко описати вашу ідею чи завдання, щоб ми могли розпочати розмову
+          {t.formLead}
         </p>
       </div>
       <div className="w-full lg:col-span-3 xl:max-w-form">

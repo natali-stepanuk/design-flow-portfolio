@@ -1679,3 +1679,198 @@
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
+
+/* ---------- ProjectFolder (ПРОТОТИП, чекає погодження): оригінальна папка з першої чернетки ---------- */
+/* Відновлено з `../portfolio`, коміт 14f6310 (src/style.css, «Папка-проєкт»): ті самі розміри, радіуси,
+   конструкція, механіка й крива 0,7 с. Змінено лише: HEX → токени Warm Pearl Glass, шрифт → Golos Text,
+   заглушка `.mock` → справжні макети. Аркуш обрізається по верху передньої стінки, тому не заходить під текст. */
+.project-folder-cream {
+  --folder: color-mix(in srgb, var(--color-brand-milk) 65%, var(--color-brand-champagne));
+  --folder-dark: color-mix(in srgb, var(--color-brand-milk) 25%, var(--color-brand-champagne));
+}
+.project-folder-champagne {
+  --folder: var(--color-brand-champagne);
+  --folder-dark: color-mix(in srgb, var(--color-brand-champagne) 70%, var(--color-brand-powder));
+}
+.project-folder-peach {
+  --folder: var(--color-brand-powder);
+  --folder-dark: color-mix(in srgb, var(--color-brand-powder) 70%, var(--color-brand-terracotta));
+}
+.project-folder-link {
+  position: relative;
+  display: block;
+  height: 380px;
+  perspective: 900px;
+  -webkit-tap-highlight-color: transparent;
+}
+.project-folder-link:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 6px;
+  border-radius: 24px;
+}
+/* задня стінка з вушком */
+.project-folder-back {
+  position: absolute;
+  inset: 40px 0 0;
+  border-radius: 0 24px 24px 24px;
+  background: linear-gradient(180deg, var(--folder-dark), var(--folder));
+  box-shadow: 0 20px 40px color-mix(in srgb, var(--color-brand-chestnut) 16%, transparent);
+}
+.project-folder-back::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -24px;
+  width: 42%;
+  height: 40px;
+  border-radius: 16px 16px 0 0;
+  background: var(--folder-dark);
+}
+/* вікно, що обрізає аркуш по верху передньої стінки (230 = 380 - 150) */
+.project-folder-window {
+  position: absolute;
+  inset: 0 0 150px;
+  overflow: clip;
+  pointer-events: none;
+}
+/* аркуш із макетом */
+.project-folder-sheet {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: 150px;
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  background: var(--color-brand-milk);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--color-brand-chestnut) 18%, transparent);
+  overflow: hidden;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* передня скляна стінка */
+.project-folder-front {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 150px;
+  padding: 20px 24px;
+  border: 1px solid var(--color-glass-edge);
+  border-radius: 20px 20px 24px 24px;
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--color-brand-milk) 70%, transparent),
+    color-mix(in srgb, var(--color-brand-milk) 28%, transparent));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  box-shadow:
+    0 -6px 18px color-mix(in srgb, var(--color-brand-chestnut) 10%, transparent),
+    inset 0 1px 0 var(--color-brand-milk);
+  overflow: hidden;
+  transform-origin: 50% 100%;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* відблиск по склу */
+.project-folder-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%,
+    color-mix(in srgb, var(--color-brand-milk) 85%, transparent) 50%,
+    color-mix(in srgb, var(--color-brand-powder) 30%, transparent) 56%, transparent 70%);
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+.project-folder-name,
+.project-folder-type,
+.project-folder-cta {
+  position: relative;
+  display: block;
+}
+.project-folder-name {
+  font-family: var(--font-pearl);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-brand-chocolate);
+}
+.project-folder-type {
+  margin-top: 6px;
+  font-family: var(--font-pearl);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-brand-chestnut);
+}
+.project-folder-cta {
+  position: absolute;
+  left: 24px;
+  bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-pearl);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-accent-text);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.4s 0.15s, transform 0.4s 0.15s;
+}
+.project-folder-cta i {
+  font-style: normal;
+  transition: transform 0.3s;
+}
+/* макети всередині аркуша */
+.project-folder-bar {
+  display: flex;
+  flex: none;
+  gap: 5px;
+  padding: 10px 14px;
+  background: var(--color-brand-milk);
+  border-bottom: 1px solid var(--color-brand-champagne);
+}
+.project-folder-bar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-brand-powder);
+  opacity: 0.8;
+}
+.project-folder-shot {
+  position: relative;
+  flex: 1;
+}
+/* відкриття папки: кришка нахиляється, аркуш виїжджає повністю */
+@media (hover: hover) {
+  .project-folder-link:hover .project-folder-sheet,
+  .project-folder-link:focus-visible .project-folder-sheet { transform: translateY(-150px); }
+  .project-folder-link:hover .project-folder-front,
+  .project-folder-link:focus-visible .project-folder-front { transform: rotateX(-14deg) translateY(12px); }
+  .project-folder-link:hover .project-folder-front::after,
+  .project-folder-link:focus-visible .project-folder-front::after {
+    transform: translateX(130%);
+    transition: transform 0.9s ease 0.1s;
+  }
+  .project-folder-link:hover .project-folder-cta,
+  .project-folder-link:focus-visible .project-folder-cta { opacity: 1; transform: none; }
+  .project-folder-link:hover .project-folder-cta i { transform: translateX(4px); }
+}
+/* на дотик папка напіввідкрита, щоб було видно проєкт і дію (як у чернетці) */
+@media (hover: none) {
+  .project-folder-sheet { transform: translateY(-70px); }
+  .project-folder-cta { opacity: 1; transform: none; }
+}
+/* примусово відкрита (лише для документації) */
+.project-folder-link[data-open="true"] .project-folder-sheet { transform: translateY(-150px); }
+.project-folder-link[data-open="true"] .project-folder-front { transform: rotateX(-14deg) translateY(12px); }
+.project-folder-link[data-open="true"] .project-folder-cta { opacity: 1; transform: none; }
+/* клавіатурний фокус на пристроях без наведення */
+.project-folder-link:focus-visible .project-folder-cta { opacity: 1; transform: none; }
+/* у чернетці prefers-reduced-motion вимикав усі переходи; тут те саме для папки */
+@media (prefers-reduced-motion: reduce) {
+  .project-folder-sheet,
+  .project-folder-front,
+  .project-folder-front::after,
+  .project-folder-cta,
+  .project-folder-cta i { transition: none !important; }
+  .project-folder-front::after { display: none; }
+}

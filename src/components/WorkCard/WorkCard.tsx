@@ -51,6 +51,8 @@ export function WorkCard({
     <Link
       href={href}
       data-fade={fade}
+      // ScrollFade змінює style до гідратації цього елемента: розбіжність очікувана.
+      suppressHydrationWarning={fade !== undefined}
       className={
         "group glass-card flex w-full flex-col overflow-hidden rounded-card border border-brand-champagne font-pearl text-brand-chocolate " +
         "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"

@@ -1,3 +1,4 @@
+import { getDictionary, type Locale } from "@/i18n";
 import { CopyButton } from "../CopyButton/CopyButton";
 import { ContactEnvelope } from "./ContactEnvelope";
 import { SocialLinks } from "../SiteFooter/SocialLinks";
@@ -8,7 +9,8 @@ import { EMAIL, PHONE_DISPLAY, PHONE_HREF, linkClass } from "./contactLinks";
   зв'язку (#contact-channels) ліворуч, декоративний конверт праворуч (від 1024); нижче 1024
   конверт під контактами. Контакти доступні без взаємодії з конвертом.
 */
-export function ContactHero() {
+export function ContactHero({ locale = "uk" }: { locale?: Locale }) {
+  const t = getDictionary(locale).contact;
   return (
     <section
       id="contact-intro"
@@ -32,16 +34,15 @@ export function ContactHero() {
             tabIndex={-1}
             className="font-heading text-h1 text-ink md:text-h1-md lg:text-h1-lg xl:text-h1-xl"
           >
-            Контакти
+            {t.title}
           </h1>
-          <p data-fade="intro" className="text-lead text-brand-chestnut">
-            Маєте ідею для сайту чи застосунку або хочете оновити наявний дизайн?
-            Розкажіть мені про свій проєкт, і ми обговоримо можливості співпраці
+          <p data-fade="intro" suppressHydrationWarning className="text-lead text-brand-chestnut">
+            {t.lead}
           </p>
         </div>
 
         <div
-          id="contact-channels" data-fade="intro"
+          id="contact-channels" data-fade="intro" suppressHydrationWarning
           role="group"
           aria-labelledby="contact-channels-title"
           className="flex flex-col gap-2"
@@ -50,7 +51,7 @@ export function ContactHero() {
             id="contact-channels-title"
             className="font-heading text-h2 text-ink md:text-h2-md lg:text-h2-lg xl:text-h2-xl"
           >
-            Зручний для вас спосіб зв’язку
+            {t.channelsTitle}
           </h2>
           <ul className="flex flex-col gap-2 md:flex-row md:flex-wrap md:items-center md:gap-x-6">
             <li>
@@ -65,7 +66,7 @@ export function ContactHero() {
               <CopyButton value={EMAIL} />
             </li>
           </ul>
-          <SocialLinks className="pt-2" />
+          <SocialLinks className="pt-2" locale={locale} />
         </div>
       </div>
 

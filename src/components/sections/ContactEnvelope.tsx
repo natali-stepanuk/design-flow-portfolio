@@ -1,5 +1,7 @@
 "use client";
 
+import { fill } from "@/i18n";
+import { useDictionary, useLocale } from "@/i18n/LocaleProvider";
 import { useEffect, useRef, useState } from "react";
 import { Envelope } from "../Envelope/Envelope";
 import type { EnvelopeFace, EnvelopeHandle, EnvelopeStamp } from "../Envelope/Envelope";
@@ -8,7 +10,7 @@ import { playPaperRustle, playStampPeel, playStampThud } from "../Envelope/paper
 import type { StampPoint } from "../Envelope/stampGhost";
 import { StampPicker } from "../StampPicker/StampPicker";
 import type { StampDragState } from "../StampPicker/StampPicker";
-import { CONTACT_STAMPS } from "./contactStamps";
+import { getContactStamps } from "./contactStamps";
 import { SoundToggle } from "../Envelope/SoundToggle";
 import { ContactForm } from "./ContactForm";
 
@@ -43,6 +45,10 @@ const between = (from: DOMRect, to: DOMRect) => {
 };
 
 export function ContactEnvelope() {
+  const locale = useLocale();
+  const dictionary = useDictionary();
+  const { announce, envelope: t } = dictionary;
+  const contactStamps = getContactStamps(locale);
   const [phase, setPhase] = useState<Phase>("idle");
   const [held, setHeld] = useState(false);
   const [formKey, setFormKey] = useState(0);
@@ -209,7 +215,7 @@ export function ContactEnvelope() {
 
   /* Кожне наклеювання — нова незалежна копія: однакові марки можна клеїти скільки завгодно, поверх інших. */
   const addStamp = (stampId: string, face: EnvelopeFace, x: number, y: number, from?: StampPoint) => {
-    const option = CONTACT_STAMPS.find((item) => item.id === stampId);
+    const option = contactStamps.find((item) => item.id === stampId);
     if (!option) return;
     stampUid.current += 1;
     const uid = stampUid.current;
@@ -218,7 +224,7 @@ export function ContactEnvelope() {
       ...list,
       { uid, v: 0, stampId, title: option.title, src: option.src, face, x: clampPos(x), y: clampPos(y), rotation, from },
     ]);
-    setAnnouncement(`Марку «${option.title}» приклеєно`);
+    setAnnouncement(fill(announce.gluedNamed, { name: option.title }));
   };
 
   const dropStamp = (id: string, center: { x: number; y: number }, from: StampPoint) => {
@@ -250,14 +256,14 @@ export function ContactEnvelope() {
       const [dx, dy] = moves[event.key];
       const next = { x: clampPos(marker.x + dx), y: clampPos(marker.y + dy) };
       setMarker(next);
-      setAnnouncement(`Місце: зліва ${Math.round(next.x * 100)} %, зверху ${Math.round(next.y * 100)} %. Enter — приклеїти`);
+      setAnnouncement(fill(announce.place, { x: Math.round(next.x * 100), y: Math.round(next.y * 100) }));
     } else if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       addStamp(id, apiRef.current?.facing() ?? "front", marker.x, marker.y, homeOf(id) ?? undefined);
     } else if (event.key === "Escape") {
       event.preventDefault();
       setArmed(null);
-      setAnnouncement("Вибір марки скасовано");
+      setAnnouncement(announce.choiceCancelled);
     }
   };
 
@@ -270,6 +276,9 @@ export function ContactEnvelope() {
     >
       <div className="w-full">
         <Envelope
+          message={t.message}
+          openLabel={t.open}
+          closeLabel={t.close}
           apiRef={apiRef}
           stamps={stamps}
           stampSlot={stampSlot}
@@ -295,7 +304,7 @@ export function ContactEnvelope() {
           onStampPeel={(uid) => {
             setStamps((list) => list.filter((entry) => entry.uid !== uid));
             playStampPeel();
-            setAnnouncement("Марку знято");
+            setAnnouncement(announce.removed);
           }}
           getStampHome={homeOf}
           onSpinChange={({ turned: value }) => setTurned(value)}
@@ -318,11 +327,11 @@ export function ContactEnvelope() {
         {sent ? (
           <>
             <p className="letter-sent-line font-heading text-h3 text-ink lg:text-h3-lg">
-              Ваш лист відправлено!
+              {t.sentTitle}
             </p>
-            <p className="letter-sent-line text-lead text-brand-chestnut">Дякую за вашу ідею!</p>
+            <p className="letter-sent-line text-lead text-brand-chestnut">{t.sentThanks}</p>
             <p className="letter-sent-line text-lead text-ink-muted">
-              Відповім протягом одного робочого дня
+              {t.sentReply}
             </p>
           </>
         ) : null}
@@ -330,7 +339,7 @@ export function ContactEnvelope() {
 
       <div ref={trayRef} className="w-full">
         <StampPicker
-          stamps={CONTACT_STAMPS}
+          stamps={contactStamps}
           armed={armed}
           onArm={(id) => {
             setArmed(id);
@@ -352,12 +361,12 @@ export function ContactEnvelope() {
         onUndo={() => {
           setStamps((list) => list.slice(0, -1));
           playStampPeel();
-          setAnnouncement("Останню марку скасовано");
+          setAnnouncement(announce.undone);
         }}
         onClear={() => {
           setStamps([]);
           playStampPeel();
-          setAnnouncement("Конверт очищено від марок");
+          setAnnouncement(announce.cleared);
         }}
         onFlip={() => apiRef.current?.flip()}
         onReset={() => apiRef.current?.resetSpin()}
@@ -388,12 +397,12 @@ export function ContactEnvelope() {
                 id="contact-letter-title"
                 className="font-heading text-h3 text-ink lg:text-h3-lg"
               >
-                Почнімо з вашої ідеї
+                {t.message}
               </h2>
               <button
                 type="button"
                 onClick={() => void closeLetter()}
-                aria-label="Закрити лист"
+                aria-label={t.closeLetter}
                 className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-pill bg-accent/20 text-accent-text transition duration-300 hover:bg-accent/35 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring motion-reduce:transition-none"
               >
                 <svg

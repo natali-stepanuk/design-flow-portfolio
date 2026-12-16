@@ -1,6 +1,7 @@
 "use server";
 
 import { Resend } from "resend";
+import { getDictionary, isLocale } from "@/i18n";
 
 export type ContactField = "name" | "email" | "message";
 
@@ -39,21 +40,25 @@ export async function submitContact(
     message: read(formData, "message"),
   };
   const errors: ContactState["errors"] = {};
+  // Помилки — мовою сторінки, з якої надіслано форму.
+  const sent = formData.get("locale");
+  const locale = isLocale(sent) ? sent : "uk";
+  const t = getDictionary(locale).form;
 
   if (!values.name.trim()) {
-    errors.name = "Введіть ім’я";
+    errors.name = t.errorName;
   }
 
   if (!values.email.trim()) {
-    errors.email = "Введіть вашу пошту";
+    errors.email = t.errorEmailEmpty;
   } else if (!emailPattern.test(values.email.trim())) {
-    errors.email = "Введіть пошту у форматі name@example.com";
+    errors.email = t.errorEmailFormat;
   }
 
   if (!values.message.trim()) {
-    errors.message = "Напишіть, із чим вам допомогти";
+    errors.message = t.errorMessageEmpty;
   } else if (values.message.length > MESSAGE_LIMIT) {
-    errors.message = "Повідомлення має бути не довшим за 1000 символів";
+    errors.message = t.errorMessageLong;
   }
 
   if (Object.keys(errors).length > 0) {
@@ -76,7 +81,7 @@ export async function submitContact(
       to: "rasevskaanatala@gmail.com",
       replyTo: email,
       subject: `Заявка з сайту від ${name}`,
-      text: `Ім’я: ${name}\nПошта: ${email}\n\nПовідомлення:\n${values.message}`,
+      text: `Ім’я: ${name}\nПошта: ${email}\n\nПовідомлення:\n${values.message}${locale === "en" ? "\n\nМова сторінки: англійська" : ""}`,
     });
 
     if (error) {

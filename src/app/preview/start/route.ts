@@ -19,5 +19,6 @@ export async function GET(request: Request) {
     );
   }
   (await draftMode()).enable();
-  redirect(`/work/${slug}`);
+  // `&locale=en` відкриває англійську версію чернетки.
+  redirect(new URL(request.url).searchParams.get("locale") === "en" ? `/en/work/${slug}` : `/work/${slug}`);
 }

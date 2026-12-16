@@ -1,5 +1,6 @@
 "use client";
 
+import { useDictionary } from "@/i18n/LocaleProvider";
 import { useEffect, useId, useRef } from "react";
 import type { MouseEvent, ReactNode } from "react";
 import { ContactForm } from "../sections/ContactForm";
@@ -21,7 +22,8 @@ export interface ContactModalProps {
  * блокується на час відкриття, фокус повертається на тригер. Форма — наявний `ContactForm` без змін.
  * Без JS посилання в тригері просто веде на `/contact`.
  */
-export function ContactModal({ children, title = "Обговорити проєкт", defaultOpen = false }: ContactModalProps) {
+export function ContactModal({ children, title, defaultOpen = false }: ContactModalProps) {
+  const t = useDictionary().modal;
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   // Унікальний префікс id полів: на сторінці кілька вікон (Hero, «Послуги»), id не мають повторюватися.
@@ -79,12 +81,12 @@ export function ContactModal({ children, title = "Обговорити проє�
           <div className="flex flex-col gap-6">
             <div className="flex items-start justify-between gap-4">
               <h2 id={titleId} className="font-heading text-h3 text-ink lg:text-h3-lg">
-                {title}
+                {title ?? t.title}
               </h2>
               <button
                 type="button"
                 onClick={() => dialogRef.current?.close()}
-                aria-label="Закрити вікно"
+                aria-label={t.close}
                 className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-pill border border-glass-edge bg-glass-fill text-brand-chocolate transition duration-300 hover:bg-glass-fill-strong focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring motion-reduce:transition-none"
               >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">

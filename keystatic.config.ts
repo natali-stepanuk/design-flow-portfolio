@@ -167,6 +167,53 @@ export default config({
           label: "Live site URL (optional)",
           description: "Full link to the working site. Example: https://prestige-time.vercel.app",
         }),
+        /*
+          Англійська версія (/en). Кейс видно там, лише коли заповнені Title, Summary, Cover alt
+          (і Project type, якщо він є українською). Role, Year, Tags і зображення спільні для обох мов.
+        */
+        titleEn: fields.text({
+          label: "English — Title",
+          description:
+            "The case appears on /en only when the English title, summary, cover alt and project type are filled in.",
+        }),
+        summaryEn: fields.text({
+          label: "English — Summary",
+          description: "1–2 sentences, up to 300 characters.",
+          multiline: true,
+          validation: {
+            length: { max: SUMMARY_MAX },
+            pattern: {
+              // Порожнє поле дозволене: переклад можна додати пізніше.
+              regex: new RegExp(`^\\s*$|${SUMMARY_PATTERN.source}`),
+              message: "Write 1 or 2 sentences, each ending with . ! ? or …",
+            },
+          },
+        }),
+        coverAltEn: fields.text({
+          label: "English — Cover alt text",
+          description: "Describe the cover for screen readers.",
+        }),
+        projectTypeEn: fields.text({
+          label: "English — Project type",
+          description: "Example: Conceptual redesign",
+        }),
+        contentEn: fields.markdoc({
+          label: "English — Case text",
+          description: "Same structure as the Ukrainian text. You can insert the same images; give each an English Alt text.",
+          options: {
+            image: {
+              directory: IMAGES_DIR,
+              publicPath: IMAGES_URL,
+              schema: {
+                alt: fields.text({
+                  label: "Alt text",
+                  description: "Describe the image in English.",
+                  validation: { isRequired: true },
+                }),
+              },
+            },
+          },
+        }),
       },
     }),
   },

@@ -1,3 +1,4 @@
+import { getDictionary, localePath, type Locale } from "@/i18n";
 import Link from "next/link";
 import type { getPublishedWork } from "@/keystatic/reader";
 import { GlassButton } from "../GlassButton/GlassButton";
@@ -10,25 +11,26 @@ type Work = NonNullable<Awaited<ReturnType<typeof getPublishedWork>>>;
 /*
   Один кейс на /work/[slug]: вступ, обкладинка без обрізання й текст із Keystatic.
 */
-export function CaseStudy({ work }: { work: Work }) {
+export function CaseStudy({ work, locale = "uk" }: { work: Work; locale?: Locale }) {
+  const t = getDictionary(locale).caseStudy;
   const facts = [
-    ["Роль", work.role],
-    ["Рік", work.year],
-    ["Тип проєкту", work.projectType],
+    [t.role, work.role],
+    [t.year, work.year],
+    [t.projectType, work.projectType],
   ].filter(([, value]) => value);
   const links = [
-    [work.liveUrl, "Відкрити сайт"],
-    [work.behanceUrl, "Переглянути на Behance"],
+    [work.liveUrl, t.liveSite],
+    [work.behanceUrl, t.behance],
   ].filter((link): link is [string, string] => Boolean(link[0]));
 
   return (
     <article aria-labelledby="case-title" className="flex flex-col gap-6 md:gap-8">
       <div className="flex flex-col items-start gap-4 lg:gap-subtitle-lg xl:gap-6">
         <Link
-          href="/work"
+          href={localePath(locale, "/work")}
           className="rounded-control py-3 text-menu text-brand-chestnut hover:text-brand-chocolate hover:underline hover:underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
         >
-          ← Усі роботи
+          {t.back}
         </Link>
         <h1
           id="case-title"

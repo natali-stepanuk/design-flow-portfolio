@@ -1,5 +1,7 @@
 "use client";
 
+import { useDictionary } from "@/i18n/LocaleProvider";
+import { fill } from "@/i18n";
 import Image from "next/image";
 import { useId, useRef } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
@@ -65,12 +67,15 @@ export function StampPicker({
   isOver,
   onDragStateChange,
   onStampKeyDown,
-  hint = "Оберіть марку для свого листа",
-  armedHint = "Торкніться конверта, щоб приклеїти марку, або перетягніть її. Esc — скасувати вибір",
+  hint: hintProp,
+  armedHint: armedHintProp,
   announcement = "",
   disabled = false,
   className = "",
 }: StampPickerProps) {
+  const t = useDictionary().stamps;
+  const hint = hintProp ?? t.title;
+  const armedHint = armedHintProp ?? t.hint;
   const hintId = useId();
   const drag = useRef<{
     pointerId: number;
@@ -181,7 +186,7 @@ export function StampPicker({
               data-stamp-id={stamp.id}
               disabled={disabled}
               aria-pressed={stamp.id === armed}
-              aria-label={`Марка «${stamp.title}»: обрати для наклеювання`}
+              aria-label={fill(t.pick, { name: stamp.title })}
               onPointerDown={handleDown}
               onPointerMove={(event) => handleMove(event, tilt.deg)}
               onPointerUp={() => finish(stamp.id, false)}

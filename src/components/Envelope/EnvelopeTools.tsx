@@ -1,5 +1,6 @@
 "use client";
 
+import { useDictionary } from "@/i18n/LocaleProvider";
 import type { ReactNode } from "react";
 
 export interface EnvelopeToolsProps {
@@ -81,15 +82,16 @@ export function EnvelopeTools({
   children,
   className = "",
 }: EnvelopeToolsProps) {
+  const t = useDictionary().tools;
   return (
     <div
       role="group"
-      aria-label="Керування декором конверта"
+      aria-label={t.label}
       className={`flex flex-wrap items-center justify-center gap-2 ${className}`.trim()}
     >
       <ToolButton
-        label="Скасувати останню марку"
-        reason="на конверті немає марок"
+        label={t.undo}
+        reason={t.noStamps}
         inactive={disabled || !canUndo}
         onClick={onUndo}
       >
@@ -97,20 +99,20 @@ export function EnvelopeTools({
         <path d="M4 9h10a6 6 0 010 12h-3" />
       </ToolButton>
       <ToolButton
-        label="Очистити конверт від усіх марок"
-        reason="на конверті немає марок"
+        label={t.clear}
+        reason={t.noStamps}
         inactive={disabled || !canClear}
         onClick={onClear}
       >
         <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3" />
       </ToolButton>
-      <ToolButton label="Перевернути конверт" inactive={disabled} onClick={onFlip}>
+      <ToolButton label={t.flip} inactive={disabled} onClick={onFlip}>
         <path d="M4 12a8 8 0 0113.7-5.6L20 8.5M20 4v4.5h-4.5" />
         <path d="M20 12a8 8 0 01-13.7 5.6L4 15.5M4 20v-4.5h4.5" />
       </ToolButton>
       <ToolButton
-        label="Повернути конверт у початкове положення"
-        reason="конверт уже в початковому положенні"
+        label={t.reset}
+        reason={t.alreadyReset}
         inactive={disabled || !canReset}
         onClick={onReset}
       >

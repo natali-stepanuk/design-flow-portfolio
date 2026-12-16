@@ -2,16 +2,19 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { getDictionary, localePath, stripLocale } from "@/i18n";
+import { useLocale } from "@/i18n/LocaleProvider";
+import { LanguageSwitcher } from "../LanguageSwitcher/LanguageSwitcher";
 import { Logo } from "../Logo/Logo";
 import { Navigation } from "../Navigation/Navigation";
 
 const menu = [
-  { id: "work", label: "Роботи", href: "/work" },
-  { id: "services", label: "Послуги", href: "/#services" },
-  { id: "process", label: "Процес роботи", href: "/#process" },
-  { id: "about", label: "Про мене", href: "/about" },
-  { id: "contacts", label: "Контакти", href: "/contact" },
-];
+  { id: "work", href: "/work" },
+  { id: "services", href: "/#services" },
+  { id: "process", href: "/#process" },
+  { id: "about", href: "/about" },
+  { id: "contacts", href: "/contact" },
+] as const;
 
 /*
   Поточна секція (docs/homepage.md): та, чий початок останнім досяг лінії на 24
@@ -51,15 +54,37 @@ function useCurrentSection(
   return enabled ? currentId : undefined;
 }
 
-export function Header() {
+export function Header({
+  translatedCases,
+  notFound = false,
+}: {
+  /* Slug кейсів з англійською версією; без списку (Preview) перемикач нічого не підміняє. */
+  translatedCases?: string[];
+  notFound?: boolean;
+}) {
   const headerRef = useRef<HTMLElement>(null);
-  const pathname = usePathname();
+  const locale = useLocale();
+  const { nav, person } = getDictionary(locale);
+  const fullPath = usePathname();
+  /* Адреса без мовного префікса: `/en/about` і `/about` — одна сторінка. */
+  const pathname = stripLocale(fullPath);
   /* На окремих сторінках поточний пункт визначає адреса, на головній — секції. */
   const isHome = pathname === "/";
   const sectionId = useCurrentSection(headerRef, isHome);
   const currentId = isHome
     ? sectionId
     : menu.find((item) => pathname === item.href || pathname.startsWith(`${item.href}/`))?.id;
+
+  /*
+    Куди веде перемикач мов. Із 404 — на головну іншою мовою, з кейсу без перекладу — на список
+    робіт, щоб не потрапити на неіснуючу сторінку.
+  */
+  const caseSlug = pathname.match(/^\/work\/([^/]+)/)?.[1];
+  const switchPath = notFound
+    ? "/"
+    : caseSlug && translatedCases && !translatedCases.includes(caseSlug)
+      ? "/work"
+      : fullPath;
 
   /* Висота sticky-шапки для scroll-padding-top у globals.css. */
   useEffect(() => {
@@ -79,7 +104,16 @@ export function Header() {
 
   return (
     <header ref={headerRef} className="py-4">
-      <Navigation brand={<Logo href="/#top" />} items={menu} activeId={currentId} />
+      <Navigation
+        brand={<Logo href={localePath(locale, "/#top")} name={person} />}
+        items={menu.map(({ id, href }) => ({ id, label: nav[id], href: localePath(locale, href) }))}
+        activeId={currentId}
+        label={nav.label}
+        openLabel={nav.open}
+        closeLabel={nav.close}
+        aside={<LanguageSwitcher pathname={switchPath} />}
+        menuFooter={<LanguageSwitcher variant="row" pathname={switchPath} />}
+      />
     </header>
   );
 }

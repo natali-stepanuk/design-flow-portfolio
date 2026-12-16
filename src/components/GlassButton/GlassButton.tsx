@@ -82,7 +82,7 @@ export function GlassButton({
 
   if (href) {
     return (
-      <a href={href} target={target} rel={rel} data-fade={fade} className={classes}>
+      <a href={href} target={target} rel={rel} data-fade={fade} suppressHydrationWarning={fade !== undefined} className={classes}>
         {content}
       </a>
     );

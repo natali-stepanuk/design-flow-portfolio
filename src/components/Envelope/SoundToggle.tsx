@@ -1,5 +1,6 @@
 "use client";
 
+import { useDictionary } from "@/i18n/LocaleProvider";
 import { useSyncExternalStore } from "react";
 import {
   getServerSoundEnabled,
@@ -12,7 +13,8 @@ import {
  * Кнопка-перемикач звуку конверта (44 × 44, кругла). `aria-pressed` — звук увімкнено.
  * Вибір зберігається в localStorage.
  */
-export function SoundToggle({ label = "Звук конверта" }: { label?: string }) {
+export function SoundToggle({ label }: { label?: string }) {
+  const t = useDictionary().sound;
   const enabled = useSyncExternalStore(
     subscribeSoundEnabled,
     getSoundEnabled,
@@ -23,8 +25,8 @@ export function SoundToggle({ label = "Звук конверта" }: { label?: s
     <button
       type="button"
       aria-pressed={enabled}
-      aria-label={label}
-      title={enabled ? "Вимкнути звук" : "Увімкнути звук"}
+      aria-label={label ?? t.label}
+      title={enabled ? t.off : t.on}
       onClick={() => setSoundEnabled(!enabled)}
       className="inline-flex size-11 items-center justify-center rounded-pill border border-border-interactive text-ink-muted transition-colors motion-reduce:transition-none hover:bg-surface hover:text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
     >

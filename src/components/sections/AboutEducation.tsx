@@ -1,3 +1,4 @@
+import { getDictionary, type Locale } from "@/i18n";
 import { InfoTag } from "@/components/InfoTag/InfoTag";
 import { Icon } from "@/components/InfoTag/infoIcons";
 import { GlassPiece, h2, lead, sectionBase } from "./aboutParts";
@@ -26,30 +27,27 @@ function GrowthSteps() {
   );
 }
 
-export function AboutEducation() {
+export function AboutEducation({ locale = "uk" }: { locale?: Locale }) {
+  const t = getDictionary(locale).about.education;
   return (
     <section id="about-education" aria-labelledby="about-education-title" className={sectionBase}>
-      <h2 id="about-education-title" data-fade="scroll" className={h2}>
-        Навчання як частина професійного шляху
+      <h2 id="about-education-title" data-fade="scroll" suppressHydrationWarning className={h2}>
+        {t.title}
       </h2>
       <div className="flex flex-col gap-2 md:gap-4 lg:grid lg:grid-cols-5 lg:items-center lg:gap-columns xl:gap-columns-xl">
         <div className="flex flex-col gap-4 lg:col-span-3">
           <p className={lead}>
-            Продовжую вдосконалювати свої знання та навички UX/UI-дизайну в
-            GoIT. Опановую сучасні технології, інструменти штучного інтелекту та
-            автоматизацію дизайнерських процесів.
+            {t.p1}
           </p>
           <p className={lead}>
-            Мені цікаво не лише створювати дизайн, а й розуміти, як він
-            перетворюється на справжній цифровий продукт. Отримані знання
-            застосовую у власних проєктах.
+            {t.p2}
           </p>
           <ul className="flex flex-wrap gap-2">
             <InfoTag icon="cap">GoIT</InfoTag>
-            <InfoTag icon="chip">Сучасні технології</InfoTag>
-            <InfoTag icon="sparkle">Штучний інтелект</InfoTag>
-            <InfoTag icon="gear">Автоматизація</InfoTag>
-            <InfoTag icon="box">Цифровий продукт</InfoTag>
+            <InfoTag icon="chip">{t.tech}</InfoTag>
+            <InfoTag icon="sparkle">{t.ai}</InfoTag>
+            <InfoTag icon="gear">{t.automation}</InfoTag>
+            <InfoTag icon="box">{t.product}</InfoTag>
           </ul>
         </div>
         <div className="lg:col-span-2 lg:flex lg:justify-center">
