@@ -18,7 +18,7 @@ export interface PresentationSlide {
   alt: string;
 }
 
-export type PresentationFolderTone = "peach" | "sage" | "gold";
+export type PresentationFolderTone = "peach" | "sage" | "gold" | "champagne";
 
 export interface PresentationFolderProps {
   /** Назва проєкту. */
@@ -29,7 +29,7 @@ export interface PresentationFolderProps {
   description: string;
   /** `mobile`: екрани застосунку (композиція з трьох); `browser`: знімки сайту у вікні браузера. */
   kind?: "mobile" | "browser";
-  /** Колір папки (експериментальний, лише в CSS компонента): `peach` #EBC9BB, `sage` #D6DED2, `gold` #E7D9C3. */
+  /** Колір папки (експериментальний, лише в CSS компонента): `peach` #EBC9BB, `sage` #D6DED2, `gold` #E7D9C3, `champagne` — токен brand-champagne. */
   tone?: PresentationFolderTone;
   /** Слайди презентації (справжні екрани). */
   slides: PresentationSlide[];

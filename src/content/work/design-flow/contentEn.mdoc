@@ -1,0 +1,66 @@
+## Goal
+
+I wanted a recognisable portfolio where a client can easily explore my work and write to me. Another goal was to keep expressive motion without losing performance.
+
+## My role and audience
+
+I created the visual language, designed the interface, made the design decisions, and approved every stage of development. The site is for small businesses, startups, potential clients, and recruiters.
+
+## Warm Pearl Glass
+
+This is my concept: translucent pearl glass, warm light, natural tones, and quiet motion. It is meant to feel warm, light, and personal. It is built on eight colours, four gradients, and the Golos Text typeface.
+
+![The portfolio’s first screen, the eight-colour palette, and the four Warm Pearl Glass gradients.](/images/work/design-flow/warm-pearl-glass-en.webp)
+
+## Design system and Storybook
+
+Colours, typography, radii, shadows, and states are described as tokens. I collected the components in Storybook, where palette, typography, shapes, and states live next to the code.
+
+![The project Storybook: palette and semantic tokens, button documentation, and service cards.](/images/work/design-flow/storybook.webp)
+
+## Folders, paper plane, and envelope
+
+Projects on the home page sit in folders: click one and the mockup unfolds into a short presentation. A paper plane leads through the six stages of working together and follows your scroll in both directions. On the contact page, your letter goes into an envelope, and you can add a “Ukraine Through Time” stamp.
+
+![A project presentation opened from a folder, the paper plane route, and the envelope on the contact page.](/images/work/design-flow/interactions-en.webp)
+
+## Responsive and bilingual
+
+I checked the site at 375, 768, 1024, and 1440 px: on a phone the composition is rearranged, not just shrunk. Ukrainian is the main version and English lives under /en. The language switcher keeps you on the same page when a translation exists.
+
+![The portfolio on a laptop, a tablet, and a smartphone.](/images/work/design-flow/responsive-en.webp)
+
+## Three decisions: before and after
+
+### Project folders
+
+In the first draft the folders held placeholders, and “Open case study” led nowhere. When I moved to Next.js, a flat card replaced them. I brought the folders back with real screens, a mini presentation, and a separate Behance link.
+
+![Before: three folders with placeholders. After: a folder with Alerio screens and the project presentation window.](/images/work/design-flow/decision-folders-en.webp)
+
+### Header
+
+In an early prototype a bright shimmer ran across the header. I compared three glass variants and chose a still one, with light lenses only behind the text. Text contrast stays at 4.5:1 or higher, even over dark photos.
+
+![Before: a header with a terracotta shimmer. After: a light glass header with the logo and language switcher.](/images/work/design-flow/decision-header-en.webp)
+
+### Service cards
+
+At first these were even tiles with small icons. I compared four variants in Storybook and chose the combined one: dimensional icons rise above the card edge.
+
+![Before: service tiles with small icons. After: cards with dimensional icons above the top edge.](/images/work/design-flow/decision-services-en.webp)
+
+## Working with ChatGPT and Claude Code
+
+With ChatGPT I explored concepts, planned the UX, and discussed content and design. Claude Code helped me build the site, keep the documentation, test, and refine. Creative direction, decisions, and final approval stayed with me. I recorded the motion rules in a dedicated Claude Code skill.
+
+## Performance
+
+The paper plane route was the heaviest part: while loading at 412 px, the browser measured the path 4,490 times. After optimisation there are 735 measurements, and the longest task dropped from about 3.1 s to 0.6 s. The design did not change.
+
+Mobile PageSpeed results from the optimisation stage, before the English version was added:
+
+- Performance: 68 → 87;
+- Total Blocking Time: 4,600 ms → 500 ms;
+- Accessibility: 100 out of 100;
+- LCP: 1.6 s, CLS: 0.

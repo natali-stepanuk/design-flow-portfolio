@@ -61,7 +61,7 @@ export const en: Dictionary = {
     },
     projects: {
       title: "My projects",
-      lead: "Explore my mobile app, website, and product showcase designs. Each project reflects my approach to solving design challenges",
+      lead: "My work — from idea to digital product",
       hint: "Open a folder to explore the project",
     },
     services: {
@@ -137,12 +137,21 @@ export const en: Dictionary = {
       ],
     },
     prestige: {
-      caption: "Watch showcase website design",
+      caption: "UX/UI Design for a Watch Showcase",
       description: "A watch brand website featuring The Six Hours collection, guiding visitors from their first impression to a consultation request.",
       slides: [
         { caption: "Homepage: the brand's opening screen with the tagline “Time worth keeping.”, a consultation button, and a link to the collection.", alt: "Prestige Time homepage showing a gold watch against a black background, the headline “Time worth keeping.”, and Consultation and View collection buttons" },
         { caption: "Collection: six models from The Six Hours, All / For him / For her filters, and cards describing materials and sizes.", alt: "The Six Hours collection page with filters and cards for the Alba, Meridian, and Aurea watches" },
         { caption: "Alba product page: image gallery, description, specifications, and a consultation button.", alt: "Alba watch page with a large photo, gallery thumbnails, specifications, and a Book a consultation button" },
+      ],
+    },
+    designFlow: {
+      caption: "Portfolio UX/UI design",
+      description: "My portfolio in its own visual language, Warm Pearl Glass: a design system, interactive details, and two languages.",
+      slides: [
+        { caption: "Home: the first screen with glass navigation and the “Discuss your project” button.", alt: "Design Flow home page with the main headline and a photo of Natali holding a laptop" },
+        { caption: "Process: a paper plane leads through the stages of working together.", alt: "The work process route with a paper plane and stage cards" },
+        { caption: "Contact: an envelope, stamps, and easy ways to get in touch.", alt: "Contact page with an envelope, stamps, and messenger links" },
       ],
     },
   },

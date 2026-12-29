@@ -9,6 +9,7 @@
 .pfolder { --folder: #ebc9bb; }
 .pfolder-sage { --folder: #d6ded2; }
 .pfolder-gold { --folder: #e7d9c3; }
+.pfolder-champagne { --folder: var(--color-brand-champagne); }
 .pfolder {
   --milk: #fffaf3; /* = brand-milk */
   --folder-light: color-mix(in srgb, var(--folder) 45%, var(--milk));
