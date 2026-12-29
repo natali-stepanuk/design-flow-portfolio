@@ -277,6 +277,7 @@ export function ContactEnvelope() {
       <div className="w-full">
         <Envelope
           message={t.message}
+          action={t.writeMe}
           openLabel={t.open}
           closeLabel={t.close}
           apiRef={apiRef}
@@ -317,6 +318,7 @@ export function ContactEnvelope() {
           sealed={sent}
         />
       </div>
+      <p className="text-center text-card-caption text-ink-muted">{t.letterHint}</p>
       {/* Область є на сторінці завжди, щоб скрінрідер оголосив появу тексту. */}
       <div
         ref={statusRef}

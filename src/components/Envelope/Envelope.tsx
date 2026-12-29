@@ -50,6 +50,8 @@ export interface EnvelopeHandle {
 export interface EnvelopeProps {
   /** Текст на листівці, що виїжджає з конверта. */
   message?: string;
+  /** Видимий заклик на листівці під текстом, напр. «Написати мені». Лише коли листівка є кнопкою (`onLetterClick`). */
+  action?: string;
   /** Підпис дії, коли конверт закритий (для скрінрідера). */
   openLabel?: string;
   /** Підпис дії, коли конверт відкритий. */
@@ -357,6 +359,7 @@ const PROBES = [
  */
 export function Envelope({
   message: messageProp,
+  action,
   openLabel: openLabelProp,
   closeLabel: closeLabelProp,
   className = "",
@@ -806,6 +809,11 @@ export function Envelope({
               <span id={messageId} className="font-heading text-h3 text-ink lg:text-h3-lg">
                 {message}
               </span>
+              {onLetterClick && action ? (
+                <span className="text-button text-accent-text">
+                  {action} <span aria-hidden="true">↗</span>
+                </span>
+              ) : null}
             </Card>
             <span className="envelope-layer envelope-front" aria-hidden="true" />
             <span

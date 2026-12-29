@@ -243,6 +243,8 @@ export const uk = {
   },
   envelope: {
     message: "Почнімо з вашої ідеї",
+    writeMe: "Написати мені",
+    letterHint: "Відкрийте конверт і натисніть на лист",
     open: "Відкрити конверт",
     close: "Закрити конверт",
     closeLetter: "Закрити лист",

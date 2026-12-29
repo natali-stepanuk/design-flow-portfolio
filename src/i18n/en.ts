@@ -240,6 +240,8 @@ export const en: Dictionary = {
   },
   envelope: {
     message: "Let's start with your idea",
+    writeMe: "Write to me",
+    letterHint: "Open the envelope and click the letter",
     open: "Open envelope",
     close: "Close envelope",
     closeLetter: "Close letter",
